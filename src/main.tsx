@@ -1,33 +1,33 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import { RouterProvider } from "@tanstack/react-router";
+import { BrowserRouter } from "react-router";
 
-import { createAppRouter } from "./router";
+import { AppRoutes } from "@/app/AppRoutes";
 
 import "@/styles/globals.css";
 
-const router = createAppRouter();
-const rootEl = document.getElementById("root")!;
+const rootEl = document.getElementById("root");
+
+if (!rootEl) {
+  throw new Error('Root element "#root" was not found.');
+}
+
 const app = (
   <StrictMode>
-    <RouterProvider router={router} />
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   </StrictMode>
 );
 
-// Production pages are prerendered (scripts/prerender.mjs): load the route
-// first so the first client render matches the HTML, then hydrate it.
+// Production pages are prerendered. Hydrate their existing HTML.
+// During development, the root is empty, so render normally.
 if (rootEl.hasChildNodes()) {
-  router.load().then(() => {
-    // <HeadContent /> re-creates the head tags; drop the static copies so
-    // nothing is duplicated (crawlers already read them from the HTML)
-    document.head
-      .querySelectorAll("[data-prerender]")
-      .forEach((el) => el.remove());
-    // Marks the router as SSR-hydrated (as TanStack Start does) so it renders
-    // the same tree as the server, without the client-only root <Suspense>
-    router.ssr = { manifest: undefined };
-    hydrateRoot(rootEl, app);
-  });
+  document.head
+    .querySelectorAll("[data-prerender]")
+    .forEach((element) => element.remove());
+
+  hydrateRoot(rootEl, app);
 } else {
   createRoot(rootEl).render(app);
 }

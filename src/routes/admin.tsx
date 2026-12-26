@@ -1,4 +1,3 @@
-
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
@@ -9,27 +8,33 @@ import {
 } from "@/lib/adminAuth";
 import { clearCsrfToken } from "@/lib/api/csrf";
 import { ADMIN_TABS, type AdminTab } from "@/types/admin";
-import { createFileRoute } from "@tanstack/react-router";
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
 
-export const Route = createFileRoute("/admin")({
-  head: () => ({
-    meta: [
-      { title: "Admin | THIJAR" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
-  }),
-  validateSearch: (search: Record<string, unknown>): { tab: AdminTab } => ({
-    tab: ADMIN_TABS.includes(search.tab as AdminTab)
-      ? (search.tab as AdminTab)
-      : "content",
-  }),
-  component: AdminPage,
-});
+// export const Route = createFileRoute("/admin")({
+//   head: () => ({
+//     meta: [
+//       { title: "Admin | THIJAR" },
+//       { name: "robots", content: "noindex, nofollow" },
+//     ],
+//   }),
+//   validateSearch: (search: Record<string, unknown>): { tab: AdminTab } => ({
+//     tab: ADMIN_TABS.includes(search.tab as AdminTab)
+//       ? (search.tab as AdminTab)
+//       : "content",
+//   }),
+//   component: AdminPage,
+// });
 
-function AdminPage() {
-  const { tab } = Route.useSearch();
+export function AdminPage() {
+  const [searchParams] = useSearchParams();
+
+  const requestedTab = searchParams.get("tab");
+
+  const tab: AdminTab = ADMIN_TABS.includes(requestedTab as AdminTab)
+    ? (requestedTab as AdminTab)
+    : "content";
 
   const [session, setSession] = useState<AdminSession | null>(null);
   const [initializing, setInitializing] = useState(true);
@@ -87,10 +92,7 @@ function AdminPage() {
           setSession(updatedSession);
         }
       } catch (error) {
-        if (
-          axios.isAxiosError(error) &&
-          error.response?.status === 401
-        ) {
+        if (axios.isAxiosError(error) && error.response?.status === 401) {
           clearCsrfToken();
 
           if (active) {
@@ -134,10 +136,7 @@ function AdminPage() {
       }
     };
 
-    document.addEventListener(
-      "visibilitychange",
-      handleVisibilityChange,
-    );
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       active = false;
@@ -147,10 +146,7 @@ function AdminPage() {
         clearTimeout(retryTimer);
       }
 
-      document.removeEventListener(
-        "visibilitychange",
-        handleVisibilityChange,
-      );
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [session?.expiresAt]);
 
@@ -163,12 +159,21 @@ function AdminPage() {
   }
 
   return (
-    <AdminShell
-      tab={tab}
-      onLogout={async () => {
-        await logoutAdmin();
-        setSession(null);
-      }}
-    />
+    <>
+      <title>Admin | THIJAR</title>
+      <meta name="robots" content="noindex, nofollow" />
+
+      {initializing ? null : !session ? (
+        <AdminLogin onSuccess={setSession} />
+      ) : (
+        <AdminShell
+          tab={tab}
+          onLogout={async () => {
+            await logoutAdmin();
+            setSession(null);
+          }}
+        />
+      )}
+    </>
   );
 }

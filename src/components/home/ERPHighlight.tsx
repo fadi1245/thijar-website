@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { Link } from "@tanstack/react-router";
 import { MotionConfig, motion, type Variants } from "framer-motion";
 import {
   ArrowRight,
@@ -12,6 +11,7 @@ import erpDashboard from "../../assets/images/erpDashboard.png";
 import { RevealLeft, RevealRight } from "@/lib/revealAnimation";
 import { useMotionMode, type MotionMode } from "@/hooks/useMotionMode";
 import { mainPageERPeData } from "@/data/siteData";
+import { Link } from "react-router";
 
 // TODO: replace with your real links
 const DOWNLOAD_URL = "/downloads/thijar-erp-setup.exe";
@@ -82,13 +82,15 @@ function makeVariants(mode: MotionMode) {
 export function ERPHighlight() {
   const mode = useMotionMode();
   const isFull = mode === "full";
-  const { fadeUp, slideIn, popIn } = useMemo(() => makeVariants(mode), [mode]);
-
+  const { fadeUp, slideIn, popIn } = useMemo(
+    () => makeVariants(mode ?? "none"),
+    [mode],
+  );
   // Desktop: parent drives a stagger. Mobile: no parent animation; every
   // child reveals itself when IT enters the viewport (tall stacks don't
   // animate off-screen while the user is still looking at the top).
   const parent = (gap = 0.1, delay = 0, amount = 0.2) =>
-    isFull
+    mode !== null && isFull
       ? {
           variants: stagger(gap, delay),
           initial: "hidden",
@@ -97,8 +99,10 @@ export function ERPHighlight() {
         }
       : {};
 
-  const child = (variants: Variants) =>
-    isFull
+  const child = (variants: Variants) => {
+    if (mode === null) return {};
+
+    return isFull
       ? { variants }
       : {
           variants,
@@ -106,6 +110,7 @@ export function ERPHighlight() {
           whileInView: "show",
           viewport: liteViewport,
         };
+  };
 
   // The CSS .reveal keyframe used to run inside the Framer wrappers
   // (two animations on one subtree). Desktop only now.
@@ -266,20 +271,20 @@ export function ERPHighlight() {
                 {/* dashboard: scales up gently as it arrives (desktop); simple fade-up on mobile */}
                 <motion.div
                   className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-2 shadow-[0_10px_30px_rgba(0,0,0,.2)] lg:shadow-[0_22px_60px_rgba(0,0,0,.2)]"
-                  initial={
-                    isFull
-                      ? { opacity: 0, scale: 0.92 }
-                      : { opacity: 0, y: mode === "lite" ? 16 : 0 }
-                  }
-                  whileInView={
-                    isFull ? { opacity: 1, scale: 1 } : { opacity: 1, y: 0 }
-                  }
-                  viewport={isFull ? viewport : liteViewport}
-                  transition={
-                    isFull
-                      ? { duration: 0.8, delay: 0.15, ease: "easeOut" }
-                      : { duration: 0.5, ease: "easeOut" }
-                  }
+                  {...(mode === null
+                    ? {}
+                    : {
+                        initial: isFull
+                          ? { opacity: 0, scale: 0.92 }
+                          : { opacity: 0, y: mode === "lite" ? 16 : 0 },
+                        whileInView: isFull
+                          ? { opacity: 1, scale: 1 }
+                          : { opacity: 1, y: 0 },
+                        viewport: isFull ? viewport : liteViewport,
+                        transition: isFull
+                          ? { duration: 0.8, delay: 0.15, ease: "easeOut" as const }
+                          : { duration: 0.5, ease: "easeOut" as const },
+                      })}
                 >
                   <img
                     src={erpDashboard}
@@ -398,16 +403,21 @@ export function ERPHighlight() {
             {/* -------------------------------- CTA ------------------------------ */}
             <motion.div
               className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-gradient-to-r from-white/[.08] to-white/[.03] p-7 md:flex-row md:items-center md:p-10"
-              initial={
-                isFull
-                  ? { opacity: 0, y: 40, scale: 0.97 }
-                  : { opacity: 0, y: mode === "lite" ? 16 : 0 }
-              }
-              whileInView={
-                isFull ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: 0 }
-              }
-              viewport={{ once: true, amount: isFull ? 0.4 : 0.1 }}
-              transition={{ duration: isFull ? 0.6 : 0.4, ease: "easeOut" }}
+              {...(mode === null
+                ? {}
+                : {
+                    initial: isFull
+                      ? { opacity: 0, y: 40, scale: 0.97 }
+                      : { opacity: 0, y: mode === "lite" ? 16 : 0 },
+                    whileInView: isFull
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 1, y: 0 },
+                    viewport: { once: true, amount: isFull ? 0.4 : 0.1 },
+                    transition: {
+                      duration: isFull ? 0.6 : 0.4,
+                      ease: "easeOut" as const,
+                    },
+                  })}
             >
               <div className="max-w-xl">
                 <h4 className="font-display text-2xl font-extrabold tracking-[-.04em] md:text-3xl">

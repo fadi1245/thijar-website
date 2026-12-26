@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { SectionLabel } from "../shared/SectionLabel";
 import { ArrowRight } from "lucide-react";
 import { RevealLeft, RevealRight } from "@/lib/revealAnimation";
+import { Link } from "react-router";
 
 export function ERPPromise(){
     return(

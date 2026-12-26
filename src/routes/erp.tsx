@@ -9,30 +9,23 @@ import { ERPUserViews } from "@/components/Erp/ERPUserViews";
 import { InstallSection } from "@/components/Erp/InstallSection";
 import { PosSection } from "@/components/Erp/POSDetails";
 import { ZatcaSection } from "@/components/Erp/ZatcaSection";
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
+import { PageMetadata } from "@/lib/seo";
 
-export const Route = createFileRoute("/erp")({
-  head: () =>
-    pageHead({
-      path: "/erp",
-      title: "THIJAR ERP",
-      description:
-        "THIJAR ERP manages accounting, billing, inventory, reporting and ZATCA Phase 2 e-invoicing in one platform, on Windows desktop or the web.",
-    }),
-  component: ERPPage,
-});
-
-function ERPPage() {
+export function ERPPage() {
   return (
     <main>
+      <PageMetadata
+        path="/erp"
+        title="ERP"
+        description="THIJAR helps leaders expand across markets, bringing financial discipline, local knowledge and practical technology together in one team across India and the GCC."
+      />
       <ERPHero />
       <ERPDashboard />
-      <InstallSection/>
+      <InstallSection />
       {/* <ERPPromise /> */}
       <ERPFeatures />
       {/* <ERPWorkflow /> */}
-      <PosSection/>
+      <PosSection />
       <ERPReports />
       <ZatcaSection />
       <ERPUserViews />

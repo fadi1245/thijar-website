@@ -1,5 +1,4 @@
 import { slides } from "@/data/siteData";
-import { Link } from "@tanstack/react-router";
 import {
   AnimatePresence,
   motion,
@@ -22,6 +21,7 @@ import {
 } from "react";
 import * as THREE from "three";
 import { useIsMobile } from "@/hooks/useMotionMode";
+import { Link } from "react-router";
 
 /* -------------------------------------------------------------------------- */
 /*  Config                                                                    */
@@ -658,10 +658,10 @@ export function Hero() {
                 exit="exit"
                 className="col-start-1 row-start-1 w-full self-center"
               >
-                <motion.span variants={fadeUp} className={EYEBROW}>
+                {/* <motion.span variants={fadeUp} className={EYEBROW}>
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[hsl(var(--accent))]" />
                   {pad(active + 1)} / {pad(total)}
-                </motion.span>
+                </motion.span> */}
 
                 <h1 className={HEADING}>
                   {words.map((w, i) => (

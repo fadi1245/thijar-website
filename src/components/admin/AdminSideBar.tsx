@@ -1,7 +1,7 @@
 import type { AdminTab } from "@/types/admin";
-import { Link } from "@tanstack/react-router";
 import { Briefcase, ExternalLink, Globe, Inbox, LogOut, X } from "lucide-react";
 import type { ComponentType } from "react";
+import { Link } from "react-router";
 
 /* ---------- Content ---------- */
 const navItems: {
@@ -71,8 +71,10 @@ export function AdminSidebar({
               return (
                 <li key={id}>
                   <Link
-                    to="/admin"
-                    search={{ tab: id }}
+                    to={{
+                      pathname: "/admin",
+                      search: `?tab=${encodeURIComponent(id)}`,
+                    }}
                     onClick={onClose}
                     aria-current={active ? "page" : undefined}
                     className={`focus-ring flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
@@ -94,7 +96,12 @@ export function AdminSidebar({
         </nav>
 
         <div className="grid gap-1 border-t border-white/15 px-3 py-4">
-          <a href="/" target="_blank" rel="noreferrer" className={footerLinkClass}>
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className={footerLinkClass}
+          >
             <ExternalLink className="h-5 w-5" strokeWidth={1.7} />
             View website
           </a>

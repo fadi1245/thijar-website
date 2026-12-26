@@ -1,7 +1,7 @@
 import { ArrowRight, Code2, Network } from "lucide-react";
 import { SectionLabel } from "../shared/SectionLabel";
-import { Link } from "@tanstack/react-router";
 import { RevealLeft, RevealRight } from "@/lib/revealAnimation";
+import { Link } from "react-router";
 
 export function TeamSection() {
   return (

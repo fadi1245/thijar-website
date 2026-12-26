@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Receipt, Warehouse, ArrowRight, Plus, BarChart3 } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { SectionLabel } from "../shared/SectionLabel";
+import { Link } from "react-router";
 
 const softwareFeatures = [
   {

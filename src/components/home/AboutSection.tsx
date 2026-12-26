@@ -1,9 +1,9 @@
 import {ArrowUpRight,} from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 // Adjust this path to wherever you put the hook file
 import { useMotionMode } from "../../hooks/useMotionMode";
 import { mainPageAboutUsData } from "@/data/siteData";
+import { Link } from "react-router";
 
 
 

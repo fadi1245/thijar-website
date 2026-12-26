@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, ShieldCheck, Clock3, BadgeCheck } from "lucide-react";
 import { SectionLabel } from "../shared/SectionLabel";
+import { Link } from "react-router";
 
 export function ServicesCTASection() {
   return (

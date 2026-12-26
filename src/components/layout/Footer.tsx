@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from 'react-router';
 import logo from '../../assets/logo/logo.jpeg';
 import { ArrowRight, Mail, Phone } from "lucide-react";
 

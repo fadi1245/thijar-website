@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight, MonitorSmartphone } from "lucide-react";
 import { SectionLabel } from "../shared/SectionLabel";
 import { RevealUp } from "@/lib/revealAnimation";
+import { Link } from "react-router";
 
 export function AboutCTASection() {
   return (

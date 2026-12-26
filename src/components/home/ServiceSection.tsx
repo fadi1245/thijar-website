@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 // import { SectionLabel } from "../shared/SectionLabel";
 import { services } from "@/data/siteData";
-import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { RevealLeft, RevealUp } from "@/lib/revealAnimation";
 import { useMotionMode } from "@/hooks/useMotionMode";
+import { Link } from "react-router";
 
 // ---- Desktop (lg+) only: the original rich reveal -------------------------
 const tabContainerVariants = {
@@ -63,29 +63,38 @@ export function ServiceSection() {
   };
 
   // Desktop: parent-driven stagger with clip-path + blur + Framer `layout`.
-  const containerMotion = isFull
-    ? {
-        variants: tabContainerVariants,
-        initial: "hidden",
-        whileInView: "visible",
-        viewport: { once: true, margin: "-100px" },
-      }
-    : {};
+  const containerMotion =
+  mode === null
+    ? {}
+    : isFull
+      ? {
+          variants: tabContainerVariants,
+          initial: "hidden",
+          whileInView: "visible",
+          viewport: { once: true, margin: "-100px" },
+        }
+      : {};
 
-  const itemMotion = isFull
-    ? {
-        layout: true as const,
-        variants: tabItemVariants,
-        transition: { layout: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const } },
-      }
-    : {
-        // Mobile/tablet: each row fades up on its own as it scrolls in.
-        // No clip-path, no blur filter, no layout measuring.
-        initial: { opacity: 0, y: mode === "lite" ? 16 : 0 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.1 },
-        transition: { duration: 0.4, ease: "easeOut" as const },
-      };
+const itemMotion =
+  mode === null
+    ? {}
+    : isFull
+      ? {
+          layout: true as const,
+          variants: tabItemVariants,
+          transition: {
+            layout: {
+              duration: 0.5,
+              ease: [0.22, 1, 0.36, 1] as const,
+            },
+          },
+        }
+      : {
+          initial: { opacity: 0, y: mode === "lite" ? 16 : 0 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.1 },
+          transition: { duration: 0.4, ease: "easeOut" as const },
+        };
 
   return (
     <section className="bg-[#eaf5f6] py-14 md:py-12">
@@ -106,6 +115,7 @@ export function ServiceSection() {
           </RevealUp>
         </div>
         <motion.div
+        key={mode ?? "static"}
           className="mt-14 flex flex-col border-t border-[hsl(var(--primary)/.14)] md:h-[280px] md:flex-row"
           {...containerMotion}
         >

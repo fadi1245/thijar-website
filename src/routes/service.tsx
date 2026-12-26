@@ -9,27 +9,21 @@ import { ServicesStatsSection } from "@/components/services/ServiceStatsSection"
 import { SoftwareSection } from "@/components/services/SoftwareSection";
 import { TaxConsultationSection } from "@/components/services/TaxConsultationSection";
 import { PageHero } from "@/components/shared/PageHero";
-import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
 import { ServiceIllustration as ServicesIllustration } from "@/components/ui/illustrations";
+import { PageMetadata } from "@/lib/seo";
 // import HeroImage from '../assets/images/service.jpeg'
 
 
-export const Route = createFileRoute("/service")({
-  head: () =>
-    pageHead({
-      path: "/service",
-      title: "Services",
-      description:
-        "Accounting, tax consultation, audit and assurance, ERP implementation, custom software, e-commerce and company setup for growing businesses in India and the GCC.",
-    }),
-  component: ServicesPage,
-});
 
-function ServicesPage() {
+export function ServicesPage() {
   return (
     <>
     <main>
+    <PageMetadata
+        path="/services"
+        title="Services"
+        description="THIJAR helps leaders expand across markets, bringing financial discipline, local knowledge and practical technology together in one team across India and the GCC."
+      />
       <PageHero
         label="Services / INDIA & GCC"
         title="Clear, reliable business services for india & GCC"

@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import { SectionLabel } from "../shared/SectionLabel";
 import { ArrowRight, ClipboardCheck, FileCheck, Link2, ShieldCheck } from "lucide-react";
 import { RevealLeft } from "@/lib/revealAnimation";
 import { motion, type Variants } from "framer-motion";
+import { Link } from "react-router";
 
 // Local copy of the capabilities, written to match what is already live.
 // You can remove `zatcaCapabilities` from siteData if nothing else uses it.

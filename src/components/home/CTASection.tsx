@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router";
 
 export function CTASection() {
   return (

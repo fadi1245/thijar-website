@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
+
 // Production origin, used for canonical URLs and social previews.
 // Keep in sync with public/robots.txt and public/sitemap.xml.
 export const SITE_URL = "https://thijar.com";
 export const SITE_NAME = "THIJAR";
+
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 interface PageSeo {
@@ -10,8 +13,21 @@ interface PageSeo {
   description: string;
 }
 
-/** Route `head()` payload: title, description, canonical, Open Graph and Twitter tags */
-export function pageHead({ path, title, description }: PageSeo) {
+type MetaTag =
+  | { title: string }
+  | { name: string; content: string }
+  | { property: string; content: string };
+
+interface PageHead {
+  meta: MetaTag[];
+  links: { rel: string; href: string }[];
+}
+
+export function pageHead({
+  path,
+  title,
+  description,
+}: PageSeo): PageHead {
   const url = `${SITE_URL}${path}`;
   const fullTitle = path === "/" ? title : `${title} | ${SITE_NAME}`;
 
@@ -34,4 +50,44 @@ export function pageHead({ path, title, description }: PageSeo) {
     ],
     links: [{ rel: "canonical", href: url }],
   };
+}
+
+export function PageMetadata(props: PageSeo): ReactNode {
+  const { meta, links } = pageHead(props);
+
+  return (
+    <>
+      {meta.map((tag) => {
+        if ("title" in tag) {
+          return <title key="page-title">{tag.title}</title>;
+        }
+
+        if ("name" in tag) {
+          return (
+            <meta
+              key={`name:${tag.name}`}
+              name={tag.name}
+              content={tag.content}
+            />
+          );
+        }
+
+        return (
+          <meta
+            key={`property:${tag.property}`}
+            property={tag.property}
+            content={tag.content}
+          />
+        );
+      })}
+
+      {links.map((link) => (
+        <link
+          key={`${link.rel}:${link.href}`}
+          rel={link.rel}
+          href={link.href}
+        />
+      ))}
+    </>
+  );
 }
