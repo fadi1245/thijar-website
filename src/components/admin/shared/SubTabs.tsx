@@ -28,7 +28,7 @@ export function SubTabs<T extends string>({
                   : "text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary)/.06)]"
               }`}
             >
-              {label}
+              {label}         
             </button>
           );
         })}

@@ -26,10 +26,10 @@ function HomePage() {
       <>
         <main className="overflow-x-clip">
         <Hero/>
-        <TrustBar/>
-        <AboutSection/>
-        <ERPHighlight/>
         <ServiceSection/>
+        <TrustBar/>
+        <ERPHighlight/>
+        <AboutSection/>
         <MetricSection/>
         <TeamSection/>
         <ClientSection/>

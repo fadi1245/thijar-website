@@ -1,6 +1,14 @@
 export const ADMIN_TABS = ["content", "careers", "leads"] as const;
 export type AdminTab = (typeof ADMIN_TABS)[number];
 
+
+/* ---------- Admin authentication ---------- */
+export interface AdminProfile {
+  id: string;
+  email: string;
+  name: string | null;
+}
+
 /* ---------- Website content ---------- */
 export interface ClientLogo {
   id: string;

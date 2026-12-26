@@ -1,12 +1,15 @@
-import { loginAdmin } from "@/lib/adminAuth";
+import { loginAdmin, type AdminSession } from "@/lib/adminAuth";
 import { useState, type FormEvent } from "react";
 
 /* ---------- Shared classes ---------- */
 const inputClass =
   "focus-ring mt-2 w-full rounded-xl border border-[hsl(var(--primary)/.18)] bg-white px-4 py-3 text-[15px] text-[hsl(var(--primary))] placeholder:text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--accent)/.5)]";
 
-export function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
-  const [email, setEmail] = useState("");
+  export function AdminLogin({
+    onSuccess,
+  }: {
+    onSuccess: (session: AdminSession) => void;
+  }) {  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -16,8 +19,8 @@ export function AdminLogin({ onSuccess }: { onSuccess: () => void }) {
     setError("");
     setSubmitting(true);
     try {
-      await loginAdmin(email, password);
-      onSuccess();
+      const session = await loginAdmin(email, password);
+      onSuccess(session);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in.");
     } finally {

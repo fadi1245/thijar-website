@@ -82,6 +82,8 @@ function RootLayout() {
   }, []);
 
   return (
+    <>
+    <HeadContent />
     <MotionConfig reducedMotion="user">
       {isAdmin ? (
         <Outlet />
@@ -95,6 +97,7 @@ function RootLayout() {
         </>
       )}
     </MotionConfig>
+    </>
   );
 }
 
