@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Info, Mail, MapPin, Pencil, Phone, Plus, Trash2 } from "lucide-react";
 import type { ComponentType } from "react";
-import { mockContactInfo } from "@/data/adminMockData";
-import { CONTACT_KINDS, type ContactInfoItem, type ContactKind } from "@/types/admin";
+import { mockContactInfo } from "@/modules/admin/mocks/adminMockData";
+import { CONTACT_KINDS, type ContactInfoItem, type ContactKind } from "@/modules/admin/types/admin.types";
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { ConfirmDialog } from "../shared/ConfirmDialog";

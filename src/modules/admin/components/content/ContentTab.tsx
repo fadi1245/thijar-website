@@ -1,4 +1,4 @@
-import { AdminPageHeader } from "../AdminPageHeader";
+import { AdminPageHeader } from "../shared/AdminPageHeader";
 import { ClientLogosPanel } from "./ClientLogosPanel";
 import { ContactInfoPanel } from "./ContactInfoPanel";
 import { ProductPanel } from "./ProductPanel";

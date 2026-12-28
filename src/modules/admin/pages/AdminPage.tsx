@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router";
 
 import { AdminShell } from "@/modules/admin/layouts/AdminShell";
 import { useLogout } from "@/modules/auth/hooks/useLogout";
-import { ADMIN_TABS, type AdminTab } from "@/types/admin";
+import { ADMIN_TABS, type AdminTab } from "@/modules/admin/types/admin.types";
 
 export function AdminPage() {
   const [searchParams] = useSearchParams();

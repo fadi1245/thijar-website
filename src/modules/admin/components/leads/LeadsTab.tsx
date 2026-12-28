@@ -1,4 +1,4 @@
-import { AdminPageHeader } from "../AdminPageHeader";
+import { AdminPageHeader } from "../shared/AdminPageHeader";
 import { LeadsPanel } from "./LeadsPanel";
 
 export function LeadsTab() {

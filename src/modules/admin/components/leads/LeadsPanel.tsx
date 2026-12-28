@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Eye, Inbox, Search } from "lucide-react";
-import { mockLeads } from "@/data/adminMockData";
-import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/types/admin";
+import { mockLeads } from "@/modules/admin/mocks/adminMockData";
+import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/modules/admin/types/admin.types";
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { ConfirmDialog } from "../shared/ConfirmDialog";

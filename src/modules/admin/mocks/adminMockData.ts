@@ -5,7 +5,7 @@ import type {
   ContactInfoItem,
   Job,
   Lead,
-} from "@/types/admin";
+} from "@/modules/admin/types/admin.types";
 
 /* Design phase only: replaced by API calls once the backend exists. */
 

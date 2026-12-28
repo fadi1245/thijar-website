@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { ImageIcon, Pencil, Plus, Trash2, Upload } from "lucide-react";
-import { mockClientLogos } from "@/data/adminMockData";
-import type { ClientLogo } from "@/types/admin";
+import { mockClientLogos } from "@/modules/admin/mocks/adminMockData";
+import type { ClientLogo } from "@/modules/admin/types/admin.types";
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { ConfirmDialog } from "../shared/ConfirmDialog";

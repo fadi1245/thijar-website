@@ -1,8 +1,8 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { Briefcase, Clock, MapPin, Pencil, Plus, Trash2, Users } from "lucide-react";
 import type { ReactNode } from "react";
-import { mockApplications } from "@/data/adminMockData";
-import type { Job } from "@/types/admin";
+import { mockApplications } from "@/modules/admin/mocks/adminMockData";
+import type { Job } from "@/modules/admin/types/admin.types";
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { ConfirmDialog } from "../shared/ConfirmDialog";

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { mockJobs } from "@/data/adminMockData";
-import type { Job } from "@/types/admin";
-import { AdminPageHeader } from "../AdminPageHeader";
-import { SubTabs } from "../shared/SubTabs";
+import { mockJobs } from "@/modules/admin/mocks/adminMockData";
+import type { Job } from "@/modules/admin/types/admin.types";
+import { AdminPageHeader } from "../shared/AdminPageHeader";
 import { JobsPanel } from "./JobsPanel";
 import { ApplicationsPanel } from "./ApplicationPanel";
+import { SubTabs } from "./SubTabs";
 
 type View = "jobs" | "applications";
 

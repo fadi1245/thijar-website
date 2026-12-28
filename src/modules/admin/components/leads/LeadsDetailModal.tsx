@@ -1,5 +1,5 @@
 import { Mail, Trash2 } from "lucide-react";
-import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/types/admin";
+import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/modules/admin/types/admin.types";
 import { Button } from "../shared/Button";
 import { FormField, inputClass } from "../shared/FormField";
 import { Modal } from "../shared/Modal";

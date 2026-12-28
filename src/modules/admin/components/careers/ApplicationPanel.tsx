@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { Download, Eye, FileText, Search } from "lucide-react";
-import { mockApplications } from "@/data/adminMockData";
+import { mockApplications } from "@/modules/admin/mocks/adminMockData";
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { EmptyState } from "../shared/EmptyState";
 import { inputClass } from "../shared/FormField";
 import { Modal } from "../shared/Modal";
-import type { Application, Job } from "@/types/admin";
+import type { Application, Job } from "@/modules/admin/types/admin.types";
 import { formatDate } from "@/lib/formData";
 
 const linkButtonClass =

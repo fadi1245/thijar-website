@@ -1,4 +1,4 @@
-import type { AdminTab } from "@/types/admin";
+import type { AdminTab } from "@/modules/admin/types/admin.types";
 import { Briefcase, ExternalLink, Globe, Inbox, LogOut, X } from "lucide-react";
 import type { ComponentType } from "react";
 import { Link } from "react-router";

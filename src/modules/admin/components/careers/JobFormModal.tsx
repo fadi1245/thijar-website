@@ -5,7 +5,7 @@ import {
   type EmploymentType,
   type Job,
   type JobStatus,
-} from "@/types/admin";
+} from "@/modules/admin/types/admin.types";
 import { Button } from "../shared/Button";
 import { FormField, inputClass } from "../shared/FormField";
 import { Modal } from "../shared/Modal";

@@ -1,23 +1,23 @@
 import { lazy, Suspense, useState } from "react";
 import { Menu } from "lucide-react";
-import type { AdminTab } from "@/types/admin";
-import { AdminSidebar } from "../../../components/admin/AdminSideBar";
+import type { AdminTab } from "@/modules/admin/types/admin.types";
+import { AdminSidebar } from "@/modules/admin/components/layout/AdminSideBar";
 
 /* ---------- Lazy tabs: a tab's code loads only when it is opened ---------- */
 const ContentTab = lazy(() =>
-  import("@/components/admin/content/ContentTab").then((m) => ({
+  import("@/modules/admin/components/content/ContentTab").then((m) => ({
     default: m.ContentTab,
   })),
 );
 
 const CareersTab = lazy(() =>
-  import("@/components/admin/careers/CareersTab").then((m) => ({
+  import("@/modules/admin/components/careers/CareersTab").then((m) => ({
     default: m.CareersTab,
   })),
 );
 
 const LeadsTab = lazy(() =>
-  import("@/components/admin/leads/LeadsTab").then((m) => ({
+  import("@/modules/admin/components/leads/LeadsTab").then((m) => ({
     default: m.LeadsTab,
   })),
 );

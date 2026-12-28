@@ -14,7 +14,7 @@ import { ServicesPage } from "@/routes/service";
 import { ERPPage } from "@/routes/erp";
 import { CareersPage } from "@/routes/careers";
 import { ContactPage } from "@/routes/contact-us";
-import { AdminPage } from "@/routes/admin";
+import { AdminPage } from "@/modules/admin/pages/AdminPage";
 
 import { GuestRoute } from "@/routes/GuestRoute";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";

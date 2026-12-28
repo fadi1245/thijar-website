@@ -1,9 +1,9 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ExternalLink, Globe, Monitor, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import type { ComponentType } from "react";
-import { mockAppInstaller, mockWebAppUrl } from "@/data/adminMockData";
+import { mockAppInstaller, mockWebAppUrl } from "@/modules/admin/mocks/adminMockData";
 
-import type { AppInstaller } from "@/types/admin";
+import type { AppInstaller } from "@/modules/admin/types/admin.types";
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { ConfirmDialog } from "../shared/ConfirmDialog";
