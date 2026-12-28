@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router";
 import { AppRoutes } from "@/app/AppRoutes";
 
 import "@/styles/globals.css";
+import { AppProviders } from "./app/providers/AppProviders";
 
 const rootEl = document.getElementById("root");
 
@@ -15,7 +16,9 @@ if (!rootEl) {
 const app = (
   <StrictMode>
     <BrowserRouter>
-      <AppRoutes />
+      <AppProviders>
+        <AppRoutes />
+      </AppProviders>
     </BrowserRouter>
   </StrictMode>
 );

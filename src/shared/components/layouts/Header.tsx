@@ -1,6 +1,6 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import logo from "../../assets/logo/logo.jpeg";
+import logo from "@/assets/logo/logo.jpeg";
 import { Link } from "react-router";
 
 // `as const` keeps the paths literal so <Link to> type-checks them

@@ -1,7 +1,12 @@
 import { Route, Routes } from "react-router";
 
-import { RootLayout } from "@/components/layout/RootLayout";
-import { RouteErrorBoundary, NotFound } from "@/components/layout/RouteStatus";
+import { AppLayout } from "@/app/layouts/AppLayout";
+import { PublicLayout } from "@/app/layouts/PublicLayout";
+
+import {
+  RouteErrorBoundary,
+  NotFound,
+} from "@/app/errors/RouteStatus";
 
 import { HomePage } from "@/routes";
 import { AboutPage } from "@/routes/about-us";
@@ -11,21 +16,45 @@ import { CareersPage } from "@/routes/careers";
 import { ContactPage } from "@/routes/contact-us";
 import { AdminPage } from "@/routes/admin";
 
+import { GuestRoute } from "@/routes/GuestRoute";
+import { ProtectedRoute } from "@/routes/ProtectedRoute";
+import { AdminLoginPage } from "@/modules/auth/pages/AdminLoginPage";
+
 export function AppRoutes() {
   return (
     <RouteErrorBoundary>
       <Routes>
-        <Route element={<RootLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about-us" element={<AboutPage />} />
-          <Route path="service" element={<ServicesPage />} />
-          <Route path="erp" element={<ERPPage />} />
-          <Route path="careers" element={<CareersPage />} />
-          <Route path="contact-us" element={<ContactPage />} />
+        <Route element={<AppLayout />}>
+          {/* Public website */}
+          <Route element={<PublicLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="about-us" element={<AboutPage />} />
+            <Route path="service" element={<ServicesPage />} />
+            <Route path="erp" element={<ERPPage />} />
+            <Route path="careers" element={<CareersPage />} />
+            <Route path="contact-us" element={<ContactPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
 
-          <Route path="admin" element={<AdminPage />} />
+          {/* Authentication */}
+          <Route
+            path="admin-login"
+            element={
+              <GuestRoute>
+                <AdminLoginPage />
+              </GuestRoute>
+            }
+          />
 
-          <Route path="*" element={<NotFound />} />
+          {/* Protected admin application */}
+          <Route
+            path="admin"
+            element={
+              <ProtectedRoute>
+                <AdminPage />
+              </ProtectedRoute>
+            }
+          />
         </Route>
       </Routes>
     </RouteErrorBoundary>

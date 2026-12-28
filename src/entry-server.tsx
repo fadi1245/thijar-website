@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 
 import { AppRoutes } from "@/app/AppRoutes";
+import { AppProviders } from "./app/providers/AppProviders";
 
 const KNOWN_ROUTES = new Set([
   "/",
@@ -20,10 +21,12 @@ export async function render(url: string) {
 
   const html = renderToString(
     <StrictMode>
-      <StaticRouter location={url}>
+    <StaticRouter location={url}>
+      <AppProviders>
         <AppRoutes />
-      </StaticRouter>
-    </StrictMode>,
+      </AppProviders>
+    </StaticRouter>
+  </StrictMode>,
   );
 
   return {
