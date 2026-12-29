@@ -1,4 +1,7 @@
 import { usePublicJobListings } from "@/modules/careers/hooks/job-listings";
+import { useState } from "react";
+import type { JobListing } from "@/modules/careers/types/job-listings.types";
+import { JobApplicationFormModal } from "@/modules/careers/components/public/job-applications/JobApplicationFormModal";
 
 /* ---------- Small inline icons (no extra dependency) ---------- */
 const iconProps = {
@@ -76,15 +79,11 @@ function JobSkeleton() {
 }
 
 export function CareerStatusSection() {
-  const {
-    data: jobs = [],
-    isPending,
-    isError,
-    error,
-  } = usePublicJobListings();
+  const { data: jobs = [], isPending, isError, error } = usePublicJobListings();
 
   // Only display open jobs.
   const openJobs = jobs.filter((job) => job.status === "open");
+  const [selectedJob, setSelectedJob] = useState<JobListing | null>(null);
 
   /* ---------- Loading ---------- */
   if (isPending) {
@@ -153,70 +152,83 @@ export function CareerStatusSection() {
 
   /* ---------- Job list ---------- */
   return (
-    <section className="bg-[#eaf5f6] py-12 sm:py-16 lg:py-20">
-      <div className="container-tajin">
-        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
-          <Badge>CURRENT OPENINGS</Badge>
+    <>
+      <section className="bg-[#eaf5f6] py-12 sm:py-16 lg:py-20">
+        <div className="container-tajin">
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
+            <Badge>CURRENT OPENINGS</Badge>
 
-          <h2 className="font-display mt-5 text-3xl font-extrabold tracking-[-.05em] text-[hsl(var(--primary))] sm:text-4xl">
-            Join Our Team
-          </h2>
+            <h2 className="font-display mt-5 text-3xl font-extrabold tracking-[-.05em] text-[hsl(var(--primary))] sm:text-4xl">
+              Join Our Team
+            </h2>
 
-          <p className="mt-3 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
-            {openJobs.length} open{" "}
-            {openJobs.length === 1 ? "position" : "positions"}
-          </p>
+            <p className="mt-3 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+              {openJobs.length} open{" "}
+              {openJobs.length === 1 ? "position" : "positions"}
+            </p>
 
-          
-          <h2 className="font-display mt-5 text-xl font-light tracking-[-.05em] text-[hsl(var(--primary))] sm:text-lg">
-            Send your CV's to admin@thijar.com
-          </h2>
+            <h2 className="font-display mt-5 text-xl font-light tracking-[-.05em] text-[hsl(var(--primary))] sm:text-lg">
+              Send your CV's to admin@thijar.com
+            </h2>
+          </div>
+
+          <ul className="mx-auto grid max-w-4xl gap-4 sm:gap-5">
+            {openJobs.map((job) => (
+              <li key={job.id}>
+                <article className="group relative overflow-hidden rounded-2xl border border-[hsl(var(--primary)/.12)] bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
+                  {/* Accent rail */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-1 bg-[hsl(var(--accent))]"
+                  />
+
+                  <div className="flex flex-col gap-5 p-5 pl-6 sm:p-7 sm:pl-8 md:flex-row md:items-start md:justify-between md:gap-8">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="break-words text-xl font-bold leading-snug tracking-tight text-[hsl(var(--primary))] sm:text-2xl">
+                        {job.title}
+                      </h3>
+
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        <MetaItem icon={<PinIcon />}>{job.location}</MetaItem>
+                        <MetaItem icon={<BriefcaseIcon />}>
+                          {job.employmentType
+                            .replace("_", "-")
+                            .replace(/^./, (character) =>
+                              character.toUpperCase(),
+                            )}
+                        </MetaItem>
+                        <MetaItem icon={<ClockIcon />}>
+                          {job.experience} Years Experience
+                        </MetaItem>
+                      </ul>
+
+                      <p className="mt-5 max-w-2xl whitespace-pre-line break-words text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+                        {job.description}
+                      </p>
+                    </div>
+
+                    <div className="md:shrink-0 md:pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedJob(job)}
+                        className="w-full rounded-xl bg-[hsl(var(--primary))] px-6 py-3 font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--accent))] md:w-auto"
+                      >
+                        Apply Now
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <ul className="mx-auto grid max-w-4xl gap-4 sm:gap-5">
-          {openJobs.map((job) => (
-            <li key={job.id}>
-              <article className="group relative overflow-hidden rounded-2xl border border-[hsl(var(--primary)/.12)] bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
-                {/* Accent rail */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-1 bg-[hsl(var(--accent))]"
-                />
-
-                <div className="flex flex-col gap-5 p-5 pl-6 sm:p-7 sm:pl-8 md:flex-row md:items-start md:justify-between md:gap-8">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="break-words text-xl font-bold leading-snug tracking-tight text-[hsl(var(--primary))] sm:text-2xl">
-                      {job.title}
-                    </h3>
-
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      <MetaItem icon={<PinIcon />}>{job.location}</MetaItem>
-                      <MetaItem icon={<BriefcaseIcon />}>
-                        {job.employmentType
-                          .replace("_", "-")
-                          .replace(/^./, (character) => character.toUpperCase())}
-                      </MetaItem>
-                      <MetaItem icon={<ClockIcon />}>
-                        {job.experience} Years Experience
-                      </MetaItem>
-                    </ul>
-
-                    <p className="mt-5 max-w-2xl whitespace-pre-line break-words text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
-                      {job.description}
-                    </p>
-                  </div>
-
-                  <div className="md:shrink-0 md:pt-1">
-                    {/* <button className="w-full rounded-xl bg-[hsl(var(--primary))] px-6 py-3 font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--accent))] md:w-auto">
-                      Apply Now
-                    </button> */}
-                  </div>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      </section>
+      {selectedJob && (
+        <JobApplicationFormModal
+          job={selectedJob}
+          onClose={() => setSelectedJob(null)}
+        />
+      )}
+    </>
   );
 }
