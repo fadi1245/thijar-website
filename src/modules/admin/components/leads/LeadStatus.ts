@@ -1,4 +1,4 @@
-import type { LeadStatus } from "@/modules/admin/types/admin.types";
+import type { LeadStatus } from "@/modules/leads/types/leads.types";
 
 export const leadStatusMeta: Record<
   LeadStatus,

@@ -1,14 +1,9 @@
 import { useState } from "react";
 import { Check, ArrowRight } from "lucide-react";
-
-// ─────────────────────────────────────────────────────────────
-// PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
-// Deploy → New deployment → Web app → "Anyone" access → copy /exec URL
-// ─────────────────────────────────────────────────────────────
-const GOOGLE_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzN7bexgQu8mHfs5gvc3CBmwFBBmdIesyTGnI52mDtV9NNRANgwbTrv7JrGuNT3iqH_/exec";
+import { useCreateLead } from "@/modules/leads/hooks/leads";
 
 type Status = "idle" | "sending" | "sent" | "error";
-type Field = "fullName" | "email" | "phone" | "message";
+type Field = "fullName" | "email" | "phone" | "service" | "message";
 type FieldErrors = Partial<Record<Field, string>>;
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -51,6 +46,7 @@ const describe = (field: Field, errors: FieldErrors) => ({
 });
 
 export function ContactFormSection() {
+  const createLead = useCreateLead();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -98,8 +94,7 @@ export function ContactFormSection() {
     e.preventDefault();
     const form = e.currentTarget;
 
-    // Honeypot: if the hidden field is filled it's almost certainly a bot.
-    // Pretend success so the bot learns nothing, but don't send anything.
+    // Honeypot: pretend success for bots without submitting anything.
     if (website.trim()) {
       setStatus("sent");
       resetForm();
@@ -107,18 +102,35 @@ export function ContactFormSection() {
     }
 
     const next: FieldErrors = {};
-    if (!fullName.trim()) next.fullName = "Please enter your full name.";
-    if (!email.trim()) next.email = "Please enter your email address.";
-    else if (!emailRegex.test(email.trim()))
+
+    if (!fullName.trim()) {
+      next.fullName = "Please enter your full name.";
+    }
+
+    if (!email.trim()) {
+      next.email = "Please enter your email address.";
+    } else if (!emailRegex.test(email.trim())) {
       next.email = "Please enter a valid email address.";
-    if (phone.trim() && !countryCode)
+    }
+
+    if (phone.trim() && !countryCode) {
       next.phone = "Please select a country code for your number.";
-    else if (phone.trim() && !phoneRegex.test(phone.trim()))
+    } else if (phone.trim() && !phoneRegex.test(phone.trim())) {
       next.phone = "Please enter a valid phone number.";
-    if (!message.trim()) next.message = "Please tell us what you need help with.";
+    }
+
+    if (!service.trim()) {
+      next.service = "Please select a service.";
+    }
+
+    if (!message.trim()) {
+      next.message = "Please tell us what you need help with.";
+    }
 
     setErrors(next);
+
     const firstInvalid = (Object.keys(next) as Field[])[0];
+
     if (firstInvalid) {
       (form.elements.namedItem(firstInvalid) as HTMLElement | null)?.focus();
       return fail("Please correct the highlighted fields.");
@@ -126,28 +138,30 @@ export function ContactFormSection() {
 
     setStatus("sending");
     setErrorMessage("");
+
     try {
-      await fetch(GOOGLE_SHEET_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors", // Apps Script doesn't return CORS headers; response is opaque
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim(),
-          company: company.trim(),
-          phone: phone.trim() ? `${countryCode} ${phone.trim()}` : "",
-          service,
-          message: message.trim(),
-          consent,
-          submittedAt: new Date().toISOString(),
-          source: "Website Contact Form",
-          website,
-        }),
+      await createLead.mutateAsync({
+        name: fullName.trim(),
+        email: email.trim(),
+        company: company.trim() || undefined,
+        phone: phone.trim()
+          ? `${countryCode} ${phone.trim()}`
+          : undefined,
+        service: service.trim(),
+        phoneConsent: consent,
+        message: message.trim(),
       });
+
       setStatus("sent");
       resetForm();
-    } catch (err) {
-      console.error(err);
-      fail("Something went wrong while sending. Please try again.");
+    } catch (error) {
+      console.error("Lead submission failed:", error);
+
+      fail(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while sending. Please try again.",
+      );
     }
   };
 
@@ -316,23 +330,37 @@ export function ContactFormSection() {
             )}
           </div>
 
-          <label className={labelClass}>
-            <span>Service interested in {optionalTag}</span>
-            <select
-              name="service"
-              value={service}
-              onChange={(e) => setService(e.target.value)}
-              className={inputClass}
-              data-testid="select-contact-service"
-            >
-              <option value="">Select a service</option>
-              {SERVICES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="grid gap-2">
+            <label className={labelClass}>
+              <span>Service interested in {requiredTag}</span>
+              <select
+                name="service"
+                required
+                value={service}
+                onChange={(e) => {
+                  setService(e.target.value);
+                  clearError("service");
+                }}
+                aria-invalid={errors.service ? true : undefined}
+                aria-describedby={errors.service ? "service-error" : undefined}
+                className={inputClass}
+                data-testid="select-contact-service"
+              >
+                <option value="">Select a service</option>
+                {SERVICES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {errors.service && (
+              <p id="service-error" className={errorClass}>
+                {errors.service}
+              </p>
+            )}
+          </div>
 
           <div className="grid gap-2">
             <label className={labelClass}>

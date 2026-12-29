@@ -1,7 +1,17 @@
 import { useMemo, useState } from "react";
 import { Eye, Inbox, Search } from "lucide-react";
-import { mockLeads } from "@/modules/admin/mocks/adminMockData";
-import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/modules/admin/types/admin.types";
+
+import {
+  LEAD_STATUSES,
+  type LeadListItem,
+  type LeadStatus,
+} from "@/modules/leads/types/leads.types";
+
+import {
+  useAdminLeads,
+  useDeleteLead,
+} from "@/modules/leads/hooks/leads";
+
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { ConfirmDialog } from "../shared/ConfirmDialog";
@@ -13,34 +23,57 @@ import { formatDate } from "@/lib/formData";
 import { LeadDetailModal } from "./LeadsDetailModal";
 
 export function LeadsPanel() {
-  const [leads, setLeads] = useState<Lead[]>(mockLeads);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | LeadStatus>("all");
-  // Store the id so the modal always shows the latest data after a status change
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [toDelete, setToDelete] = useState<Lead | null>(null);
+  const [toDelete, setToDelete] = useState<LeadListItem | null>(null);
 
-  const selected = leads.find((l) => l.id === selectedId) ?? null;
-  const newCount = leads.filter((l) => l.status === "new").length;
+  const {
+    data: leads = [],
+    isPending,
+    isError,
+    error,
+  } = useAdminLeads({
+    limit: 100,
+    direction: "next",
+  });
+
+  const deleteLead = useDeleteLead();
+
+  const selected = leads.find((lead) => lead.id === selectedId) ?? null;
+
+  const newCount = leads.filter((lead) => lead.status === "new").length;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+
     return leads
-      .filter((l) => statusFilter === "all" || l.status === statusFilter)
       .filter(
-        (l) =>
+        (lead) => statusFilter === "all" || lead.status === statusFilter,
+      )
+      .filter(
+        (lead) =>
           !q ||
-          l.name.toLowerCase().includes(q) ||
-          l.email.toLowerCase().includes(q) ||
-          (l.company ?? "").toLowerCase().includes(q) ||
-          (l.service ?? "").toLowerCase().includes(q) ||
-          l.message.toLowerCase().includes(q),
+          lead.name.toLowerCase().includes(q) ||
+          (lead.email ?? "").toLowerCase().includes(q) ||
+          (lead.company ?? "").toLowerCase().includes(q) ||
+          (lead.service ?? "").toLowerCase().includes(q) ||
+          (lead.message ?? "").toLowerCase().includes(q),
       )
       .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
   }, [leads, query, statusFilter]);
 
-  function handleStatusChange(id: string, status: LeadStatus) {
-    setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)));
+  function handleDelete() {
+    if (!toDelete) return;
+
+    deleteLead.reset();
+
+    deleteLead.mutate(toDelete.id, {
+      onSuccess: () => {
+        setToDelete(null);
+        setSelectedId(null);
+      },
+    });
   }
 
   return (
@@ -55,31 +88,50 @@ export function LeadsPanel() {
             aria-hidden="true"
             className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]"
           />
+
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by name, company, email or message"
             aria-label="Search leads"
             className={`${inputClass} !mt-0 pl-10`}
           />
         </div>
+
         <select
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as "all" | LeadStatus)}
+          onChange={(event) =>
+            setStatusFilter(event.target.value as "all" | LeadStatus)
+          }
           aria-label="Filter by status"
           className={`${inputClass} !mt-0`}
         >
           <option value="all">All statuses</option>
-          {LEAD_STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {leadStatusMeta[s].label}
+
+          {LEAD_STATUSES.map((status) => (
+            <option key={status} value={status}>
+              {leadStatusMeta[status].label}
             </option>
           ))}
         </select>
       </div>
 
-      {filtered.length === 0 ? (
+      {deleteLead.isError && (
+        <p role="alert" className="mb-4 text-sm text-red-600">
+          {deleteLead.error.message || "Failed to delete lead."}
+        </p>
+      )}
+
+      {isPending ? (
+        <p className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
+          Loading leads...
+        </p>
+      ) : isError ? (
+        <p role="alert" className="py-8 text-center text-sm text-red-600">
+          {error instanceof Error ? error.message : "Failed to load leads."}
+        </p>
+      ) : filtered.length === 0 ? (
         <EmptyState
           icon={Inbox}
           title={leads.length === 0 ? "No leads yet" : "No leads found"}
@@ -96,41 +148,75 @@ export function LeadsPanel() {
             <table className="w-full text-left text-sm">
               <thead className="bg-[#eaf5f6] text-xs text-[hsl(var(--muted-foreground))]">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">Name</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Service</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Message</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Received</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Status</th>
-                  <th scope="col" className="px-4 py-3 text-right font-semibold">
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Name
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Service
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Message
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Received
+                  </th>
+                  <th scope="col" className="px-4 py-3 font-semibold">
+                    Status
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-right font-semibold"
+                  >
                     <span className="sr-only">Actions</span>
                   </th>
                 </tr>
               </thead>
+
               <tbody className="divide-y divide-[hsl(var(--primary)/.1)]">
-                {filtered.map((l) => (
-                  <tr key={l.id} className="hover:bg-[#eaf5f6]/50">
+                {filtered.map((lead) => (
+                  <tr key={lead.id} className="hover:bg-[#eaf5f6]/50">
                     <td className="px-4 py-3">
-                      <p className="font-bold text-[hsl(var(--primary))]">{l.name}</p>
-                      <p className="text-xs text-[hsl(var(--muted-foreground))]">{l.email}</p>
-                      {l.company && (
-                        <p className="text-xs text-[hsl(var(--muted-foreground))]">{l.company}</p>
+                      <p className="font-bold text-[hsl(var(--primary))]">
+                        {lead.name}
+                      </p>
+
+                      <p className="text-xs text-[hsl(var(--muted-foreground))]">
+                        {lead.email || "No email provided"}
+                      </p>
+
+                      {lead.company && (
+                        <p className="text-xs text-[hsl(var(--muted-foreground))]">
+                          {lead.company}
+                        </p>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-[hsl(var(--primary))]">{l.service || "—"}</td>
+
+                    <td className="px-4 py-3 text-[hsl(var(--primary))]">
+                      {lead.service || "—"}
+                    </td>
+
                     <td className="max-w-xs px-4 py-3 text-[hsl(var(--muted-foreground))]">
-                      <p className="truncate">{l.message}</p>
+                      <p className="truncate">
+                        {lead.message || "No message provided"}
+                      </p>
                     </td>
+
                     <td className="whitespace-nowrap px-4 py-3 text-[hsl(var(--primary))]">
-                      {formatDate(l.receivedAt)}
+                      {formatDate(lead.receivedAt)}
                     </td>
+
                     <td className="px-4 py-3">
-                      <StatusPill tone={leadStatusMeta[l.status].tone}>
-                        {leadStatusMeta[l.status].label}
+                      <StatusPill tone={leadStatusMeta[lead.status].tone}>
+                        {leadStatusMeta[lead.status].label}
                       </StatusPill>
                     </td>
+
                     <td className="px-4 py-3">
                       <div className="flex justify-end">
-                        <IconButton label={`View ${l.name}'s message`} onClick={() => setSelectedId(l.id)}>
+                        <IconButton
+                          label={`View ${lead.name}'s message`}
+                          onClick={() => setSelectedId(lead.id)}
+                        >
                           <Eye className="h-4 w-4" />
                         </IconButton>
                       </div>
@@ -143,32 +229,46 @@ export function LeadsPanel() {
 
           {/* Mobile cards */}
           <ul className="grid gap-3 md:hidden">
-            {filtered.map((l) => (
-              <li key={l.id} className="rounded-xl border border-[hsl(var(--primary)/.12)] p-4">
+            {filtered.map((lead) => (
+              <li
+                key={lead.id}
+                className="rounded-xl border border-[hsl(var(--primary)/.12)] p-4"
+              >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-bold text-[hsl(var(--primary))]">{l.name}</p>
+                    <p className="font-bold text-[hsl(var(--primary))]">
+                      {lead.name}
+                    </p>
+
                     <p className="mt-0.5 break-words text-xs text-[hsl(var(--muted-foreground))]">
-                      {l.email}
+                      {lead.email || "No email provided"}
                     </p>
                   </div>
-                  <StatusPill tone={leadStatusMeta[l.status].tone}>
-                    {leadStatusMeta[l.status].label}
+
+                  <StatusPill tone={leadStatusMeta[lead.status].tone}>
+                    {leadStatusMeta[lead.status].label}
                   </StatusPill>
                 </div>
-                {(l.company || l.service) && (
+
+                {(lead.company || lead.service) && (
                   <p className="mt-2 text-xs font-semibold text-[hsl(var(--primary))]">
-                    {[l.company, l.service].filter(Boolean).join(" · ")}
+                    {[lead.company, lead.service].filter(Boolean).join(" · ")}
                   </p>
                 )}
+
                 <p className="mt-2 line-clamp-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
-                  {l.message}
+                  {lead.message || "No message provided"}
                 </p>
+
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <span className="text-xs text-[hsl(var(--muted-foreground))]">
-                    {formatDate(l.receivedAt)}
+                    {formatDate(lead.receivedAt)}
                   </span>
-                  <Button variant="secondary" onClick={() => setSelectedId(l.id)}>
+
+                  <Button
+                    variant="secondary"
+                    onClick={() => setSelectedId(lead.id)}
+                  >
                     <Eye className="h-4 w-4" />
                     View
                   </Button>
@@ -181,8 +281,7 @@ export function LeadsPanel() {
 
       {selected && (
         <LeadDetailModal
-          lead={selected}
-          onStatusChange={(status) => handleStatusChange(selected.id, status)}
+          leadId={selected.id}
           onDelete={() => setToDelete(selected)}
           onClose={() => setSelectedId(null)}
         />
@@ -191,13 +290,9 @@ export function LeadsPanel() {
       {toDelete && (
         <ConfirmDialog
           title="Delete lead?"
-          message={`The message from "${toDelete.name}" will be permanently removed. This can't be undone.`}
+          message={`The lead from "${toDelete.name}" will be removed from the admin panel. This can't be undone.`}
           onCancel={() => setToDelete(null)}
-          onConfirm={() => {
-            setLeads((prev) => prev.filter((l) => l.id !== toDelete.id));
-            setToDelete(null);
-            setSelectedId(null);
-          }}
+          onConfirm={handleDelete}
         />
       )}
     </AdminPanel>
