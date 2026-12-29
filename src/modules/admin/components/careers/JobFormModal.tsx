@@ -25,7 +25,7 @@ export function JobFormModal({
   const [title, setTitle] = useState(job?.title ?? "");
   const [location, setLocation] = useState(job?.location ?? "");
   const [employmentType, setEmploymentType] = useState<EmploymentType>(
-    job?.employmentType ?? "Full-time",
+    job?.employmentType ?? "full_time",
   );
   const [experience, setExperience] = useState(job?.experience ?? "");
   const [description, setDescription] = useState(job?.description ?? "");

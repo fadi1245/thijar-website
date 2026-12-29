@@ -1,15 +1,4 @@
-import { useEffect, useState } from "react";
-import { sanity } from "@/lib/sanity";
-
-interface Job {
-  _id: string;
-  title: string;
-  location: string;
-  employmentType: string;
-  experience: string;
-  description: string;
-  status: string;
-}
+import { usePublicJobListings } from "@/modules/careers/hooks/job-listings";
 
 /* ---------- Small inline icons (no extra dependency) ---------- */
 const iconProps = {
@@ -87,24 +76,18 @@ function JobSkeleton() {
 }
 
 export function CareerStatusSection() {
-  const [jobs, setJobs] = useState<Job[]>([]);
-  const [loading, setLoading] = useState(true);
+  const {
+    data: jobs = [],
+    isPending,
+    isError,
+    error,
+  } = usePublicJobListings();
 
-  useEffect(() => {
-    sanity
-      .fetch(`*[_type == "job" && status == "open"] | order(publishedAt desc)`)
-      .then((data) => {
-        setJobs(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error(error);
-        setLoading(false);
-      });
-  }, []);
+  // Only display open jobs.
+  const openJobs = jobs.filter((job) => job.status === "open");
 
   /* ---------- Loading ---------- */
-  if (loading) {
+  if (isPending) {
     return (
       <section
         className="bg-[#eaf5f6] py-12 sm:py-16 lg:py-20"
@@ -122,8 +105,31 @@ export function CareerStatusSection() {
     );
   }
 
+  /* ---------- Error ---------- */
+  if (isError) {
+    return (
+      <section className="bg-[#eaf5f6] py-12 sm:py-16 lg:py-20">
+        <div className="container-tajin">
+          <div className="mx-auto max-w-3xl rounded-2xl border border-[hsl(var(--primary)/.15)] bg-white px-5 py-12 text-center sm:px-10 sm:py-16">
+            <Badge>ERROR</Badge>
+
+            <h2 className="font-display mt-6 text-2xl font-extrabold text-[hsl(var(--primary))] sm:text-3xl">
+              Unable to load job openings.
+            </h2>
+
+            <p className="mt-4 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+              {error instanceof Error
+                ? error.message
+                : "Something went wrong. Please try again later."}
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   /* ---------- Empty ---------- */
-  if (jobs.length === 0) {
+  if (openJobs.length === 0) {
     return (
       <section className="bg-[#eaf5f6] py-12 sm:py-16 lg:py-20">
         <div className="container-tajin">
@@ -157,7 +163,8 @@ export function CareerStatusSection() {
           </h2>
 
           <p className="mt-3 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
-            {jobs.length} open {jobs.length === 1 ? "position" : "positions"}
+            {openJobs.length} open{" "}
+            {openJobs.length === 1 ? "position" : "positions"}
           </p>
 
           
@@ -167,8 +174,8 @@ export function CareerStatusSection() {
         </div>
 
         <ul className="mx-auto grid max-w-4xl gap-4 sm:gap-5">
-          {jobs.map((job) => (
-            <li key={job._id}>
+          {openJobs.map((job) => (
+            <li key={job.id}>
               <article className="group relative overflow-hidden rounded-2xl border border-[hsl(var(--primary)/.12)] bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
                 {/* Accent rail */}
                 <span
@@ -185,7 +192,9 @@ export function CareerStatusSection() {
                     <ul className="mt-4 flex flex-wrap gap-2">
                       <MetaItem icon={<PinIcon />}>{job.location}</MetaItem>
                       <MetaItem icon={<BriefcaseIcon />}>
-                        {job.employmentType}
+                        {job.employmentType
+                          .replace("_", "-")
+                          .replace(/^./, (character) => character.toUpperCase())}
                       </MetaItem>
                       <MetaItem icon={<ClockIcon />}>
                         {job.experience} Years Experience

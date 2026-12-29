@@ -44,7 +44,7 @@ export const mockJobs: Job[] = [
     id: "job-1",
     title: "Senior Accountant",
     location: "Kochi, India",
-    employmentType: "Full-time",
+    employmentType: "full_time",
     experience: "4-6",
     description:
       "Own month-end close, VAT filing and financial reporting for a portfolio of clients across the GCC.\nWork closely with auditors and the ERP implementation team.",
@@ -54,7 +54,7 @@ export const mockJobs: Job[] = [
     id: "job-2",
     title: "ERP Implementation Consultant",
     location: "Dubai, UAE",
-    employmentType: "Full-time",
+    employmentType: "full_time",
     experience: "2-4",
     description:
       "Configure THIJAR ERP for new clients, run training sessions and support go-live. Experience with ZATCA e-invoicing is a plus.",
@@ -64,7 +64,7 @@ export const mockJobs: Job[] = [
     id: "job-3",
     title: "Audit Associate",
     location: "Manama, Bahrain",
-    employmentType: "Contract",
+    employmentType: "full_time",
     experience: "1-3",
     description:
       "Support statutory and internal audit engagements, prepare working papers and communicate findings to the engagement lead.",
@@ -74,7 +74,7 @@ export const mockJobs: Job[] = [
     id: "job-4",
     title: "Frontend Developer Intern",
     location: "Remote",
-    employmentType: "Internship",
+    employmentType: "full_time",
     experience: "0-1",
     description:
       "Help build and polish internal tools in React and TypeScript, working alongside the product team.",

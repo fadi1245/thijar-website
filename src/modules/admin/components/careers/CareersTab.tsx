@@ -1,22 +1,21 @@
 import { useState } from "react";
-import { mockJobs } from "@/modules/admin/mocks/adminMockData";
-import type { Job } from "@/modules/admin/types/admin.types";
+import { useAdminJobListings } from "@/modules/careers/hooks/job-listings";
 import { AdminPageHeader } from "../shared/AdminPageHeader";
-import { JobsPanel } from "./JobsPanel";
 import { ApplicationsPanel } from "./ApplicationPanel";
+import { JobsPanel } from "./JobsPanel";
 import { SubTabs } from "./SubTabs";
 
 type View = "jobs" | "applications";
 
-const views: { id: View; label: string }[] = [
+const views = [
   { id: "jobs", label: "Jobs" },
   { id: "applications", label: "Applications" },
 ];
 
 export function CareersTab() {
   const [view, setView] = useState<View>("jobs");
-  // Held here so both views share the same jobs (titles, filter options)
-  const [jobs, setJobs] = useState<Job[]>(mockJobs);
+
+  const { data: jobs = [], isPending, isError, error } = useAdminJobListings();
 
   return (
     <>
@@ -24,9 +23,25 @@ export function CareersTab() {
         title="Jobs & careers"
         description="Manage job listings and review applications."
       />
-      <SubTabs items={views} value={view} onChange={setView} />
+
+      <SubTabs
+        items={views}
+        value={view}
+        onChange={(value) => setView(value as View)}
+      />
+
       {view === "jobs" ? (
-        <JobsPanel jobs={jobs} setJobs={setJobs} />
+        isPending ? (
+          <p>Loading job listings...</p>
+        ) : isError ? (
+          <p role="alert">
+            {error instanceof Error
+              ? error.message
+              : "Failed to load job listings."}
+          </p>
+        ) : (
+          <JobsPanel jobs={jobs} />
+        )
       ) : (
         <ApplicationsPanel jobs={jobs} />
       )}

@@ -1,17 +1,39 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
-import { Briefcase, Clock, MapPin, Pencil, Plus, Trash2, Users } from "lucide-react";
+import { useState } from "react";
+import {
+  Briefcase,
+  Clock,
+  MapPin,
+  Pencil,
+  Plus,
+  Trash2,
+  Users,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { mockApplications } from "@/modules/admin/mocks/adminMockData";
-import type { Job } from "@/modules/admin/types/admin.types";
+import {
+  EMPLOYMENT_TYPE_LABELS,
+  type Job,
+} from "@/modules/admin/types/admin.types";
 import { AdminPanel } from "../shared/AdminPanel";
 import { Button, IconButton } from "../shared/Button";
 import { ConfirmDialog } from "../shared/ConfirmDialog";
 import { EmptyState } from "../shared/EmptyState";
 import { StatusPill } from "../shared/StatusPill";
 import { JobFormModal } from "./JobFormModal";
+import {
+  useCreateJobListing,
+  useUpdateJobListing,
+  useDeleteJobListing,
+} from "@/modules/careers/hooks/job-listings";
 
 /* ---------- Small helper ---------- */
-function MetaItem({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+function MetaItem({
+  icon,
+  children,
+}: {
+  icon: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <li className="inline-flex items-center gap-2 rounded-lg bg-[#eaf5f6] px-3 py-1.5 text-[13px] font-medium text-[hsl(var(--primary))]">
       <span className="text-[hsl(var(--accent))]">{icon}</span>
@@ -22,15 +44,15 @@ function MetaItem({ icon, children }: { icon: ReactNode; children: ReactNode }) 
 
 type FormState = { mode: "add" } | { mode: "edit"; job: Job } | null;
 
-export function JobsPanel({
-  jobs,
-  setJobs,
-}: {
-  jobs: Job[];
-  setJobs: Dispatch<SetStateAction<Job[]>>;
-}) {
+export function JobsPanel({ jobs }: { jobs: Job[] }) {
   const [form, setForm] = useState<FormState>(null);
   const [toDelete, setToDelete] = useState<Job | null>(null);
+
+  const createJob = useCreateJobListing();
+  const updateJob = useUpdateJobListing();
+  const deleteJob = useDeleteJobListing();
+  const mutationError =
+  createJob.error ?? updateJob.error ?? deleteJob.error;
 
   const addButton = (
     <Button onClick={() => setForm({ mode: "add" })}>
@@ -43,13 +65,25 @@ export function JobsPanel({
     mockApplications.filter((a) => a.jobId === jobId).length;
 
   function handleSave(data: Omit<Job, "id">) {
+    createJob.reset();
+    updateJob.reset();
+    deleteJob.reset();
+
     if (form?.mode === "edit") {
-      const id = form.job.id;
-      setJobs((prev) => prev.map((j) => (j.id === id ? { ...j, ...data } : j)));
+      updateJob.mutate(
+        {
+          id: form.job.id,
+          payload: data,
+        },
+        {
+          onSuccess: () => setForm(null),
+        },
+      );
     } else {
-      setJobs((prev) => [{ id: crypto.randomUUID(), ...data }, ...prev]);
+      createJob.mutate(data, {
+        onSuccess: () => setForm(null),
+      });
     }
-    setForm(null);
   }
 
   const openCount = jobs.filter((j) => j.status === "open").length;
@@ -60,6 +94,12 @@ export function JobsPanel({
       description={`${jobs.length} ${jobs.length === 1 ? "job" : "jobs"}, ${openCount} open and visible on the careers page.`}
       action={jobs.length > 0 ? addButton : undefined}
     >
+      {mutationError && (
+        <p role="alert" className="mb-4 text-sm text-red-600">
+          {mutationError.message || "Something went wrong. Please try again."}
+        </p>
+      )}
+
       {jobs.length === 0 ? (
         <EmptyState
           icon={Briefcase}
@@ -86,15 +126,19 @@ export function JobsPanel({
                       <h3 className="break-words text-lg font-bold leading-snug text-[hsl(var(--primary))]">
                         {job.title}
                       </h3>
-                      <StatusPill tone={job.status === "open" ? "green" : "slate"}>
+                      <StatusPill
+                        tone={job.status === "open" ? "green" : "slate"}
+                      >
                         {job.status === "open" ? "Open" : "Closed"}
                       </StatusPill>
                     </div>
 
                     <ul className="mt-3 flex flex-wrap gap-2">
-                      <MetaItem icon={<MapPin className="h-4 w-4" />}>{job.location}</MetaItem>
+                      <MetaItem icon={<MapPin className="h-4 w-4" />}>
+                        {job.location}
+                      </MetaItem>
                       <MetaItem icon={<Briefcase className="h-4 w-4" />}>
-                        {job.employmentType}
+                        {EMPLOYMENT_TYPE_LABELS[job.employmentType]}
                       </MetaItem>
                       <MetaItem icon={<Clock className="h-4 w-4" />}>
                         {job.experience} Years Experience
@@ -110,10 +154,17 @@ export function JobsPanel({
                   </div>
 
                   <div className="flex shrink-0 gap-1.5">
-                    <IconButton label={`Edit ${job.title}`} onClick={() => setForm({ mode: "edit", job })}>
+                    <IconButton
+                      label={`Edit ${job.title}`}
+                      onClick={() => setForm({ mode: "edit", job })}
+                    >
                       <Pencil className="h-4 w-4" />
                     </IconButton>
-                    <IconButton label={`Delete ${job.title}`} tone="danger" onClick={() => setToDelete(job)}>
+                    <IconButton
+                      label={`Delete ${job.title}`}
+                      tone="danger"
+                      onClick={() => setToDelete(job)}
+                    >
                       <Trash2 className="h-4 w-4" />
                     </IconButton>
                   </div>
@@ -138,8 +189,13 @@ export function JobsPanel({
           message={`"${toDelete.title}" will be removed from the careers page. This can't be undone.`}
           onCancel={() => setToDelete(null)}
           onConfirm={() => {
-            setJobs((prev) => prev.filter((j) => j.id !== toDelete.id));
-            setToDelete(null);
+            createJob.reset();
+            updateJob.reset();
+            deleteJob.reset();
+
+            deleteJob.mutate(toDelete.id, {
+              onSuccess: () => setToDelete(null),
+            });
           }}
         />
       )}
