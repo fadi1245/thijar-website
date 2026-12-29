@@ -3,7 +3,7 @@ import { Navigate, useLocation } from "react-router";
 
 import { useCurrentAdmin } from "@/modules/auth/hooks/useCurrentAdmin";
 import { useSessionRenewal } from "@/modules/auth/hooks/useSessionRenewal";
-import { AdminRouteError } from "@/layouts/admin/AdminRouteError";
+import { AdminRouteError } from "@/app/errors/AdminRouteError";
 
 interface ProtectedRouteProps {
   children: ReactNode;

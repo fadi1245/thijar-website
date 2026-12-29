@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Navigate } from "react-router";
 
 import { useCurrentAdmin } from "@/modules/auth/hooks/useCurrentAdmin";
-import { AdminRouteError } from "@/layouts/admin/AdminRouteError";
+import { AdminRouteError } from "@/app/errors/AdminRouteError";
 
 interface GuestRouteProps {
   children: ReactNode;

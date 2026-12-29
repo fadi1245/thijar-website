@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { Outlet, useLocation } from "react-router";
 
-import { Header } from "@/shared/components/layouts/Header";
-import { Footer } from "@/shared/components/layouts/Footer";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 export function RootLayout() {
   const { pathname } = useLocation();

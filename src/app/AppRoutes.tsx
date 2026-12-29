@@ -8,12 +8,12 @@ import {
   NotFound,
 } from "@/app/errors/RouteStatus";
 
-import { HomePage } from "@/routes";
-import { AboutPage } from "@/routes/about-us";
-import { ServicesPage } from "@/routes/service";
-import { ERPPage } from "@/routes/erp";
-import { CareersPage } from "@/routes/careers";
-import { ContactPage } from "@/routes/contact-us";
+import { HomePage } from "@/modules/home/pages";
+import { AboutPage } from "@/modules/about/pages/about-us";
+import { ServicesPage } from "@/modules/service/pages/service";
+import { ERPPage } from "@/modules/erp/pages/erp";
+import { CareersPage } from "@/modules/careers/pages/careers";
+import { ContactPage } from "@/modules/leads/pages/contact-us";
 import { AdminPage } from "@/modules/admin/pages/AdminPage";
 
 import { GuestRoute } from "@/routes/GuestRoute";

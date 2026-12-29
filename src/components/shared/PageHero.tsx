@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { Globe2 } from "lucide-react";
 import { Suspense, useRef } from "react";
-import { useMediaQuery } from "@/lib/useMediaQuery";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export function PageHero({
   // label,
