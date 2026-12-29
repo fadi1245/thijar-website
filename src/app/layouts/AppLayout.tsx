@@ -1,8 +1,22 @@
 import { useEffect } from "react";
-import { MotionConfig, } from "framer-motion";
-import { Outlet } from "react-router";
+import { MotionConfig } from "framer-motion";
+import { Outlet, useLocation, useNavigationType } from "react-router";
 
 export function AppLayout() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+
+  // Reset scroll for new navigations.
+  // Preserve browser back/forward navigation behavior.
+  useEffect(() => {
+    if (navigationType === "POP") return;
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [location.key, navigationType]);
   useEffect(() => {
     let cancelled = false;
 

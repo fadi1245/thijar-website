@@ -1,7 +1,7 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import logo from "@/assets/logo/logo.jpeg";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 // `as const` keeps the paths literal so <Link to> type-checks them
 const nav = [
@@ -62,23 +62,23 @@ export function Header() {
           aria-label="Primary navigation"
         >
           {nav.map(([label, href]) => (
-            <Link
+            <NavLink
               key={href}
               to={href}
               className="focus-ring relative text-[13px] font-medium text-white/75 transition-colors hover:text-white after:absolute after:bottom-[-6px] after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:bg-white after:transition-all after:duration-300 hover:after:w-full [&.active]:text-white [&.active]:after:w-full"
               data-testid={`link-nav-${href.slice(1).replace("-", "")}`}
             >
               {label}
-            </Link>
+            </NavLink>
           ))}
-          <Link
+          <NavLink
             to="/contact-us"
             className="focus-ring group inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2.5 text-[13px] font-semibold text-white transition-all hover:border-white/65 hover:bg-white/10 [&.active]:border-white [&.active]:bg-white/15"
             data-testid="link-nav-contact"
           >
             Start a conversation{" "}
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
+          </NavLink>
         </nav>
 
         <button
@@ -101,7 +101,7 @@ export function Header() {
           aria-label="Mobile navigation"
         >
           {nav.map(([label, href]) => (
-            <Link
+            <NavLink
               key={href}
               to={href}
               onClick={() => setOpen(false)}
@@ -109,16 +109,16 @@ export function Header() {
               data-testid={`link-mobile-${href.slice(1).replace("-", "")}`}
             >
               {label}
-            </Link>
+            </NavLink>
           ))}
-          <Link
+          <NavLink
             to="/contact-us"
             onClick={() => setOpen(false)}
             className="focus-ring mt-2 block rounded-xl bg-[hsl(var(--accent))] px-4 py-3 text-center text-sm font-semibold text-white [&.active]:ring-2 [&.active]:ring-white/70"
             data-testid="link-mobile-contact"
           >
             Start a conversation
-          </Link>
+          </NavLink>
         </nav>
       )}
     </header>

@@ -6,12 +6,12 @@ import { useMotionMode } from "@/hooks/useMotionMode";
 import { SectionLabel } from "@/components/shared/SectionLabel";
 
 // ---- Desktop (lg+) only: the original 3D card flip + pill stagger ---------
-const cardContainerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.18, delayChildren: 0.1 },
-  },
-};
+// const cardContainerVariants: Variants = {
+//   hidden: {},
+//   visible: {
+//     transition: { staggerChildren: 0.18, delayChildren: 0.1 },
+//   },
+// };
 
 const cardItemVariants: Variants = {
   hidden: {
@@ -80,27 +80,29 @@ export function ERPFeatures() {
 
   // Desktop: parent-driven stagger. Mobile: no parent animation, each card
   // reveals on its own as it enters the screen.
-  const containerMotion = isFull
-    ? {
-        variants: cardContainerVariants,
-        initial: "hidden",
-        whileInView: "visible",
-        viewport: { once: true, margin: "-100px" },
-      }
-    : {};
+  // const containerMotion = isFull
+  //   ? {
+  //       variants: cardContainerVariants,
+  //       initial: "hidden",
+  //       whileInView: "visible",
+  //       viewport: { once: true, margin: "-100px" },
+  //     }
+  //   : {};
 
   const cardMotion = isFull
-    ? {
-        variants: cardItemVariants,
-        style: { transformOrigin: "top center" },
-      }
-    : {
-        // simple opacity + small translateY: no rotateX, no perspective, no scale
-        initial: { opacity: 0, y: mode === "lite" ? 16 : 0 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.1 },
-        transition: { duration: 0.4, ease: "easeOut" as const },
-      };
+  ? {
+      variants: cardItemVariants,
+      initial: "hidden",
+      whileInView: "visible",
+      viewport: { once: true, amount: 0.1 },
+      style: { transformOrigin: "top center" },
+    }
+  : {
+      initial: { opacity: 0, y: mode === "lite" ? 16 : 0 },
+      whileInView: { opacity: 1, y: 0 },
+      viewport: { once: true, amount: 0.1 },
+      transition: { duration: 0.4, ease: "easeOut" as const },
+    };
 
   return (
     <section className="bg-[#eaf5f6] py-20 md:py-24">
@@ -112,7 +114,6 @@ export function ERPFeatures() {
         <SectionLabel>BUILT FOR THE WORK THAT MATTERS</SectionLabel>
         <motion.div
           className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-[hsl(var(--primary)/.14)] bg-[hsl(var(--primary)/.14)] md:grid-cols-2"
-          {...containerMotion}
         >
           {items.map(({ icon: Icon, title, text, tags }, index) => (
             <motion.article
