@@ -1,0 +1,355 @@
+Folder PATH listing for volume Acer
+Volume serial number is 66A0-7673
+C:\USERS\MOHAM\ONEDRIVE\DESKTOP\NEW WEB\THIJAR-WEBSITE\SRC
+|   entry-server.tsx
+|   main.tsx
+|   
++---api
+|   \---axios
+|           api-client.ts
+|           api-error.ts
+|           csrf.ts
+|           
++---app
+|   |   AppRoutes.tsx
+|   |   
+|   +---errors
+|   |       RouteStatus.tsx
+|   |       
+|   +---layouts
+|   |       AppLayout.tsx
+|   |       PublicLayout.tsx
+|   |       
+|   \---providers
+|           AppProviders.tsx
+|           query-client.ts
+|           QueryProvider.tsx
+|           
++---assets
+|   |   hero.png
+|   |   react.svg
+|   |   vite.svg
+|   |   
+|   +---images
+|   |       aboutImage.png
+|   |       aboutUs.png
+|   |       career.avif
+|   |       erp.png
+|   |       erpDashboard.png
+|   |       pos-screen.png
+|   |       service.jpeg
+|   |       
+|   \---logo
+|           clientlogo.png
+|           logo.jpeg
+|           textLogo.png
+|           
++---components
+|   +---layout
+|   |       Logo.tsx
+|   |       RootLayout.tsx
+|   |       
+|   +---sections
+|   |       MetricCounter.tsx
+|   |       
+|   +---services
+|   +---shared
+|   |       PageHero.tsx
+|   |       SectionLabel.tsx
+|   |       
+|   \---ui
+|           AboutHeroIllustration.css
+|           AboutHeroIllustration.tsx
+|           AnimatedLogo.css
+|           AnimatedLogo.tsx
+|           CareerIllustration.css
+|           CareerIllustration.tsx
+|           ContactUsIllustration.css
+|           ContactUsIllustration.tsx
+|           ERPIllustration.css
+|           ERPIllustration.tsx
+|           illustrations.ts
+|           ServiceIllustration.css
+|           ServiceIllustration.tsx
+|           
++---data
+|       siteData.ts
+|       
++---hooks
+|       useMotionMode.ts
+|       
++---layouts
+|   \---admin
+|           AdminRouteError.tsx
+|           
++---lib
+|       formData.ts
+|       formFileSize.ts
+|       revealAnimation.tsx
+|       sanity.ts
+|       seo.tsx
+|       useMediaQuery.ts
+|       utils.ts
+|       
++---modules
+|   +---about
+|   |   +---components
+|   |   |       AboutCTASection.tsx
+|   |   |       AboutOverviewSection.tsx
+|   |   |       AboutServicesSections.tsx
+|   |   |       TeamExpertiseSection.tsx
+|   |   |       TimelineMileStone.tsx
+|   |   |       
+|   |   \---pages
+|   |           about-us.tsx
+|   |           
+|   +---admin
+|   |   +---components
+|   |   |   +---careers
+|   |   |   |       ApplicationPanel.tsx
+|   |   |   |       CareersTab.tsx
+|   |   |   |       JobFormModal.tsx
+|   |   |   |       JobsPanel.tsx
+|   |   |   |       SubTabs.tsx
+|   |   |   |       
+|   |   |   +---content
+|   |   |   |       ClientLogosPanel.tsx
+|   |   |   |       ContactInfoPanel.tsx
+|   |   |   |       ContentTab.tsx
+|   |   |   |       ProductPanel.tsx
+|   |   |   |       
+|   |   |   +---layout
+|   |   |   |       AdminSideBar.tsx
+|   |   |   |       
+|   |   |   +---leads
+|   |   |   |       LeadsDetailModal.tsx
+|   |   |   |       LeadsPanel.tsx
+|   |   |   |       LeadsTab.tsx
+|   |   |   |       LeadStatus.ts
+|   |   |   |       
+|   |   |   \---shared
+|   |   |           AdminPageHeader.tsx
+|   |   |           AdminPanel.tsx
+|   |   |           Button.tsx
+|   |   |           ConfirmDialog.tsx
+|   |   |           EmptyState.tsx
+|   |   |           FormField.tsx
+|   |   |           Modal.tsx
+|   |   |           StatusPill.tsx
+|   |   |           
+|   |   +---layouts
+|   |   |       AdminShell.tsx
+|   |   |       
+|   |   +---mocks
+|   |   |       adminMockData.ts
+|   |   |       
+|   |   +---pages
+|   |   |       AdminPage.tsx
+|   |   |       
+|   |   \---types
+|   |           admin.types.ts
+|   |           
+|   +---auth
+|   |   +---api
+|   |   |       auth.api.ts
+|   |   |       auth.keys.ts
+|   |   |       
+|   |   +---components
+|   |   |       LoginForm.tsx
+|   |   |       
+|   |   +---hooks
+|   |   |       useCurrentAdmin.ts
+|   |   |       useLogin.ts
+|   |   |       useLogout.ts
+|   |   |       useSessionRenewal.ts
+|   |   |       
+|   |   +---pages
+|   |   |       AdminLoginPage.tsx
+|   |   |       
+|   |   +---types
+|   |   |       auth.types.ts
+|   |   |       
+|   |   \---validations
+|   |           login.schema.ts
+|   |           
+|   +---careers
+|   |   +---api
+|   |   |   +---job-applications
+|   |   |   |       job-applications.api.ts
+|   |   |   |       job-applications.keys.ts
+|   |   |   |       
+|   |   |   \---job-listing
+|   |   |           job-listings.api.ts
+|   |   |           job-listings.keys.ts
+|   |   |           
+|   |   +---components
+|   |   |   \---public
+|   |   |       |   CareerBenefitSection.tsx
+|   |   |       |   CarrerCultureSection.tsx
+|   |   |       |   
+|   |   |       +---job-applications
+|   |   |       |       JobApplicationFormModal.tsx
+|   |   |       |       
+|   |   |       \---job-listing
+|   |   |               CareerStatusSection.tsx
+|   |   |               
+|   |   +---hooks
+|   |   |   +---job-applications
+|   |   |   |       index.ts
+|   |   |   |       useAdminJobApplication.ts
+|   |   |   |       useAdminJobApplications.ts
+|   |   |   |       useDeleteJobApplication.ts
+|   |   |   |       useJobApplicationCvDownloadUrl.ts
+|   |   |   |       useSubmitJobApplication.ts
+|   |   |   |       useUpdateJobApplicationStatus.ts
+|   |   |   |       
+|   |   |   \---job-listings
+|   |   |           index.ts
+|   |   |           useAdminJobListings.ts
+|   |   |           useCreateJobListing.ts
+|   |   |           useDeleteJobListing.ts
+|   |   |           usePublicJobListings.ts
+|   |   |           useUpdateJobListing.ts
+|   |   |           
+|   |   +---pages
+|   |   |       careers.tsx
+|   |   |       
+|   |   \---types
+|   |           job-applications.types.ts
+|   |           job-listings.types.ts
+|   |           
+|   +---erp
+|   |   +---components
+|   |   |       ERPBenefits.tsx
+|   |   |       ERPCTA.tsx
+|   |   |       ERPDashboard.tsx
+|   |   |       ERPFeatures.tsx
+|   |   |       ERPHero.tsx
+|   |   |       ERPImplementation.tsx
+|   |   |       ERPPromise.tsx
+|   |   |       ERPReports.tsx
+|   |   |       ERPUserViews.tsx
+|   |   |       ERPWorkflow.tsx
+|   |   |       InstallSection.tsx
+|   |   |       POSDetails.tsx
+|   |   |       ZatcaSection.tsx
+|   |   |       
+|   |   \---pages
+|   |           erp.tsx
+|   |           
+|   +---home
+|   |   +---components
+|   |   |       AboutSection.tsx
+|   |   |       ClientSection.css
+|   |   |       ClientSection.tsx
+|   |   |       CTASection.tsx
+|   |   |       ERPHighlight.tsx
+|   |   |       Hero.tsx
+|   |   |       MetricSection.tsx
+|   |   |       OfficesSection.tsx
+|   |   |       ServiceSection.tsx
+|   |   |       TeamSection.tsx
+|   |   |       TrustBar.tsx
+|   |   |       
+|   |   \---pages
+|   |           index.tsx
+|   |           
+|   +---leads
+|   |   +---api
+|   |   |   \---leads
+|   |   |           leads.api.ts
+|   |   |           leads.keys.ts
+|   |   |           
+|   |   +---components
+|   |   |       ContactFormSection.tsx
+|   |   |       ContactInfoSection.tsx
+|   |   |       
+|   |   +---hooks
+|   |   |   \---leads
+|   |   |           index.ts
+|   |   |           useAdminLead.ts
+|   |   |           useAdminLeads.ts
+|   |   |           useCreateLead.ts
+|   |   |           useDeleteLead.ts
+|   |   |           useUpdateLeadStatus.ts
+|   |   |           
+|   |   +---pages
+|   |   |       contact-us.tsx
+|   |   |       
+|   |   \---types
+|   |           leads.types.ts
+|   |           
+|   +---service
+|   |   +---components
+|   |   |       AuditAssuranceSection.tsx
+|   |   |       CustomSoftwareSection.tsx
+|   |   |       EcommerceSolutionsSection.tsx
+|   |   |       ERPimplementationSection.tsx
+|   |   |       ProcessSection.tsx
+|   |   |       ServiceDetailSection.tsx
+|   |   |       ServicesCTASection.tsx
+|   |   |       ServiceStatsSection.tsx
+|   |   |       SoftwareSection.tsx
+|   |   |       TaxConsultationSection.tsx
+|   |   |       
+|   |   \---pages
+|   |           service.tsx
+|   |           
+|   \---website-content
+|       +---api
+|       |   +---client-logos
+|       |   |       client-logos.api.ts
+|       |   |       client-logos.keys.ts
+|       |   |       
+|       |   +---contact-info
+|       |   |       contact-info.api.ts
+|       |   |       contact-info.keys.ts
+|       |   |       
+|       |   \---erp-details
+|       |           erp-details.api.ts
+|       |           erp-details.keys.ts
+|       |           
+|       +---hooks
+|       |   +---client-logos
+|       |   |       useAdminClientLogos.ts
+|       |   |       useCreateClientLogo.ts
+|       |   |       useDeleteClientLogo.ts
+|       |   |       usePublicClientLogos.ts
+|       |   |       useUpdateClientLogo.ts
+|       |   |       
+|       |   +---contact-info
+|       |   |       useAdminContactInfo.ts
+|       |   |       useCreateContactInfo.ts
+|       |   |       useDeleteContactInfo.ts
+|       |   |       usePublicContactInfo.ts
+|       |   |       useUpdateContactInfo.ts
+|       |   |       
+|       |   \---erp-details
+|       |           useAdminInstaller.ts
+|       |           useAdminWebLink.ts
+|       |           useDeleteInstaller.ts
+|       |           usePublicWebLink.ts
+|       |           useSaveWebLink.ts
+|       |           useUpdateInstaller.ts
+|       |           useUploadInstaller.ts
+|       |           
+|       \---types
+|               client-logos.types.ts
+|               contact-info.types.ts
+|               erp-details.types.ts
+|               
++---routes
+|       GuestRoute.tsx
+|       ProtectedRoute.tsx
+|       
++---shared
+|   \---components
+|       \---layouts
+|               Footer.tsx
+|               Header.tsx
+|               
+\---styles
+        DefferedHeroAnimation.tsx
+        globals.css
+        three.tsx
+        

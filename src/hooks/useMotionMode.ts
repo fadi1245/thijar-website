@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const MOBILE_QUERY = "(max-width: 1023px)";
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
@@ -28,6 +28,7 @@ export type MotionMode = "full" | "lite" | "none";
 
 function readMotionMode(): MotionMode {
   if (window.matchMedia(REDUCED_QUERY).matches) return "none";
+
   return window.matchMedia(MOBILE_QUERY).matches ? "lite" : "full";
 }
 
@@ -43,7 +44,12 @@ function readMotionMode(): MotionMode {
  * offset (e.g. translateX(-100px)). It is re-read on the next mount, e.g.
  * after navigating to another page or reloading.
  */
-export function useMotionMode(): MotionMode {
-  const [mode] = useState<MotionMode>(readMotionMode);
+export function useMotionMode(): MotionMode | null {
+  const [mode, setMode] = useState<MotionMode | null>(null);
+
+  useEffect(() => {
+    setMode(readMotionMode());
+  }, []);
+
   return mode;
 }

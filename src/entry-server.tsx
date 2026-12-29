@@ -1,28 +1,36 @@
-// Build-time only: scripts/prerender.mjs calls render() for each route
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { RouterProvider, createMemoryHistory } from "@tanstack/react-router";
+import { StaticRouter } from "react-router";
 
-import { createAppRouter } from "./router";
+import { AppRoutes } from "@/app/AppRoutes";
+import { AppProviders } from "./app/providers/AppProviders";
+
+const KNOWN_ROUTES = new Set([
+  "/",
+  "/about-us",
+  "/service",
+  "/erp",
+  "/careers",
+  "/contact-us",
+  "/admin",
+]);
 
 export async function render(url: string) {
-  const router = createAppRouter({
-    history: createMemoryHistory({ initialEntries: [url] }),
-    isServer: true,
-    // On the server this injects an inline <script> the client never renders,
-    // which breaks hydration. The client router still restores scroll.
-    scrollRestoration: false,
-  });
-  await router.load();
+  const pathname =
+    new URL(url, "https://thijar.com").pathname.replace(/\/+$/, "") || "/";
 
   const html = renderToString(
     <StrictMode>
-      <RouterProvider router={router} />
-    </StrictMode>
+    <StaticRouter location={url}>
+      <AppProviders>
+        <AppRoutes />
+      </AppProviders>
+    </StaticRouter>
+  </StrictMode>,
   );
-  // An unknown URL matches only the root route (rendered with NotFound)
-  const { matches } = router.state;
-  const notFound =
-    matches.length <= 1 || matches.some((m) => m.status === "notFound");
-  return { html, statusCode: notFound ? 404 : 200 };
+
+  return {
+    html,
+    statusCode: KNOWN_ROUTES.has(pathname) ? 200 : 404,
+  };
 }
