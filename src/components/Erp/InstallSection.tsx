@@ -1,10 +1,11 @@
 import { Check, Download, Globe, Monitor } from "lucide-react";
 import { SectionLabel } from "../shared/SectionLabel";
 import { RevealLeft } from "@/lib/revealAnimation";
+import { usePublicWebLink } from "@/modules/website-content/hooks/erp-details/usePublicWebLink";
+import { ApiError } from "@/api/axios/api-error";
 
 // TODO: replace with your real links
-const DOWNLOAD_URL = "/downloads/thijar-erp-setup.exe";
-const WEB_APP_URL = "https://app.thijar.com";
+
 
 const options = [
   {
@@ -17,7 +18,11 @@ const options = [
       "Quick launch from your desktop",
       "Windows 10 or later",
     ],
-    cta: { label: "Download .exe", href: DOWNLOAD_URL, icon: Download, primary: true },
+    cta: {
+      label: "Download .exe",
+      icon: Download,
+      primary: true,
+    },
   },
   {
     icon: Globe,
@@ -29,11 +34,24 @@ const options = [
       "Great for owners checking in remotely",
       "Works in Chrome, Edge, Safari and Firefox",
     ],
-    cta: { label: "Open web app", href: WEB_APP_URL, icon: Globe, primary: false },
+    cta: {
+      label: "Open web app",
+      icon: Globe,
+      primary: false,
+    },
   },
 ];
 
 export function InstallSection() {
+  const { data, error } = usePublicWebLink();
+
+const webAppUrl =
+  error instanceof ApiError && error.statusCode === 404
+    ? undefined
+    : data?.data.webLink;
+
+const downloadUrl =
+  `${import.meta.env.VITE_API_BASE_URL}/erp-downloads/installer/download`;
   return (
     <section
       className="container-tajin py-12 md:py-14"
@@ -94,20 +112,22 @@ export function InstallSection() {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={cta.href}
-                    {...(cta.primary
-                      ? { download: true }
-                      : { target: "_blank", rel: "noopener noreferrer" })}
-                    className={`focus-ring mt-7 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition ${
-                      cta.primary
-                        ? "bg-[hsl(var(--primary))] text-white hover:opacity-90"
-                        : "border border-[hsl(var(--primary)/0.25)] text-[hsl(var(--primary))] hover:border-[hsl(var(--accent)/.55)]"
-                    }`}
-                  >
-                    <CtaIcon className="h-4 w-4" />
-                    {cta.label}
-                  </a>
+                  {(cta.primary || webAppUrl) && (
+  <a
+    href={cta.primary ? downloadUrl : webAppUrl}
+    {...(cta.primary
+      ? {}
+      : { target: "_blank", rel: "noopener noreferrer" })}
+    className={`focus-ring mt-7 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition ${
+      cta.primary
+        ? "bg-[hsl(var(--primary))] text-white hover:opacity-90"
+        : "border border-[hsl(var(--primary)/0.25)] text-[hsl(var(--primary))] hover:border-[hsl(var(--accent)/.55)]"
+    }`}
+  >
+    <CtaIcon className="h-4 w-4" />
+    {cta.label}
+  </a>
+)}
                 </div>
               );
             })}

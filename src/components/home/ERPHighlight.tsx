@@ -1,21 +1,16 @@
 import { useMemo } from "react";
 import { MotionConfig, motion, type Variants } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Download,
-  Globe,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, Globe } from "lucide-react";
 import { SectionLabel } from "../shared/SectionLabel";
 import erpDashboard from "../../assets/images/erpDashboard.png";
 import { RevealLeft, RevealRight } from "@/lib/revealAnimation";
 import { useMotionMode, type MotionMode } from "@/hooks/useMotionMode";
 import { mainPageERPeData } from "@/data/siteData";
 import { Link } from "react-router";
+import { usePublicWebLink } from "@/modules/website-content/hooks/erp-details/usePublicWebLink";
+import { ApiError } from "@/api/axios/api-error";
 
 // TODO: replace with your real links
-const DOWNLOAD_URL = "/downloads/thijar-erp-setup.exe";
-const WEB_APP_URL = "https://app.thijar.com";
 
 /* -------------------------------------------------------------------------- */
 /*  Scroll-reveal variants                                                    */
@@ -53,11 +48,19 @@ function makeVariants(mode: MotionMode) {
   const slideIn: Variants = isFull
     ? {
         hidden: { opacity: 0, x: -24 },
-        show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } },
+        show: {
+          opacity: 1,
+          x: 0,
+          transition: { duration: 0.5, ease: "easeOut" },
+        },
       }
     : {
         hidden: { opacity: 0, y: mode === "lite" ? 12 : 0 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.4, ease: "easeOut" },
+        },
       };
 
   // child: fade + scale up (cards, chips)
@@ -73,7 +76,11 @@ function makeVariants(mode: MotionMode) {
       }
     : {
         hidden: { opacity: 0, y: mode === "lite" ? 16 : 0 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+        show: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.4, ease: "easeOut" },
+        },
       };
 
   return { fadeUp, slideIn, popIn };
@@ -81,6 +88,14 @@ function makeVariants(mode: MotionMode) {
 
 export function ERPHighlight() {
   const mode = useMotionMode();
+  const { data: webLinkData, error: webLinkError } = usePublicWebLink();
+
+  const webAppUrl =
+    webLinkError instanceof ApiError && webLinkError.statusCode === 404
+      ? undefined
+      : webLinkData?.data.webLink;
+
+  const downloadUrl = `${import.meta.env.VITE_API_BASE_URL}/erp-downloads/installer/download`;
   const isFull = mode === "full";
   const { fadeUp, slideIn, popIn } = useMemo(
     () => makeVariants(mode ?? "none"),
@@ -176,10 +191,7 @@ export function ERPHighlight() {
                 </p>
 
                 {/* benefit points: slide in one after another */}
-                <motion.ul
-                  className="mt-7 space-y-3"
-                  {...parent(0.15, 0.1)}
-                >
+                <motion.ul className="mt-7 space-y-3" {...parent(0.15, 0.1)}>
                   {mainPageERPeData.points.map((point) => (
                     <motion.li
                       key={point}
@@ -226,22 +238,24 @@ export function ERPHighlight() {
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <a
-                      href={DOWNLOAD_URL}
-                      download
+                      href={downloadUrl}
                       className="focus-ring inline-flex items-center gap-2 rounded-full bg-[hsl(var(--accent))] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
                     >
                       <Download className="h-4 w-4" />
                       Download .exe
                     </a>
-                    <a
-                      href={WEB_APP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:bg-white/[.06] hover:text-white"
-                    >
-                      <Globe className="h-4 w-4" />
-                      Open web app
-                    </a>
+
+                    {webAppUrl && (
+                      <a
+                        href={webAppUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:bg-white/[.06] hover:text-white"
+                      >
+                        <Globe className="h-4 w-4" />
+                        Open web app
+                      </a>
+                    )}
                   </div>
                 </motion.div>
 
@@ -282,7 +296,11 @@ export function ERPHighlight() {
                           : { opacity: 1, y: 0 },
                         viewport: isFull ? viewport : liteViewport,
                         transition: isFull
-                          ? { duration: 0.8, delay: 0.15, ease: "easeOut" as const }
+                          ? {
+                              duration: 0.8,
+                              delay: 0.15,
+                              ease: "easeOut" as const,
+                            }
                           : { duration: 0.5, ease: "easeOut" as const },
                       })}
                 >
@@ -383,21 +401,23 @@ export function ERPHighlight() {
               className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3"
               {...parent(0.15)}
             >
-              {mainPageERPeData.highlights.map(({ icon: Icon, title, text }) => (
-                <motion.div
-                  key={title}
-                  {...child(fadeUp)}
-                  className="flex items-start gap-4 bg-[hsl(var(--primary))] p-6"
-                >
-                  <Icon className="mt-0.5 h-6 w-6 shrink-0 text-[hsl(var(--accent))]" />
-                  <div>
-                    <h4 className="text-[15px] font-bold">{title}</h4>
-                    <p className="mt-1 text-[13px] leading-6 text-white/55">
-                      {text}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+              {mainPageERPeData.highlights.map(
+                ({ icon: Icon, title, text }) => (
+                  <motion.div
+                    key={title}
+                    {...child(fadeUp)}
+                    className="flex items-start gap-4 bg-[hsl(var(--primary))] p-6"
+                  >
+                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-[hsl(var(--accent))]" />
+                    <div>
+                      <h4 className="text-[15px] font-bold">{title}</h4>
+                      <p className="mt-1 text-[13px] leading-6 text-white/55">
+                        {text}
+                      </p>
+                    </div>
+                  </motion.div>
+                ),
+              )}
             </motion.div>
 
             {/* -------------------------------- CTA ------------------------------ */}
