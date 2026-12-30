@@ -17,11 +17,7 @@ export class ApiError extends Error {
   readonly code?: string;
   readonly path?: string;
 
-  constructor(
-    message: string,
-    details: ApiErrorDetails = {},
-    cause?: unknown,
-  ) {
+  constructor(message: string, details: ApiErrorDetails = {}, cause?: unknown) {
     super(message, { cause });
 
     this.name = "ApiError";
@@ -91,6 +87,18 @@ export function normalizeApiError(error: unknown): ApiError {
     const details: ApiErrorDetails = {
       statusCode: response.status,
     };
+
+    const isHtmlResponse =
+      typeof data === "string" &&
+      /^\s*(?:<!doctype\s+html|<html\b)/i.test(data);
+
+    if (isHtmlResponse) {
+      return new ApiError(
+        "Unable to connect to the server. Please check your connection.",
+        details,
+        error,
+      );
+    }
 
     if (isRecord(data)) {
       if (typeof data.error === "string") {
