@@ -63,7 +63,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="mt-8 grid gap-5" noValidate>
-      <label className="block text-sm font-semibold text-[hsl(var(--primary))]">
+      <label className="block text-sm font-semibold text-primary">
         Email
         <input
           type="email"
@@ -87,7 +87,7 @@ export function LoginForm() {
         )}
       </label>
 
-      <label className="block text-sm font-semibold text-[hsl(var(--primary))]">
+      <label className="block text-sm font-semibold text-primary">
         Password
 
         <div className="relative">
@@ -107,7 +107,7 @@ export function LoginForm() {
             disabled={isLoading}
             aria-label={showPassword ? "Hide password" : "Show password"}
             aria-pressed={showPassword}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] disabled:opacity-60"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground hover:text-primary disabled:opacity-60"
           >
             {showPassword ? "Hide" : "Show"}
           </button>
@@ -133,7 +133,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={isLoading}
-        className="focus-ring rounded-xl bg-[hsl(var(--primary))] px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="focus-ring rounded-xl bg-primary px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isLoading ? "Signing in..." : "Sign in"}
       </button>
