@@ -46,7 +46,7 @@ export function AdminSidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-[hsl(var(--primary))] text-white transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-primary text-white transition-transform duration-200 lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -89,7 +89,7 @@ export function AdminSidebar({
                     }`}
                   >
                     <Icon
-                      className={`h-5 w-5 ${active ? "text-[hsl(var(--accent))]" : ""}`}
+                      className={`h-5 w-5 ${active ? "text-accent" : ""}`}
                       strokeWidth={1.7}
                     />
                     {label}

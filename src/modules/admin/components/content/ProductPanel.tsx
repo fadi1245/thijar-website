@@ -50,14 +50,14 @@ function ProductCard({
   return (
     <div className="flex flex-col rounded-xl border border-[hsl(var(--primary)/.12)] p-5">
       <div className="flex items-start gap-4">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[hsl(var(--primary)/.08)] text-[hsl(var(--accent))]">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[hsl(var(--primary)/.08)] text-accent">
           <Icon className="h-5 w-5" strokeWidth={1.7} />
         </span>
         <div className="min-w-0">
-          <h3 className="font-display text-base font-bold text-[hsl(var(--primary))]">
+          <h3 className="font-display text-base font-bold text-primary">
             {title}
           </h3>
-          <p className="mt-0.5 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+          <p className="mt-0.5 text-sm leading-6 text-muted-foreground">
             {description}
           </p>
         </div>
@@ -181,7 +181,7 @@ function InstallerFormModal({
           }
           error={errors.file}
         >
-          <span className="mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[hsl(var(--primary)/.25)] bg-[#eaf5f6] px-4 py-4 text-sm font-semibold text-[hsl(var(--primary))] hover:border-[hsl(var(--accent)/.5)]">
+          <span className="mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[hsl(var(--primary)/.25)] bg-[#eaf5f6] px-4 py-4 text-sm font-semibold text-primary hover:border-[hsl(var(--accent)/.5)]">
             <Upload className="h-4 w-4 shrink-0" />
             <span className="min-w-0 break-all">
               {file
@@ -401,7 +401,7 @@ export function ProductPanel() {
           }
         >
           {installerLoading ? (
-            <p className="text-sm text-[hsl(var(--muted-foreground))]">
+            <p className="text-sm text-muted-foreground">
               Loading installer details...
             </p>
           ) : installerQuery.isError ? (
@@ -411,45 +411,45 @@ export function ProductPanel() {
           ) : installer ? (
             <dl className="grid gap-3">
               <div>
-                <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                <dt className="text-xs text-muted-foreground">
                   File
                 </dt>
-                <dd className="mt-0.5 break-all text-sm font-bold text-[hsl(var(--primary))]">
+                <dd className="mt-0.5 break-all text-sm font-bold text-primary">
                   {installer.fileName}
                 </dd>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                  <dt className="text-xs text-muted-foreground">
                     Version
                   </dt>
-                  <dd className="mt-0.5 text-sm font-bold text-[hsl(var(--primary))]">
+                  <dd className="mt-0.5 text-sm font-bold text-primary">
                     {installer.version}
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                  <dt className="text-xs text-muted-foreground">
                     Size
                   </dt>
-                  <dd className="mt-0.5 text-sm font-bold text-[hsl(var(--primary))]">
+                  <dd className="mt-0.5 text-sm font-bold text-primary">
                     {formatFileSize(installer.sizeBytes)}
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                  <dt className="text-xs text-muted-foreground">
                     Uploaded
                   </dt>
-                  <dd className="mt-0.5 text-sm font-bold text-[hsl(var(--primary))]">
+                  <dd className="mt-0.5 text-sm font-bold text-primary">
                     {formatDate(installer.uploadedAt)}
                   </dd>
                 </div>
               </div>
             </dl>
           ) : (
-            <p className="text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+            <p className="text-sm leading-6 text-muted-foreground">
               No installer uploaded yet. Upload the .exe so visitors can
               download the app.
             </p>
@@ -483,7 +483,7 @@ export function ProductPanel() {
           }
         >
           {webLinkLoading ? (
-            <p className="text-sm text-[hsl(var(--muted-foreground))]">
+            <p className="text-sm text-muted-foreground">
               Loading web app link...
             </p>
           ) : webLinkQuery.isError && !isWebLinkMissing ? (
@@ -492,7 +492,7 @@ export function ProductPanel() {
             </p>
           ) : webUrl ? (
             <div>
-              <p className="text-xs text-[hsl(var(--muted-foreground))]">
+              <p className="text-xs text-muted-foreground">
                 Link
               </p>
 
@@ -500,14 +500,14 @@ export function ProductPanel() {
                 href={webUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="focus-ring mt-0.5 inline-flex max-w-full items-center gap-2 text-sm font-bold text-[hsl(var(--primary))] hover:underline"
+                className="focus-ring mt-0.5 inline-flex max-w-full items-center gap-2 text-sm font-bold text-primary hover:underline"
               >
                 <span className="break-all">{webUrl}</span>
-                <ExternalLink className="h-4 w-4 shrink-0 text-[hsl(var(--accent))]" />
+                <ExternalLink className="h-4 w-4 shrink-0 text-accent" />
               </a>
             </div>
           ) : (
-            <p className="text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+            <p className="text-sm leading-6 text-muted-foreground">
               No web app link yet. Add the address where the ERP runs online.
             </p>
           )}

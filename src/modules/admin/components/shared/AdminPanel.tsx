@@ -16,11 +16,11 @@ export function AdminPanel({
     <section className="rounded-2xl border border-[hsl(var(--primary)/.12)] bg-white p-5 shadow-sm sm:p-7">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="font-display text-xl font-extrabold tracking-[-.03em] text-[hsl(var(--primary))] sm:text-2xl">
+          <h2 className="font-display text-xl font-extrabold tracking-[-.03em] text-primary sm:text-2xl">
             {title}
           </h2>
           {description && (
-            <p className="mt-1 max-w-lg text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+            <p className="mt-1 max-w-lg text-sm leading-6 text-muted-foreground">
               {description}
             </p>
           )}

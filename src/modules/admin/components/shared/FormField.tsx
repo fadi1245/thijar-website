@@ -16,11 +16,11 @@ export function FormField({
   children: ReactNode;
 }) {
   return (
-    <label className="block text-sm font-semibold text-[hsl(var(--primary))]">
+    <label className="block text-sm font-semibold text-primary">
       {label}
       {children}
       {hint && !error && (
-        <span className="mt-1.5 block text-xs font-normal text-[hsl(var(--muted-foreground))]">
+        <span className="mt-1.5 block text-xs font-normal text-muted-foreground">
           {hint}
         </span>
       )}

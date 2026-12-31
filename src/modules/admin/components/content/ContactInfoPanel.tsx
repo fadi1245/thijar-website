@@ -283,7 +283,7 @@ export function ContactInfoPanel() {
       {contactInfoQuery.isPending ? (
         <p
           role="status"
-          className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]"
+          className="py-8 text-center text-sm text-muted-foreground"
         >
           Loading contact information...
         </p>
@@ -320,7 +320,7 @@ export function ContactInfoPanel() {
                 key={item.id}
                 className="flex items-center gap-4 rounded-xl border border-[hsl(var(--primary)/.12)] p-4 hover:border-[hsl(var(--accent)/.5)]"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[hsl(var(--primary)/.08)] text-[hsl(var(--accent))]">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[hsl(var(--primary)/.08)] text-accent">
                   <Icon
                     className="h-5 w-5"
                     strokeWidth={1.7}
@@ -328,11 +328,11 @@ export function ContactInfoPanel() {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-[hsl(var(--muted-foreground))]">
+                  <p className="text-xs text-muted-foreground">
                     {item.label}
                   </p>
 
-                  <p className="mt-0.5 break-words text-sm font-bold text-[hsl(var(--primary))]">
+                  <p className="mt-0.5 wrap-break-word text-sm font-bold text-primary">
                     {item.value}
                   </p>
                 </div>

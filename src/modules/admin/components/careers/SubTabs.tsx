@@ -24,8 +24,8 @@ export function SubTabs<T extends string>({
               onClick={() => onChange(id)}
               className={`focus-ring rounded-lg px-4 py-2 text-sm font-semibold transition ${
                 active
-                  ? "bg-[hsl(var(--primary))] text-white"
-                  : "text-[hsl(var(--primary))] hover:bg-[hsl(var(--primary)/.06)]"
+                  ? "bg-primary text-white"
+                  : "text-primary hover:bg-[hsl(var(--primary)/.06)]"
               }`}
             >
               {label}         

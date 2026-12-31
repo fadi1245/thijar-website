@@ -43,7 +43,7 @@ export function IconButton({
       className={`focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[hsl(var(--primary)/.14)] bg-white transition ${
         tone === "danger"
           ? "text-red-600 hover:border-red-300 hover:bg-red-50"
-          : "text-[hsl(var(--primary))] hover:border-[hsl(var(--accent)/.5)]"
+          : "text-primary hover:border-[hsl(var(--accent)/.5)]"
       } ${className}`}
       {...props}
     >

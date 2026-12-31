@@ -14,15 +14,15 @@ export function EmptyState({
   return (
     <div className="rounded-2xl border border-dashed border-[hsl(var(--primary)/.25)] px-5 py-12 text-center">
       {Icon && (
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[hsl(var(--primary)/.08)] text-[hsl(var(--accent))]">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[hsl(var(--primary)/.08)] text-accent">
           <Icon className="h-6 w-6" strokeWidth={1.7} />
         </span>
       )}
-      <h3 className="font-display mt-4 text-lg font-bold text-[hsl(var(--primary))]">
+      <h3 className="font-display mt-4 text-lg font-bold text-primary">
         {title}
       </h3>
       {text && (
-        <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+        <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground]">
           {text}
         </p>
       )}

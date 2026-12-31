@@ -69,11 +69,11 @@ export function AdminShell({
           type="button"
           aria-label="Open menu"
           onClick={() => setMenuOpen(true)}
-          className="focus-ring rounded-lg p-1.5 text-[hsl(var(--primary))]"
+          className="focus-ring rounded-lg p-1.5 text-primary"
         >
           <Menu className="h-6 w-6" />
         </button>
-        <span className="font-display text-base font-extrabold text-[hsl(var(--primary))]">
+        <span className="font-display text-base font-extrabold text-primary">
           {tabTitles[tab]}
         </span>
       </header>

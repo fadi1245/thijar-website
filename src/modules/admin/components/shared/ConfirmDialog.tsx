@@ -30,7 +30,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <p className="text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+      <p className="text-[15px] leading-7 text-muted-foreground">
         {message}
       </p>
     </Modal>
