@@ -109,14 +109,14 @@ export function AboutServicesSection() {
           <RevealLeft>
           <div>
             <SectionLabel>WHAT WE DELIVER</SectionLabel>
-            <h2 className="font-display mt-6 max-w-3xl text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-6xl">
+            <h2 className="font-display mt-6 max-w-3xl text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-6xl">
               The full picture, from ledger to launch.
             </h2>
           </div>
           </RevealLeft>
           <RevealRight>
           <div>
-            <p className="max-w-md mt-15 text-[15px] leading-8 text-[hsl(var(--muted-foreground))]">
+            <p className="max-w-md mt-15 text-[15px] leading-8 text-muted-foreground">
               A connected set of functional services, delivered by chartered
               specialists who understand the deep commercial and statutory
               context.
@@ -139,10 +139,10 @@ export function AboutServicesSection() {
               <motion.article
                 key={service.title}
                 variants={cardItemVariants}
-                className="group flex flex-col rounded-2xl border border-[hsl(var(--border))] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[hsl(var(--accent)/.4)] hover:shadow-[var(--shadow-md)]"
+                className="group flex flex-col rounded-2xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[hsl(var(--accent)/.4)] hover:shadow-(--shadow-md)"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[hsl(var(--accent)/.1)] text-[hsl(var(--accent))]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[hsl(var(--accent)/.1)] text-accent">
                     <Icon className="h-4 w-4" strokeWidth={1.8} />
                   </span>
 
@@ -151,16 +151,16 @@ export function AboutServicesSection() {
                   </span> */}
                 </div>
 
-                <h3 className="font-display mt-4 text-lg font-bold leading-snug text-[hsl(var(--primary))]">
+                <h3 className="font-display mt-4 text-lg font-bold leading-snug text-primary">
                   {service.title}
                 </h3>
 
-                <p className="mt-2 line-clamp-3 text-[13px] leading-6 text-[hsl(var(--muted-foreground))]">
+                <p className="mt-2 line-clamp-3 text-[13px] leading-6 text-muted-foreground">
                   {service.description}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[hsl(var(--border))] pt-4">
-                  <span className="font-mono-brand text-[9px] tracking-[.18em] text-[hsl(var(--primary))]">
+                <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+                  <span className="font-mono-brand text-[9px] tracking-[.18em] text-primary">
                     {service.tag}
                   </span>
 
