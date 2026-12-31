@@ -15,10 +15,10 @@ export function SectionLabel({
       ${
         light
           ? "border-white/20 bg-white/6 text-white/65"
-          : "border-[hsl(var(--accent)/.3)] bg-[hsl(var(--accent)/.07)] text-[hsl(var(--accent))]"
+          : "border-[hsl(var(--accent)/.3)] bg-[hsl(var(--accent)/.07)] text-accent"
       }`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))]" />
+      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
       {children}
     </div>
   );

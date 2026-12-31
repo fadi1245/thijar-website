@@ -19,7 +19,7 @@ export function GuestRoute({ children }: GuestRouteProps) {
 
   if (isPending) {
     return (
-      <main className="flex min-h-svh items-center justify-center bg-[hsl(var(--primary))]">
+      <main className="flex min-h-svh items-center justify-center bg-primary">
         <p className="text-sm text-white/70">
           Checking admin session...
         </p>

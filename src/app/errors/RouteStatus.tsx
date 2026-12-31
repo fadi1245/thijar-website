@@ -40,7 +40,7 @@ function StatusPage({
 
             <Link
               to="/"
-              className="focus-ring inline-flex items-center gap-2 rounded-full bg-[hsl(var(--accent))] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
+              className="focus-ring inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
             >
               Back to home <ArrowRight className="h-4 w-4" />
             </Link>

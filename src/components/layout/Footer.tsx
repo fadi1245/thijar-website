@@ -12,7 +12,7 @@ const countryContacts = [
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-[hsl(var(--primary))] text-white">
+    <footer className="overflow-hidden bg-primary text-white">
       <div className="container-tajin grid gap-12 py-16 md:grid-cols-[1.4fr_.7fr_.7fr_1fr] md:py-20">
         {/* Company */}
         <div>
@@ -34,7 +34,7 @@ export function Footer() {
 
           <Link
             to="/contact-us"
-            className="focus-ring mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--accent))] hover:text-white"
+            className="focus-ring mt-7 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-white"
             data-testid="link-footer-talk"
           >
             Talk to THIJAR <ArrowRight className="h-4 w-4" />
@@ -107,7 +107,7 @@ export function Footer() {
             className="focus-ring mt-5 flex items-center gap-2 text-sm text-white/70 hover:text-white"
             data-testid="link-footer-email"
           >
-            <Mail className="h-4 w-4 text-[hsl(var(--accent))]" />
+            <Mail className="h-4 w-4 text-accent" />
             admin@thijar.com
           </a>
 
@@ -121,7 +121,7 @@ export function Footer() {
                   .toLowerCase()
                   .replace(/\s+/g, "-")}`}
               >
-                <Phone className="h-4 w-4 shrink-0 text-[hsl(var(--accent))]" />
+                <Phone className="h-4 w-4 shrink-0 text-accent" />
 
                 <span className="text-white/60">{country}:</span>
 

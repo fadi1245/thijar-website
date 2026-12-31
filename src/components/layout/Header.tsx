@@ -32,13 +32,13 @@ export function Header() {
         solid
           ? // Mobile/tablet: fully solid bar, light shadow, NO backdrop-filter (expensive while scrolling).
             // Desktop (lg+): original frosted-glass look.
-            "border-white/10 bg-[hsl(var(--primary))] shadow-[0_2px_8px_rgba(0,0,0,0.15)] lg:bg-[hsl(var(--primary)/0.72)] lg:shadow-[0_8px_30px_rgba(0,0,0,.12)] lg:backdrop-blur-xl lg:backdrop-saturate-150"
+            "border-white/10 bg-primary shadow-[0_2px_8px_rgba(0,0,0,0.15)] lg:bg-[hsl(var(--primary)/0.72)] lg:shadow-[0_8px_30px_rgba(0,0,0,.12)] lg:backdrop-blur-xl lg:backdrop-saturate-150"
           : "border-transparent bg-transparent"
       }`}
     >
       <div
         className={`container-tajin flex items-center justify-between transition-[height] duration-300 ${
-          scrolled ? "h-[68px]" : "h-[82px]"
+          scrolled ? "h-17" : "h-20.5"
         }`}
       >
         <Link
@@ -65,7 +65,7 @@ export function Header() {
             <NavLink
               key={href}
               to={href}
-              className="focus-ring relative text-[13px] font-medium text-white/75 transition-colors hover:text-white after:absolute after:bottom-[-6px] after:left-1/2 after:h-[2px] after:w-0 after:-translate-x-1/2 after:bg-white after:transition-all after:duration-300 hover:after:w-full [&.active]:text-white [&.active]:after:w-full"
+              className="focus-ring relative text-[13px] font-medium text-white/75 transition-colors hover:text-white after:absolute after:-bottom-1.5 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:bg-white after:transition-all after:duration-300 hover:after:w-full [&.active]:text-white [&.active]:after:w-full"
               data-testid={`link-nav-${href.slice(1).replace("-", "")}`}
             >
               {label}
@@ -97,7 +97,7 @@ export function Header() {
         <nav
           id="mobile-navigation"
           // already 95% opaque, so the blur added cost but almost no visual value
-          className="mx-5 mb-4 rounded-2xl border border-white/15 bg-[hsl(var(--primary))] p-3 shadow-2xl md:hidden"
+          className="mx-5 mb-4 rounded-2xl border border-white/15 bg-primary p-3 shadow-2xl md:hidden"
           aria-label="Mobile navigation"
         >
           {nav.map(([label, href]) => (
@@ -105,7 +105,7 @@ export function Header() {
               key={href}
               to={href}
               onClick={() => setOpen(false)}
-              className="focus-ring block rounded-xl px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white [&.active]:bg-white/15 [&.active]:text-white [&.active]:font-semibold [&.active]:border-l-2 [&.active]:border-[hsl(var(--accent))]"
+              className="focus-ring block rounded-xl px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white [&.active]:bg-white/15 [&.active]:text-white [&.active]:font-semibold [&.active]:border-l-2 [&.active]:border-accent"
               data-testid={`link-mobile-${href.slice(1).replace("-", "")}`}
             >
               {label}
@@ -114,7 +114,7 @@ export function Header() {
           <NavLink
             to="/contact-us"
             onClick={() => setOpen(false)}
-            className="focus-ring mt-2 block rounded-xl bg-[hsl(var(--accent))] px-4 py-3 text-center text-sm font-semibold text-white [&.active]:ring-2 [&.active]:ring-white/70"
+            className="focus-ring mt-2 block rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-white [&.active]:ring-2 [&.active]:ring-white/70"
             data-testid="link-mobile-contact"
           >
             Start a conversation
