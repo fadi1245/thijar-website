@@ -6,10 +6,8 @@ import {
   Pencil,
   Plus,
   Trash2,
-  Users,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { mockApplications } from "@/modules/admin/mocks/adminMockData";
 import {
   EMPLOYMENT_TYPE_LABELS,
   type Job,
@@ -61,8 +59,6 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
     </Button>
   );
 
-  const applicationCount = (jobId: string) =>
-    mockApplications.filter((a) => a.jobId === jobId).length;
 
   function handleSave(data: Omit<Job, "id">) {
     createJob.reset();
@@ -110,7 +106,6 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
       ) : (
         <ul className="grid gap-4">
           {jobs.map((job) => {
-            const count = applicationCount(job.id);
             return (
               <li
                 key={job.id}
@@ -143,9 +138,9 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
                       <MetaItem icon={<Clock className="h-4 w-4" />}>
                         {job.experience} Years Experience
                       </MetaItem>
-                      <MetaItem icon={<Users className="h-4 w-4" />}>
+                      {/* <MetaItem icon={<Users className="h-4 w-4" />}>
                         {count} {count === 1 ? "application" : "applications"}
-                      </MetaItem>
+                      </MetaItem> */}
                     </ul>
 
                     <p className="mt-4 line-clamp-2 max-w-2xl whitespace-pre-line break-words text-sm leading-6 text-[hsl(var(--muted-foreground))]">

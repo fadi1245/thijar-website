@@ -1,5 +1,5 @@
 import type { AdminTab } from "@/modules/admin/types/admin.types";
-import { Briefcase, ExternalLink, Globe, Inbox, LogOut, X } from "lucide-react";
+import {BellRing, Briefcase, ExternalLink, Globe, Inbox, LogOut, X } from "lucide-react";
 import type { ComponentType } from "react";
 import { Link } from "react-router";
 
@@ -12,6 +12,11 @@ const navItems: {
   { id: "content", label: "Website content", icon: Globe },
   { id: "careers", label: "Jobs & careers", icon: Briefcase },
   { id: "leads", label: "Leads", icon: Inbox },
+  {
+    id: "push-notifications",
+    label: "Push notifications",
+    icon: BellRing,
+  },
 ];
 
 const footerLinkClass =

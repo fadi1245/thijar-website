@@ -22,16 +22,26 @@ const LeadsTab = lazy(() =>
   })),
 );
 
+const PushNotificationsTab = lazy(() =>
+  import("@/modules/push-notification/components/admin/PushNotificationsPanel").then(
+    (m) => ({
+      default: m.PushNotificationsPanel,
+    }),
+  ),
+);
+
 const tabs: Record<AdminTab, React.ComponentType> = {
   content: ContentTab,
   careers: CareersTab,
   leads: LeadsTab,
+  "push-notifications": PushNotificationsTab
 };
 
 const tabTitles: Record<AdminTab, string> = {
   content: "Website content",
   careers: "Jobs & careers",
   leads: "Leads",
+  "push-notifications": "Push notifications",
 };
 
 export function AdminShell({
