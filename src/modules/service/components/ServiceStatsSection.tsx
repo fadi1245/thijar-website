@@ -76,18 +76,18 @@ export function ServicesStatsSection() {
               <h3
                 className={`mt-2 font-display text-5xl font-extrabold leading-none tracking-[-.06em] md:text-6xl ${
                   item.accent
-                    ? "text-[hsl(var(--accent))]"
-                    : "text-[hsl(var(--primary))]"
+                    ? "text-accent"
+                    : "text-primary"
                 }`}
               >
                 {item.value}
               </h3>
 
-              <h4 className="mt-4 text-2xl font-bold text-[hsl(var(--primary))]">
+              <h4 className="mt-4 text-2xl font-bold text-primary">
                 {item.title}
               </h4>
 
-              <p className="mt-3 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+              <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
                 {item.description}
               </p>
             </motion.div>

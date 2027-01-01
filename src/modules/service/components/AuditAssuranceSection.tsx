@@ -57,11 +57,11 @@ export function AuditAssuranceSection() {
           <div>
             {/* <SectionLabel>SERVICE 03</SectionLabel> */}
 
-            <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+            <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
               Auditing & Assurance
             </h2>
 
-            <div className="mt-8 space-y-6 text-[15px] leading-8 text-[hsl(var(--muted-foreground))]">
+            <div className="mt-8 space-y-6 text-[15px] leading-8 text-muted-foreground">
               <p>
                 Independent, hassle-free statutory audits, internal control
                 reviews, and stock verification services that provide
@@ -77,11 +77,11 @@ export function AuditAssuranceSection() {
             </div>
 
             <div className="mt-15 flex flex-wrap gap-3">
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
+              <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
                 IFRS & LOCAL STANDARDS
               </span>
 
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
+              <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
                 BANK & TENDER READY
               </span>
             </div>
@@ -102,18 +102,18 @@ export function AuditAssuranceSection() {
                 <motion.div
                   key={item.title}
                   variants={cardItemVariants}
-                  className="flex gap-5 rounded-3xl border border-[hsl(var(--border))] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
+                  className="flex gap-5 rounded-3xl border border-border bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
                 >
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[hsl(var(--accent)/.08)]">
-                    <Icon className="h-5 w-5 text-[hsl(var(--accent))]" />
+                    <Icon className="h-5 w-5 text-accent" />
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold leading-tight text-[hsl(var(--primary))] sm:text-xl">
+                    <h3 className="text-xl font-bold leading-tight text-primary sm:text-xl">
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+                    <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
                       {item.description}
                     </p>
                   </div>

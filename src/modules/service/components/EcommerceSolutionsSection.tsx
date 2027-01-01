@@ -61,43 +61,43 @@ export function EcommerceSolutionsSection() {
         <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           {/* Left Content */}
           <RevealLeft>
-          <div className="mt-20">
-            <SectionLabel>SERVICE 07</SectionLabel>
+            <div className="mt-20">
+              <SectionLabel>SERVICE 07</SectionLabel>
 
-            <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
-              E-Commerce
-              <br />
-              Solutions
-            </h2>
+              <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
+                E-Commerce
+                <br />
+                Solutions
+              </h2>
 
-            <div className="mt-8 space-y-6 text-[15px] leading-8 text-[hsl(var(--muted-foreground))]">
-              <p>
-                Launch online sales quickly with professionally configured
-                storefronts, payment gateway integrations, and automated order
-                processing workflows.
-              </p>
+              <div className="mt-8 space-y-6 text-[15px] leading-8 text-muted-foreground">
+                <p>
+                  Launch online sales quickly with professionally configured
+                  storefronts, payment gateway integrations, and automated order
+                  processing workflows.
+                </p>
 
-              <p>
-                Designed for businesses operating across India and the GCC,
-                helping you manage products, payments, deliveries, and tax
-                compliance from a single system.
-              </p>
+                <p>
+                  Designed for businesses operating across India and the GCC,
+                  helping you manage products, payments, deliveries, and tax
+                  compliance from a single system.
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
+                  LOCAL GATEWAYS
+                </span>
+
+                <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
+                  COURIER TRACKING
+                </span>
+
+                <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
+                  TAX INVOICES
+                </span>
+              </div>
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
-                LOCAL GATEWAYS
-              </span>
-
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
-                COURIER TRACKING
-              </span>
-
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
-                TAX INVOICES
-              </span>
-            </div>
-          </div>
           </RevealLeft>
           {/* Right Cards */}
           <motion.div
@@ -114,17 +114,17 @@ export function EcommerceSolutionsSection() {
                 <motion.div
                   key={item.title}
                   variants={cardItemVariants}
-                  className="rounded-3xl border border-[hsl(var(--border))] bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  className="rounded-3xl border border-border bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[hsl(var(--accent)/.08)]">
-                    <Icon className="h-5 w-5 text-[hsl(var(--accent))]" />
+                    <Icon className="h-5 w-5 text-accent" />
                   </div>
 
-                  <h3 className="mt-6 text-2xl font-bold leading-tight text-[hsl(var(--primary))]">
+                  <h3 className="mt-6 text-2xl font-bold leading-tight text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
                     {item.description}
                   </p>
                 </motion.div>

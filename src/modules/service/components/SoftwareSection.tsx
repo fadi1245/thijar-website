@@ -88,7 +88,7 @@ export function SoftwareSection() {
   const ActiveIcon = softwareFeatures[activeIndex].icon;
 
   return (
-    <section className="bg-[hsl(var(--primary))] py-24 md:py-32">
+    <section className="bg-primary py-24 md:py-32">
       <div className="container-tajin">
         {/* Header */}
         <motion.div
@@ -100,7 +100,7 @@ export function SoftwareSection() {
           <motion.div variants={headerVariants} className="max-w-4xl">
             <SectionLabel light>SERVICE 04 / SOFTWARE</SectionLabel>
 
-            <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-white md:text-5xl">
+            <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-tighter text-white md:text-5xl">
               THIJAR Billing & Accounting Software
             </h2>
 
@@ -117,7 +117,7 @@ export function SoftwareSection() {
           >
             <motion.span
               variants={tagVariants}
-              className="rounded bg-[hsl(var(--accent))] px-4 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]"
+              className="rounded bg-accent px-4 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary"
             >
               ZATCA PHASE-2 READY
             </motion.span>
@@ -152,7 +152,7 @@ export function SoftwareSection() {
                   className="group relative flex items-center gap-5 overflow-hidden border-b border-white/10 py-6 text-left first:border-t"
                 >
                   <motion.span
-                    className="absolute left-0 top-0 w-[2px] bg-[hsl(var(--accent))]"
+                    className="absolute left-0 top-0 w-0.5 bg-accent"
                     initial={{ height: "0%" }}
                     whileInView={{ height: "100%" }}
                     viewport={{ once: true, margin: "-100px" }}
@@ -178,7 +178,7 @@ export function SoftwareSection() {
                   <Plus
                     className={`h-4 w-4 shrink-0 transition-all duration-300 ${
                       isActive
-                        ? "rotate-45 text-[hsl(var(--accent))]"
+                        ? "rotate-45 text-accent"
                         : "text-white/30 group-hover:text-white/60"
                     }`}
                   />
@@ -189,7 +189,7 @@ export function SoftwareSection() {
             <div className="mt-10 hidden lg:block">
               <Link
                 to="/erp"
-                className="group inline-flex items-center gap-3 rounded-full bg-[hsl(var(--accent))] px-7 py-3.5 font-mono-brand text-xs font-semibold tracking-[.18em] text-[hsl(var(--primary))] transition-all duration-300 hover:gap-4 hover:brightness-110"
+                className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-3.5 font-mono-brand text-xs font-semibold tracking-[.18em] text-primary transition-all duration-300 hover:gap-4 hover:brightness-110"
               >
                 KNOW MORE
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -199,7 +199,7 @@ export function SoftwareSection() {
 
           {/* Right: active feature detail panel */}
           <motion.div
-            className="relative overflow-hidden rounded-3xl bg-white/[0.04] p-10 md:p-14"
+            className="relative overflow-hidden rounded-3xl bg-white/4 p-10 md:p-14"
             variants={panelVariants}
             initial="hidden"
             whileInView="visible"
@@ -217,7 +217,7 @@ export function SoftwareSection() {
                 className="relative"
               >
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[hsl(var(--accent)/.15)]">
-                  <ActiveIcon className="h-6 w-6 text-[hsl(var(--accent))]" />
+                  <ActiveIcon className="h-6 w-6 text-accent" />
                 </div>
 
                 <h3 className="mt-8 text-3xl font-bold leading-tight text-white">
@@ -234,7 +234,7 @@ export function SoftwareSection() {
           {/* CTA (mobile) */}
           <Link
             to="/erp"
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-[hsl(var(--accent))] px-7 py-3.5 font-mono-brand text-xs font-semibold tracking-[.18em] text-[hsl(var(--primary))] transition-all duration-300 hover:gap-4 hover:brightness-110 lg:hidden"
+            className="group inline-flex items-center justify-center gap-3 rounded-full bg-accent px-7 py-3.5 font-mono-brand text-xs font-semibold tracking-[.18em] text-primary transition-all duration-300 hover:gap-4 hover:brightness-110 lg:hidden"
           >
             KNOW MORE
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

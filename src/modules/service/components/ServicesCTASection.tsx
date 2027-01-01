@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 export function ServicesCTASection() {
   return (
-    <section className="bg-[hsl(var(--primary))] py-12 md:py-12">
+    <section className="bg-primary py-12 md:py-12">
       <div className="container-tajin">
         <div className="mx-auto max-w-5xl text-center">
           <SectionLabel light>GET IN TOUCH</SectionLabel>
@@ -26,7 +26,7 @@ export function ServicesCTASection() {
           <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               to="/contact-us"
-              className="focus-ring inline-flex items-center gap-3 rounded-full bg-[hsl(var(--accent))] px-8 py-4 text-sm font-bold text-white shadow-[0_12px_30px_rgba(23,146,166,.25)] transition-all hover:-translate-y-0.5 hover:bg-[#36afc0]"
+              className="focus-ring inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-sm font-bold text-white shadow-[0_12px_30px_rgba(23,146,166,.25)] transition-all hover:-translate-y-0.5 hover:bg-[#36afc0]"
             >
               <ArrowUpRight className="h-4 w-4" />
               Speak with our team
@@ -44,7 +44,7 @@ export function ServicesCTASection() {
           {/* Bottom Trust Bar */}
           <div className="mt-14 flex flex-wrap items-center justify-center gap-4 border-t border-white/10 pt-8 md:gap-8">
             <div className="flex items-center gap-2">
-              <Clock3 className="h-4 w-4 text-[hsl(var(--accent))]" />
+              <Clock3 className="h-4 w-4 text-accent" />
               <span className="font-mono-brand text-[11px] tracking-[.18em] text-white/55">
                 FAST 24-HOUR RESPONSE
               </span>
@@ -53,7 +53,7 @@ export function ServicesCTASection() {
             <span className="hidden text-white/20 md:block">•</span>
 
             <div className="flex items-center gap-2">
-              <BadgeCheck className="h-4 w-4 text-[hsl(var(--accent))]" />
+              <BadgeCheck className="h-4 w-4 text-accent" />
               <span className="font-mono-brand text-[11px] tracking-[.18em] text-white/55">
                 LICENSED INDIA & GCC ADVISORS
               </span>
@@ -62,7 +62,7 @@ export function ServicesCTASection() {
             <span className="hidden text-white/20 md:block">•</span>
 
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[hsl(var(--accent))]" />
+              <ShieldCheck className="h-4 w-4 text-accent" />
               <span className="font-mono-brand text-[11px] tracking-[.18em] text-white/55">
                 STRICT CONFIDENTIALITY
               </span>

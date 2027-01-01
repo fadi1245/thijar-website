@@ -62,41 +62,41 @@ export function ServiceDetailSection() {
         <div className="grid gap-16 lg:grid-cols-[.95fr_1.05fr] lg:items-start">
           {/* Left Content */}
           <RevealLeft>
-          <div>
-            {/* <SectionLabel>SERVICE 01</SectionLabel> */}
+            <div>
+              {/* <SectionLabel>SERVICE 01</SectionLabel> */}
 
-            <h2 className="font-display mt-5 max-w-lg text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-6xl">
-              Accounting Back Office
-            </h2>
+              <h2 className="font-display mt-5 max-w-lg text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-6xl">
+                Accounting Back Office
+              </h2>
 
-            <div className="mt-8 space-y-6 text-[15px] leading-8 text-[hsl(var(--muted-foreground))]">
-              <p>
-                Everyday bookkeeping, bank reconciliation, timely monthly
-                reporting, and financial statement preparation tailored to
-                Indian and GCC compliance standards.
-              </p>
+              <div className="mt-8 space-y-6 text-[15px] leading-8 text-muted-foreground">
+                <p>
+                  Everyday bookkeeping, bank reconciliation, timely monthly
+                  reporting, and financial statement preparation tailored to
+                  Indian and GCC compliance standards.
+                </p>
 
-              <p>
-                Get peace of mind with clean, organized books and up-to-date
-                numbers without having to recruit and manage a large internal
-                team.
-              </p>
+                <p>
+                  Get peace of mind with clean, organized books and up-to-date
+                  numbers without having to recruit and manage a large internal
+                  team.
+                </p>
+              </div>
+
+              <div className="mt-10 flex flex-wrap gap-3">
+                <span className="rounded-md bg-white px-3 py-2 font-mono-brand text-[11px] tracking-[.16em] text-primary">
+                  INDIA & GCC COMPLIANT
+                </span>
+
+                <span className="rounded-md bg-white px-3 py-2 font-mono-brand text-[11px] tracking-[.16em] text-primary">
+                  MONTH-END CLOSING
+                </span>
+
+                <span className="rounded-md bg-white px-3 py-2 font-mono-brand text-[11px] tracking-[.16em] text-primary">
+                  BANK RECONCILIATIONS
+                </span>
+              </div>
             </div>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <span className="rounded-md bg-white px-3 py-2 font-mono-brand text-[11px] tracking-[.16em] text-[hsl(var(--primary))]">
-                INDIA & GCC COMPLIANT
-              </span>
-
-              <span className="rounded-md bg-white px-3 py-2 font-mono-brand text-[11px] tracking-[.16em] text-[hsl(var(--primary))]">
-                MONTH-END CLOSING
-              </span>
-
-              <span className="rounded-md bg-white px-3 py-2 font-mono-brand text-[11px] tracking-[.16em] text-[hsl(var(--primary))]">
-                BANK RECONCILIATIONS
-              </span>
-            </div>
-          </div>
           </RevealLeft>
           {/* Right Cards */}
           <motion.div
@@ -116,14 +116,14 @@ export function ServiceDetailSection() {
                   className="rounded-3xl border border-[hsl(var(--primary)/.06)] bg-white/70 p-6 transition-all duration-300 hover:border-[hsl(var(--accent)/.15)] hover:shadow-lg"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--accent)/.08)]">
-                    <Icon className="h-5 w-5 text-[hsl(var(--accent))]" />
+                    <Icon className="h-5 w-5 text-accent" />
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-bold leading-snug text-[hsl(var(--primary))]">
+                  <h3 className="mt-5 text-2xl font-bold leading-snug text-primary">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
                     {item.description}
                   </p>
                 </motion.div>

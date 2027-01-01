@@ -60,11 +60,11 @@ export function TaxConsultationSection() {
         <div className="max-w-5xl">
           {/* <SectionLabel>SERVICE 02</SectionLabel> */}
 
-          <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+          <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
             Straightforward Tax Consultation
           </h2>
 
-          <p className="mt-6 max-w-4xl text-[15px] leading-8 text-[hsl(var(--muted-foreground))]">
+          <p className="mt-6 max-w-4xl text-[15px] leading-8 text-muted-foreground">
             Straightforward corporate tax, VAT, and GST advice across India,
             Saudi Arabia, UAE, Bahrain, and Oman. Practical guidance,
             compliant filings, and regional expertise without unnecessary
@@ -83,17 +83,17 @@ export function TaxConsultationSection() {
             <motion.div
               key={service.title}
               variants={cardItemVariants}
-              className="group flex h-full flex-col rounded-3xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[hsl(var(--accent)/.35)] hover:shadow-lg"
+              className="group flex h-full flex-col rounded-3xl border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[hsl(var(--accent)/.35)] hover:shadow-lg"
             >
-              <span className="font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--accent))]">
+              <span className="font-mono-brand text-[11px] tracking-[.18em] text-accent">
                 {service.region}
               </span>
 
-              <h3 className="mt-5 text-2xl font-bold text-[hsl(var(--primary))]">
+              <h3 className="mt-5 text-2xl font-bold text-primary">
                 {service.title}
               </h3>
 
-              <p className="mt-4 flex-1 text-sm leading-7 text-[hsl(var(--muted-foreground))]">
+              <p className="mt-4 flex-1 text-sm leading-7 text-muted-foreground">
                 {service.description}
               </p>
 

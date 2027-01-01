@@ -75,45 +75,45 @@ export function CustomSoftwareSection() {
         <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           {/* Left Side */}
           <RevealLeft>
-          <div>
-            <SectionLabel>SERVICE 05</SectionLabel>
+            <div>
+              <SectionLabel>SERVICE 05</SectionLabel>
 
-            <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
-              Customized Software
-            </h2>
+              <h2 className="font-display mt-5 text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
+                Customized Software
+              </h2>
 
-            <div className="mt-8 space-y-6 text-[15px] leading-8 text-[hsl(var(--muted-foreground))]">
-              <p>
-                Tailored web and mobile applications designed around your
-                business processes, whether inventory management, order
-                tracking, customer engagement, or internal operations.
-              </p>
+              <div className="mt-8 space-y-6 text-[15px] leading-8 text-muted-foreground">
+                <p>
+                  Tailored web and mobile applications designed around your
+                  business processes, whether inventory management, order
+                  tracking, customer engagement, or internal operations.
+                </p>
 
-              <p>
-                Built using modern technologies, our solutions are scalable,
-                secure, and easy for teams to adopt without lengthy training or
-                operational disruption.
-              </p>
+                <p>
+                  Built using modern technologies, our solutions are scalable,
+                  secure, and easy for teams to adopt without lengthy training or
+                  operational disruption.
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
+                  WEB PORTALS
+                </span>
+
+                <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
+                  MOBILE APPS
+                </span>
+
+                <span className="rounded bg-secondary px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-primary">
+                  API INTEGRATIONS
+                </span>
+              </div>
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
-                WEB PORTALS
-              </span>
-
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
-                MOBILE APPS
-              </span>
-
-              <span className="rounded bg-[hsl(var(--secondary))] px-3 py-2 font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--primary))]">
-                API INTEGRATIONS
-              </span>
-            </div>
-          </div>
           </RevealLeft>
           {/* Right Side: expandable list */}
           <motion.div
-            className="border-t border-[hsl(var(--border))]"
+            className="border-t border-border"
             variants={listContainerVariants}
             initial="hidden"
             whileInView="visible"
@@ -127,7 +127,7 @@ export function CustomSoftwareSection() {
                 <motion.div
                   key={item.title}
                   variants={rowVariants}
-                  className="border-b border-[hsl(var(--border))]"
+                  className="border-b border-border"
                 >
                   <motion.div
                     layout
@@ -152,17 +152,17 @@ export function CustomSoftwareSection() {
                             : "bg-[hsl(var(--accent)/.08)]"
                         }`}
                       >
-                        <Icon className="h-5 w-5 text-[hsl(var(--accent))]" />
+                        <Icon className="h-5 w-5 text-accent" />
                       </motion.div>
 
-                      <h3 className="flex-1 text-xl font-bold leading-tight text-[hsl(var(--primary))] md:text-2xl">
+                      <h3 className="flex-1 text-xl font-bold leading-tight text-primary md:text-2xl">
                         {item.title}
                       </h3>
 
                       <motion.span
                         animate={{ rotate: isActive ? 45 : 0 }}
                         transition={{ duration: 0.3 }}
-                        className="font-display text-2xl leading-none text-[hsl(var(--accent))]"
+                        className="font-display text-2xl leading-none text-accent"
                       >
                         +
                       </motion.span>
@@ -177,7 +177,7 @@ export function CustomSoftwareSection() {
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="ml-16 mt-4 max-w-md text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+                      <p className="ml-16 mt-4 max-w-md text-[15px] leading-7 text-muted-foreground">
                         {item.description}
                       </p>
                     </motion.div>
