@@ -17,11 +17,11 @@ export function NotificationSubscriptionPrompt() {
     <aside
       role="region"
       aria-labelledby="notification-prompt-title"
-      className="fixed bottom-5 right-5 z-[100] w-[calc(100%-2.5rem)] max-w-sm rounded-2xl border border-[hsl(var(--primary)/.15)] bg-white p-5 text-[hsl(var(--primary))] shadow-xl"
+      className="fixed bottom-5 right-5 z-100 w-[calc(100%-2.5rem)] max-w-sm rounded-2xl border border-[hsl(var(--primary)/.15)] bg-white p-5 text-primary shadow-xl"
     >
       <div className="flex items-start gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eaf5f6]">
-          <BellRing className="h-5 w-5 text-[hsl(var(--accent))]" />
+          <BellRing className="h-5 w-5 text-accent" />
         </div>
 
         <div>
@@ -32,7 +32,7 @@ export function NotificationSubscriptionPrompt() {
             Stay updated with THIJAR
           </h2>
 
-          <p className="mt-1 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
             Receive important announcements, product updates and
             new job vacancy notifications directly in your browser.
           </p>
@@ -43,7 +43,7 @@ export function NotificationSubscriptionPrompt() {
         <button
           type="button"
           onClick={enableNotifications}
-          className="focus-ring flex-1 rounded-xl bg-[hsl(var(--primary))] px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+          className="focus-ring flex-1 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
         >
           Enable notifications
         </button>

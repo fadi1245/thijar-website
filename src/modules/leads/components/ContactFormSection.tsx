@@ -35,7 +35,7 @@ const COUNTRY_CODES = [
 const inputClass =
   "focus-ring w-full rounded-lg border border-[hsl(var(--border))] bg-white px-3 py-3 text-sm font-normal outline-none focus:border-[hsl(var(--accent))]";
 const labelClass = "grid gap-2 text-xs font-semibold text-[hsl(var(--primary))]";
-const optionalTag = <span className="font-normal text-[hsl(var(--muted-foreground))]">(optional)</span>;
+const optionalTag = <span className="font-normal text-muted-foreground">(optional)</span>;
 const requiredTag = <span aria-hidden="true" className="text-red-700">*</span>;
 const errorClass = "text-xs font-normal text-red-700";
 
@@ -168,16 +168,16 @@ export function ContactFormSection() {
   return (
     <div className="rounded-2xl bg-[#eaf5f6] p-6 md:p-10">
       {status === "sent" ? (
-        <div className="flex min-h-[360px] flex-col justify-center">
-          <div className="grid h-12 w-12 place-items-center rounded-full bg-[hsl(var(--accent))] text-white">
+        <div className="flex min-h-90 flex-col justify-center">
+          <div className="grid h-12 w-12 place-items-center rounded-full bg-accent text-white">
             <Check />
           </div>
 
-          <h2 className="font-display mt-7 text-3xl font-extrabold tracking-[-.04em] text-[hsl(var(--primary))]">
+          <h2 className="font-display mt-7 text-3xl font-extrabold tracking-[-.04em] text-primary">
             Thank you — we'll be in touch.
           </h2>
 
-          <p className="mt-3 max-w-sm text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+          <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
             Your enquiry is ready for the right TAJIN team member. Expect a
             considered response, not a hand-off.
           </p>
@@ -185,7 +185,7 @@ export function ContactFormSection() {
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="focus-ring mt-8 w-fit text-sm font-bold text-[hsl(var(--primary))] underline underline-offset-4"
+            className="focus-ring mt-8 w-fit text-sm font-bold text-primary underline underline-offset-4"
             data-testid="button-contact-another"
           >
             Send another enquiry
@@ -216,7 +216,7 @@ export function ContactFormSection() {
             />
           </div>
 
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">
+          <p className="text-xs text-muted-foreground">
             Fields marked {requiredTag} are required.
           </p>
 
@@ -285,7 +285,7 @@ export function ContactFormSection() {
             />
           </label>
 
-          <div className="grid gap-2 text-xs font-semibold text-[hsl(var(--primary))]">
+          <div className="grid gap-2 text-xs font-semibold text-primary">
             <label htmlFor="phone">Phone {optionalTag}</label>
             <div className="flex gap-2">
               <select
@@ -296,7 +296,7 @@ export function ContactFormSection() {
                   setCountryCode(e.target.value);
                   clearError("phone");
                 }}
-                className="focus-ring w-28 shrink-0 rounded-lg border border-[hsl(var(--border))] bg-white px-2 py-3 text-sm font-normal outline-none focus:border-[hsl(var(--accent))]"
+                className="focus-ring w-28 shrink-0 rounded-lg border border-border bg-white px-2 py-3 text-sm font-normal outline-none focus:border-accent"
                 data-testid="select-contact-country-code"
               >
                 <option value="">Code</option>
@@ -387,12 +387,12 @@ export function ContactFormSection() {
             )}
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs leading-relaxed text-[hsl(var(--muted-foreground))]">
+          <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground">
             <input
               type="checkbox"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-[hsl(var(--border))] accent-[hsl(var(--accent))]"
+              className="mt-0.5 h-4 w-4 rounded border-border accent-accent"
               data-testid="checkbox-contact-consent"
             />
             I agree to be contacted by phone on the number I've provided, if needed.
@@ -407,7 +407,7 @@ export function ContactFormSection() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="focus-ring inline-flex w-fit items-center gap-2 rounded-full bg-[hsl(var(--primary))] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[hsl(var(--accent))] disabled:cursor-not-allowed disabled:opacity-70"
+            className="focus-ring inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
             data-testid="button-contact-submit"
           >
             {status === "sending" ? "Sending…" : "Send enquiry"}

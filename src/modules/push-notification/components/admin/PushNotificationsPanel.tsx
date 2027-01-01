@@ -79,11 +79,11 @@ export function PushNotificationsPanel() {
           </p>
         ) : notifications.length === 0 ? (
           <div className="py-6 text-center">
-            <BellRing className="mx-auto h-10 w-10 text-[hsl(var(--muted-foreground))]" />
-            <p className="mt-3 font-semibold text-[hsl(var(--primary))]">
+            <BellRing className="mx-auto h-10 w-10 text-muted-foreground" />
+            <p className="mt-3 font-semibold text-primary">
               No notifications sent yet
             </p>
-            <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+            <p className="mt-1 text-sm text-muted-foreground">
               Send your first push notification to subscribed users.
             </p>
           </div>

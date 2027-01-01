@@ -54,10 +54,10 @@ function DetailRow({
 }) {
   return (
     <div className="grid gap-1 border-b border-[hsl(var(--primary)/.08)] py-3 sm:grid-cols-[140px_1fr] sm:gap-4">
-      <dt className="text-sm font-medium text-[hsl(var(--muted-foreground))]">
+      <dt className="text-sm font-medium text-muted-foreground">
         {label}
       </dt>
-      <dd className="min-w-0 break-words text-sm text-[hsl(var(--primary))]">
+      <dd className="min-w-0 wrap-break-word text-sm text-primary">
         {children}
       </dd>
     </div>
@@ -100,7 +100,7 @@ export function PushNotificationDetailsModal({
       ) : notification ? (
         <div>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {CATEGORY_LABELS[notification.category]}
             </span>
 
@@ -112,11 +112,11 @@ export function PushNotificationDetailsModal({
           </div>
 
           <div className="rounded-xl bg-[#eaf5f6]/60 p-4">
-            <h3 className="break-words text-lg font-bold text-[hsl(var(--primary))]">
+            <h3 className="wrap-break-word text-lg font-bold text-primary">
               {notification.title}
             </h3>
 
-            <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+            <p className="mt-2 whitespace-pre-wrap wrap-break-word text-sm leading-6 text-muted-foreground">
               {notification.message}
             </p>
           </div>
@@ -136,7 +136,7 @@ export function PushNotificationDetailsModal({
                   href={notification.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="break-all font-medium text-[hsl(var(--accent))] underline"
+                  className="break-all font-medium text-accent underline"
                 >
                   {notification.url}
                 </a>

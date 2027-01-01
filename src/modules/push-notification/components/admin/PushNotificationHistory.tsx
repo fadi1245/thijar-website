@@ -71,11 +71,11 @@ export function PushNotificationHistory({
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <h3 className="break-words font-semibold text-[hsl(var(--primary))]">
+                <h3 className="wrap-break-word font-semibold text-primary">
                   {notification.title}
                 </h3>
 
-                <p className="mt-1 line-clamp-2 break-words text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+                <p className="mt-1 line-clamp-2 wrap-break-word text-sm leading-6 text-muted-foreground">
                   {notification.message}
                 </p>
               </div>
@@ -90,7 +90,7 @@ export function PushNotificationHistory({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[hsl(var(--primary)/.08)] pt-3">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[hsl(var(--muted-foreground))]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                 <span>{CATEGORY_LABELS[notification.category]}</span>
 
                 <span aria-hidden="true">·</span>
@@ -110,7 +110,7 @@ export function PushNotificationHistory({
                 )}
               </div>
 
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[hsl(var(--primary))] transition group-hover:text-[hsl(var(--accent))]">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition group-hover:text-accent">
                 View details
                 <ChevronRight className="h-4 w-4" />
               </span>

@@ -6,7 +6,6 @@ import { ApiError } from "@/api/axios/api-error";
 
 // TODO: replace with your real links
 
-
 const options = [
   {
     icon: Monitor,
@@ -45,13 +44,12 @@ const options = [
 export function InstallSection() {
   const { data, error } = usePublicWebLink();
 
-const webAppUrl =
-  error instanceof ApiError && error.statusCode === 404
-    ? undefined
-    : data?.data.webLink;
+  const webAppUrl =
+    error instanceof ApiError && error.statusCode === 404
+      ? undefined
+      : data?.data.webLink;
 
-const downloadUrl =
-  `${import.meta.env.VITE_API_BASE_URL}/erp-downloads/installer/download`;
+  const downloadUrl = `${import.meta.env.VITE_API_BASE_URL}/erp-downloads/installer/download`;
   return (
     <section
       className="container-tajin py-12 md:py-14"
@@ -89,23 +87,23 @@ const downloadUrl =
                       : "sm:pr-10"
                   }`}
                 >
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[hsl(var(--primary))] text-[hsl(var(--accent))]">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-accent">
                     <Icon className="h-5 w-5" strokeWidth={1.6} />
                   </span>
-                  <h3 className="mt-5 font-display text-xl font-bold text-[hsl(var(--primary))]">
+                  <h3 className="mt-5 font-display text-xl font-bold text-primary">
                     {title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     {text}
                   </p>
                   <ul className="mt-5 grid gap-3">
                     {points.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-2.5 text-sm leading-6 text-[hsl(var(--primary))]"
+                        className="flex items-start gap-2.5 text-sm leading-6 text-primary"
                       >
                         <Check
-                          className="mt-1 h-4 w-4 shrink-0 text-[hsl(var(--accent))]"
+                          className="mt-1 h-4 w-4 shrink-0 text-accent"
                           strokeWidth={2.2}
                         />
                         {point}
@@ -113,21 +111,21 @@ const downloadUrl =
                     ))}
                   </ul>
                   {(cta.primary || webAppUrl) && (
-  <a
-    href={cta.primary ? downloadUrl : webAppUrl}
-    {...(cta.primary
-      ? {}
-      : { target: "_blank", rel: "noopener noreferrer" })}
-    className={`focus-ring mt-7 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition ${
-      cta.primary
-        ? "bg-[hsl(var(--primary))] text-white hover:opacity-90"
-        : "border border-[hsl(var(--primary)/0.25)] text-[hsl(var(--primary))] hover:border-[hsl(var(--accent)/.55)]"
-    }`}
-  >
-    <CtaIcon className="h-4 w-4" />
-    {cta.label}
-  </a>
-)}
+                    <a
+                      href={cta.primary ? downloadUrl : webAppUrl}
+                      {...(cta.primary
+                        ? {}
+                        : { target: "_blank", rel: "noopener noreferrer" })}
+                      className={`focus-ring mt-7 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition ${
+                        cta.primary
+                          ? "bg-primary text-white hover:opacity-90"
+                          : "border border-[hsl(var(--primary)/0.25)] text-primary hover:border-[hsl(var(--accent)/.55)]"
+                      }`}
+                    >
+                      <CtaIcon className="h-4 w-4" />
+                      {cta.label}
+                    </a>
+                  )}
                 </div>
               );
             })}
