@@ -76,7 +76,7 @@ export function LeadDetailModal({
       }
     >
       {isPending ? (
-        <p className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           Loading lead details...
         </p>
       ) : isError ? (
@@ -88,11 +88,11 @@ export function LeadDetailModal({
           <dl className="grid gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                <dt className="text-xs text-muted-foreground">
                   Email
                 </dt>
 
-                <dd className="mt-0.5 break-words text-sm font-bold text-[hsl(var(--primary))]">
+                <dd className="mt-0.5 wrap-break-word text-sm font-bold text-primary">
                   {lead.email ? (
                     <a href={`mailto:${lead.email}`} className="hover:underline">
                       {lead.email}
@@ -104,11 +104,11 @@ export function LeadDetailModal({
               </div>
 
               <div>
-                <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                <dt className="text-xs ttext-muted-foreground">
                   Phone
                 </dt>
 
-                <dd className="mt-0.5 text-sm font-bold text-[hsl(var(--primary))]">
+                <dd className="mt-0.5 text-sm font-bold text-primary">
                   {lead.phone ? (
                     <a
                       href={`tel:${lead.phone.replace(/\s/g, "")}`}
@@ -135,42 +135,42 @@ export function LeadDetailModal({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                <dt className="text-xs text-muted-foreground">
                   Company
                 </dt>
 
-                <dd className="mt-0.5 break-words text-sm font-bold text-[hsl(var(--primary))]">
+                <dd className="mt-0.5 wrap-break-word text-sm font-bold text-primary">
                   {lead.company || "Not provided"}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+                <dt className="text-xs text-muted-foreground">
                   Service interested in
                 </dt>
 
-                <dd className="mt-0.5 break-words text-sm font-bold text-[hsl(var(--primary))]">
+                <dd className="mt-0.5 wrap-break-word text-sm font-bold text-primary">
                   {lead.service || "Not specified"}
                 </dd>
               </div>
             </div>
 
             <div>
-              <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+              <dt className="text-xs text-muted-foreground">
                 Received
               </dt>
 
-              <dd className="mt-0.5 text-sm font-bold text-[hsl(var(--primary))]">
+              <dd className="mt-0.5 text-sm font-bold text-primary">
                 {formatDate(lead.receivedAt)}
               </dd>
             </div>
 
             <div>
-              <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+              <dt className="text-xs text-muted-foreground">
                 Message
               </dt>
 
-              <dd className="mt-1 whitespace-pre-line break-words text-sm leading-6 text-[hsl(var(--primary))]">
+              <dd className="mt-1 whitespace-pre-line wrap-break-word text-sm leading-6 text-primary">
                 {lead.message || "No message provided."}
               </dd>
             </div>
@@ -198,7 +198,7 @@ export function LeadDetailModal({
             </FormField>
 
             {updateStatus.isPending && (
-              <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">
+              <p className="mt-2 text-xs text-muted-foreground">
                 Updating lead status...
               </p>
             )}

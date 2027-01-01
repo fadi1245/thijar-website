@@ -14,12 +14,12 @@ export function AboutOverviewSection() {
           <div>
             <SectionLabel>THE FIRM / OUR ESSENCE</SectionLabel>
 
-            <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+            <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
               Connecting expertise across accounting, advisory, and
               technology.{" "}
             </h2>
 
-            <div className="mt-8 space-y-6 text-[15px] leading-8 text-[hsl(var(--muted-foreground))]">
+            <div className="mt-8 space-y-6 text-[15px] leading-8 text-muted-foreground">
               <p>
                 THIJAR is a multidisciplinary business services company bringing
                 together accounting, auditing, taxation, business advisory, and
@@ -89,7 +89,7 @@ export function AboutOverviewSection() {
 
           {/* Visual: no box around it, the animation sits directly on the page */}
           <RevealRight>
-            <div className="mx-auto h-[360px] w-full max-w-xl sm:h-[420px] md:h-[480px] lg:h-[560px] lg:max-w-none">
+            <div className="mx-auto h-90 w-full max-w-xl sm:h-105 md:h-120 lg:h-140 lg:max-w-none">
               <AnimatedLogo className="h-full w-full" />
             </div>
           </RevealRight>

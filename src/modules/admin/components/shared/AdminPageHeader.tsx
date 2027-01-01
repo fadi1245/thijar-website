@@ -13,11 +13,11 @@ export function AdminPageHeader({
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-[-.05em] text-[hsl(var(--primary))] sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold tracking-tighter text-primary sm:text-4xl">
           {title}
         </h1>
         {description && (
-          <p className="mt-2 max-w-xl text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+          <p className="mt-2 max-w-xl text-[15px] leading-7 text-muted-foreground">
             {description}
           </p>
         )}

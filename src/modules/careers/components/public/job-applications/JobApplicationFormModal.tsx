@@ -74,7 +74,7 @@ export function JobApplicationFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4">
+    <div className="fixed inset-0 z-100 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4">
       <section
         role="dialog"
         aria-modal="true"
@@ -84,18 +84,18 @@ export function JobApplicationFormModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[hsl(var(--primary)/.1)] p-5 sm:p-7">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[.16em] text-[hsl(var(--accent))]">
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-accent">
               Job Application
             </p>
 
             <h2
               id="application-modal-title"
-              className="font-display mt-2 text-xl font-bold text-[hsl(var(--primary))] sm:text-2xl"
+              className="font-display mt-2 text-xl font-bold text-primary sm:text-2xl"
             >
               {job.title}
             </h2>
 
-            <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
+            <p className="mt-1 text-sm text-muted-foreground">
               {job.location}
             </p>
           </div>
@@ -105,7 +105,7 @@ export function JobApplicationFormModal({
             onClick={onClose}
             disabled={submitApplication.isPending}
             aria-label="Close application form"
-            className="rounded-lg p-2 text-[hsl(var(--primary))] transition hover:bg-[#eaf5f6] disabled:opacity-50"
+            className="rounded-lg p-2 text-primary transition hover:bg-[#eaf5f6] disabled:opacity-50"
           >
             <X className="h-5 w-5" />
           </button>
@@ -118,11 +118,11 @@ export function JobApplicationFormModal({
               <UploadCloud className="h-7 w-7" />
             </div>
 
-            <h3 className="font-display mt-5 text-2xl font-bold text-[hsl(var(--primary))]">
+            <h3 className="font-display mt-5 text-2xl font-bold text-primary">
               Application submitted!
             </h3>
 
-            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[hsl(var(--muted-foreground))]">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted-foreground">
               Thank you for applying for {job.title}. We have received your
               application successfully.
             </p>
@@ -130,7 +130,7 @@ export function JobApplicationFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="mt-7 rounded-xl bg-[hsl(var(--primary))] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+              className="mt-7 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
             >
               Close
             </button>
@@ -199,7 +199,7 @@ export function JobApplicationFormModal({
               <div>
                 <label htmlFor="application-cover-note" className={labelClass}>
                   Cover note
-                  <span className="ml-2 font-normal text-[hsl(var(--muted-foreground))]">
+                  <span className="ml-2 font-normal text-muted-foreground">
                     (Optional)
                   </span>
                 </label>
@@ -214,7 +214,7 @@ export function JobApplicationFormModal({
                   className={`${inputClass} resize-y`}
                 />
 
-                <p className="mt-1 text-right text-xs text-[hsl(var(--muted-foreground))]">
+                <p className="mt-1 text-right text-xs text-muted-foreground">
                   {coverNote.length}/3000
                 </p>
               </div>
@@ -227,15 +227,15 @@ export function JobApplicationFormModal({
 
                 <label
                   htmlFor="application-cv"
-                  className="mt-2 flex cursor-pointer flex-col items-center rounded-xl border-2 border-dashed border-[hsl(var(--primary)/.2)] bg-[#eaf5f6]/50 px-5 py-7 text-center transition hover:border-[hsl(var(--accent))]"
+                  className="mt-2 flex cursor-pointer flex-col items-center rounded-xl border-2 border-dashed border-[hsl(var(--primary)/.2)] bg-[#eaf5f6]/50 px-5 py-7 text-center transition hover:border-accent"
                 >
-                  <UploadCloud className="h-8 w-8 text-[hsl(var(--accent))]" />
+                  <UploadCloud className="h-8 w-8 text-accent" />
 
-                  <span className="mt-3 text-sm font-semibold text-[hsl(var(--primary))]">
+                  <span className="mt-3 text-sm font-semibold text-primary">
                     {cv ? cv.name : "Choose your CV"}
                   </span>
 
-                  <span className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">
+                  <span className="mt-1 text-xs text-muted-foreground">
                     PDF format only · Maximum 5 MB
                   </span>
                 </label>
@@ -278,7 +278,7 @@ export function JobApplicationFormModal({
                 type="button"
                 onClick={onClose}
                 disabled={submitApplication.isPending}
-                className="rounded-xl border border-[hsl(var(--primary)/.2)] px-6 py-3 text-sm font-semibold text-[hsl(var(--primary))] transition hover:bg-[#eaf5f6] disabled:opacity-50"
+                className="rounded-xl border border-[hsl(var(--primary)/.2)] px-6 py-3 text-sm font-semibold text-primary transition hover:bg-[#eaf5f6] disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -286,7 +286,7 @@ export function JobApplicationFormModal({
               <button
                 type="submit"
                 disabled={submitApplication.isPending}
-                className="rounded-xl bg-[hsl(var(--primary))] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitApplication.isPending
                   ? "Submitting..."

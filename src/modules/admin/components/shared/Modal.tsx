@@ -55,14 +55,14 @@ export function Modal({
         className="relative flex max-h-[90svh] w-full max-w-lg flex-col rounded-2xl bg-white shadow-xl outline-none"
       >
         <div className="flex items-center justify-between gap-4 border-b border-[hsl(var(--primary)/.12)] px-5 py-4 sm:px-6">
-          <h2 className="font-display text-xl font-extrabold tracking-[-.03em] text-[hsl(var(--primary))]">
+          <h2 className="font-display text-xl font-extrabold tracking-[-.03em] text-primary">
             {title}
           </h2>
           <button
             type="button"
             aria-label="Close"
             onClick={onClose}
-            className="focus-ring rounded-lg p-1.5 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))]"
+            className="focus-ring rounded-lg p-1.5 text-muted-foreground hover:text-primary"
           >
             <X className="h-5 w-5" />
           </button>

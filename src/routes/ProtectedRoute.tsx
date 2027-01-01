@@ -26,7 +26,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   if (isPending) {
     return (
       <main className="flex min-h-svh items-center justify-center bg-[#eaf5f6]">
-        <p className="text-sm text-[hsl(var(--muted-foreground))]">
+        <p className="text-sm text-muted-foreground">
           Checking admin session...
         </p>
       </main>

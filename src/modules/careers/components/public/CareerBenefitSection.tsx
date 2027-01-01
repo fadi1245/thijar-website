@@ -8,11 +8,11 @@ export function CareerBenefitsSection() {
           <div>
             <SectionLabel>HOW WE WORK</SectionLabel>
 
-            <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+            <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold tracking-tighter text-primary md:text-5xl">
               Bring your craft. Keep growing.
             </h2>
 
-            <p className="mt-6 max-w-md text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+            <p className="mt-6 max-w-md text-[15px] leading-7 text-muted-foreground">
               The best work happens when people are trusted to own their
               discipline and stay curious about the disciplines around them.
             </p>
@@ -41,11 +41,11 @@ export function CareerBenefitsSection() {
                 key={title}
                 className="rounded-2xl border border-[hsl(var(--primary)/.12)] bg-white/65 p-6"
               >
-                <h3 className="font-display text-xl font-bold text-[hsl(var(--primary))]">
+                <h3 className="font-display text-xl font-bold text-primary">
                   {title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {text}
                 </p>
               </div>

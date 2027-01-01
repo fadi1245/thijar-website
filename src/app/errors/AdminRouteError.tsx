@@ -40,7 +40,7 @@ export function AdminRouteError({
   }
 
   return (
-    <main className="flex min-h-svh items-center justify-center bg-[#eaf5f6] px-5 py-12 text-[hsl(var(--primary))]">
+    <main className="flex min-h-svh items-center justify-center bg-[#eaf5f6] px-5 py-12 text-primary">
       <section
         role="alert"
         aria-labelledby="admin-error-title"
@@ -50,7 +50,7 @@ export function AdminRouteError({
           !
         </div>
 
-        <p className="font-mono-brand mb-2 text-[11px] font-semibold tracking-[.18em] text-[hsl(var(--accent))]">
+        <p className="font-mono-brand mb-2 text-[11px] font-semibold tracking-[.18em] text-accent">
           THIJAR ADMINISTRATION
         </p>
 
@@ -61,7 +61,7 @@ export function AdminRouteError({
           {title}
         </h1>
 
-        <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
           {message}
         </p>
 
@@ -72,13 +72,13 @@ export function AdminRouteError({
                 HTTP status: <strong>{statusCode}</strong>
               </p>
             ) : (
-              <p className="text-sm text-[hsl(var(--muted-foreground))]">
+              <p className="text-sm text-muted-foreground">
                 No HTTP response received from the server.
               </p>
             )}
 
             {apiError.code && (
-              <p className="mt-1 break-words text-xs text-[hsl(var(--muted-foreground))]">
+              <p className="mt-1 wrap-break-word text-xs text-muted-foreground">
                 Error code: {apiError.code}
               </p>
             )}
@@ -90,7 +90,7 @@ export function AdminRouteError({
             type="button"
             onClick={handleRetry}
             disabled={isRetrying}
-            className="focus-ring rounded-xl bg-[hsl(var(--primary))] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="focus-ring rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isRetrying ? "Checking connection..." : "Try again"}
           </button>
@@ -98,7 +98,7 @@ export function AdminRouteError({
           <button
             type="button"
             onClick={() => navigate("/admin-login", { replace: true })}
-            className="focus-ring rounded-xl border border-[hsl(var(--primary)/.18)] px-5 py-3 text-sm font-semibold text-[hsl(var(--primary))] transition hover:bg-[#eaf5f6]"
+            className="focus-ring rounded-xl border border-[hsl(var(--primary)/.18)] px-5 py-3 text-sm font-semibold text-primary transition hover:bg-[#eaf5f6]"
           >
             Go to admin login
           </button>

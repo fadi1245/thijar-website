@@ -18,6 +18,9 @@ interface BaseProps extends RevealProps {
 
 function Reveal({ children, fullInitial, fullAnimate, fullAmount }: BaseProps) {
   const mode = useMotionMode();
+  if (mode === null) {
+    return <div>{children}</div>;
+  }
 
   if (mode === "none") {
     return (

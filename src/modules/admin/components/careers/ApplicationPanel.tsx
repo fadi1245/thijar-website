@@ -147,7 +147,7 @@ function ApplicationDetailModal({
       }
     >
       {isPending && (
-        <p className="text-sm text-[hsl(var(--muted-foreground))]">
+        <p className="text-sm text-muted-foreground">
           Loading application details...
         </p>
       )}
@@ -169,17 +169,17 @@ function ApplicationDetailModal({
       <dl className="grid gap-4">
         {rows.map(([label, value]) => (
           <div key={label}>
-            <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+            <dt className="text-xs text-muted-foreground">
               {label}
             </dt>
-            <dd className="mt-0.5 break-words text-sm font-bold text-[hsl(var(--primary))]">
+            <dd className="mt-0.5 wrap-break-word text-sm font-bold text-primary">
               {value}
             </dd>
           </div>
         ))}
 
         <div>
-          <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+          <dt className="text-xs text-muted-foreground">
             Application status
           </dt>
 
@@ -204,7 +204,7 @@ function ApplicationDetailModal({
           </dd>
 
           {updateStatus.isPending && (
-            <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">
+            <p className="mt-1 text-xs text-muted-foreground">
               Updating status...
             </p>
           )}
@@ -218,10 +218,10 @@ function ApplicationDetailModal({
         </div>
 
         <div>
-          <dt className="text-xs text-[hsl(var(--muted-foreground))]">
+          <dt className="text-xs text-muted-foreground">
             Cover note
           </dt>
-          <dd className="mt-1 whitespace-pre-line break-words text-sm leading-6 text-[hsl(var(--primary))]">
+          <dd className="mt-1 whitespace-pre-line wrap-break-word text-sm leading-6 text-primary">
             {isPending
               ? "Loading..."
               : details?.coverNote || "No cover note was added."}
@@ -310,7 +310,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
         <div className="relative">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]"
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
           />
 
           <input
@@ -319,7 +319,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by name or email"
             aria-label="Search applications"
-            className={`${inputClass} !mt-0 pl-10`}
+            className={`${inputClass} mt-0! pl-10`}
           />
         </div>
 
@@ -327,7 +327,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
           value={jobFilter}
           onChange={(event) => setJobFilter(event.target.value)}
           aria-label="Filter by job"
-          className={`${inputClass} !mt-0`}
+          className={`${inputClass} mt-0!`}
         >
           <option value="all">All jobs</option>
 
@@ -344,7 +344,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
             setStatusFilter(event.target.value as StatusFilter)
           }
           aria-label="Filter by application status"
-          className={`${inputClass} !mt-0`}
+          className={`${inputClass} mt-0!`}
         >
           <option value="all">All statuses</option>
 
@@ -363,7 +363,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
       )}
 
       {isPending ? (
-        <p className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           Loading applications...
         </p>
       ) : isError ? (
@@ -383,7 +383,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
           {/* Desktop table */}
           <div className="hidden overflow-x-auto rounded-xl border border-[hsl(var(--primary)/.12)] md:block">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#eaf5f6] text-xs text-[hsl(var(--muted-foreground))]">
+              <thead className="bg-[#eaf5f6] text-xs text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">
                     Applicant
@@ -416,19 +416,19 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
                     className="hover:bg-[#eaf5f6]/50"
                   >
                     <td className="px-4 py-3">
-                      <p className="font-bold text-[hsl(var(--primary))]">
+                      <p className="font-bold text-primary">
                         {application.name}
                       </p>
-                      <p className="text-xs text-[hsl(var(--muted-foreground))]">
+                      <p className="text-xs text-muted-foreground">
                         {application.email}
                       </p>
                     </td>
 
-                    <td className="px-4 py-3 text-[hsl(var(--primary))]">
+                    <td className="px-4 py-3 text-primary">
                       {application.jobTitle}
                     </td>
 
-                    <td className="whitespace-nowrap px-4 py-3 text-[hsl(var(--primary))]">
+                    <td className="whitespace-nowrap px-4 py-3 text-primary">
                       {application.phone}
                     </td>
 
@@ -436,7 +436,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
                       <ApplicationStatusBadge status={application.status} />
                     </td>
 
-                    <td className="whitespace-nowrap px-4 py-3 text-[hsl(var(--primary))]">
+                    <td className="whitespace-nowrap px-4 py-3 text-primary">
                       {formatDate(application.appliedAt)}
                     </td>
 
@@ -455,7 +455,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
                           disabled={cvDownload.isPending}
                           aria-label={`View ${application.name}'s CV`}
                           title="View CV"
-                          className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[hsl(var(--primary)/.14)] bg-white text-[hsl(var(--primary))] transition hover:border-[hsl(var(--accent)/.5)] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="focus-ring grid h-9 w-9 place-items-center rounded-lg border border-[hsl(var(--primary)/.14)] bg-white text-primary transition hover:border-[hsl(var(--accent)/.5)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <Download className="h-4 w-4" />
                         </button>
@@ -482,15 +482,15 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
                 key={application.id}
                 className="rounded-xl border border-[hsl(var(--primary)/.12)] p-4"
               >
-                <p className="font-bold text-[hsl(var(--primary))]">
+                <p className="font-bold text-primary">
                   {application.name}
                 </p>
 
-                <p className="mt-0.5 break-words text-xs text-[hsl(var(--muted-foreground))]">
+                <p className="mt-0.5 wrap-break-word text-xs text-muted-foreground">
                   {application.email}
                 </p>
 
-                <p className="mt-3 text-sm text-[hsl(var(--primary))]">
+                <p className="mt-3 text-sm text-primary">
                   {application.jobTitle}
                 </p>
 
@@ -498,7 +498,7 @@ export function ApplicationsPanel({ jobs }: { jobs: Job[] }) {
                   <ApplicationStatusBadge status={application.status} />
                 </div>
 
-                <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">
+                <p className="mt-2 text-xs text-muted-foreground">
                   {formatDate(application.appliedAt)}
                 </p>
 

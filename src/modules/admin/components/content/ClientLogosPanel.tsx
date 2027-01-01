@@ -192,7 +192,7 @@ function LogoFormModal({
           hint="JPG, PNG or WebP. Maximum size 2 MB."
           error={errors.image}
         >
-          <div className="mt-2 grid aspect-[3/2] place-items-center overflow-hidden rounded-xl border border-dashed border-[hsl(var(--primary)/.25)] bg-[#eaf5f6]">
+          <div className="mt-2 grid aspect-3/2 place-items-center overflow-hidden rounded-xl border border-dashed border-[hsl(var(--primary)/.25)] bg-[#eaf5f6]">
             {previewUrl ? (
               <img
                 src={previewUrl}
@@ -201,13 +201,13 @@ function LogoFormModal({
               />
             ) : (
               <ImageIcon
-                className="h-8 w-8 text-[hsl(var(--muted-foreground))]"
+                className="h-8 w-8 text-muted-foreground"
                 strokeWidth={1.5}
               />
             )}
           </div>
 
-          <span className="focus-within:outline mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[hsl(var(--primary)/.18)] px-4 py-2 text-sm font-semibold text-[hsl(var(--primary))] hover:border-[hsl(var(--accent)/.5)]">
+          <span className="focus-within:outline mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[hsl(var(--primary)/.18)] px-4 py-2 text-sm font-semibold text-primary hover:border-[hsl(var(--accent)/.5)]">
             <Upload className="h-4 w-4" />
 
             {file
@@ -364,7 +364,7 @@ export function ClientLogosPanel() {
       {logosQuery.isPending ? (
         <p
           role="status"
-          className="py-8 text-center text-sm text-[hsl(var(--muted-foreground))]"
+          className="py-8 text-center text-sm text-muted-foreground"
         >
           Loading client logos...
         </p>
@@ -399,7 +399,7 @@ export function ClientLogosPanel() {
                 key={logo.id}
                 className="group overflow-hidden rounded-xl border border-[hsl(var(--primary)/.12)] bg-white hover:border-[hsl(var(--accent)/.5)]"
               >
-                <div className="aspect-[3/2] bg-[#eaf5f6]">
+                <div className="aspect-3/2 bg-[#eaf5f6]">
                   <img
                     src={logo.imageUrl}
                     alt={`${logo.name} logo`}
@@ -409,7 +409,7 @@ export function ClientLogosPanel() {
                 </div>
 
                 <div className="flex items-center justify-between gap-2 p-3">
-                  <p className="min-w-0 truncate text-sm font-semibold text-[hsl(var(--primary))]">
+                  <p className="min-w-0 truncate text-sm font-semibold text-primary">
                     {logo.name}
                   </p>
 
@@ -436,7 +436,7 @@ export function ClientLogosPanel() {
 
           {pagination && pagination.totalPages > 1 && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[hsl(var(--primary)/.12)] pt-5">
-              <p className="text-sm text-[hsl(var(--muted-foreground))]">
+              <p className="text-sm text-muted-foreground">
                 {pagination.total} client logos in total
               </p>
 

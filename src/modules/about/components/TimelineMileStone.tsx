@@ -87,13 +87,13 @@ export function TimelineMilestonesSection() {
               OUR EXPEDITION / MILESTONES
             </SectionLabel>
 
-            <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+            <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
               The journey from foundation to full-spectrum partner.
             </h2>
           </div>
           </RevealLeft>
           <RevealRight>
-          <p className="max-w-md mt-15 text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+          <p className="max-w-md mt-15 text-[15px] leading-7 text-muted-foreground">
             A chronological roadmap of strategic capability expansion,
             international licensing, and in-house technology architecture.
           </p>
@@ -101,13 +101,13 @@ export function TimelineMilestonesSection() {
         </div>
 
         {/* Divider */}
-        <div className="mt-10 border-t border-[hsl(var(--border))]" />
+        <div className="mt-10 border-t border-border" />
 
         {/* Desktop Timeline */}
         <div className="relative mt-20 hidden lg:block">
-          <div className="absolute left-0 right-0 top-3 h-[2px] bg-[hsl(var(--primary)/.18)]" />
+          <div className="absolute left-0 right-0 top-3 h-0.5 bg-[hsl(var(--primary)/.18)]" />
           <motion.div
-            className="absolute left-0 right-0 top-3 h-[2px] origin-left bg-[hsl(var(--accent))]"
+            className="absolute left-0 right-0 top-3 h-0.5 origin-left bg-accent"
             variants={lineVariantsX}
             initial="hidden"
             whileInView="visible"
@@ -125,15 +125,15 @@ export function TimelineMilestonesSection() {
                   viewport={{ once: true, margin: "-100px" }}
                   className={`relative z-10 h-6 w-6 rounded-full border-2 ${
                     item.active
-                      ? "border-[hsl(var(--accent))] bg-[hsl(var(--accent))]"
-                      : "border-[hsl(var(--accent))] bg-white"
+                      ? "border-accent bg-accent"
+                      : "border-accent bg-white"
                   }`}
                 >
                   <div
                     className={`absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${
                       item.active
                         ? "bg-white"
-                        : "bg-[hsl(var(--accent))]"
+                        : "bg-accent"
                     }`}
                   />
                 </motion.div>
@@ -149,18 +149,18 @@ export function TimelineMilestonesSection() {
                   <h3
                     className={`text-3xl font-bold ${
                       item.active
-                        ? "text-[hsl(var(--accent))]"
-                        : "text-[hsl(var(--primary))]"
+                        ? "text-accent"
+                        : "text-primary"
                     }`}
                   >
                     {item.year}
                   </h3>
 
-                  <h4 className="mt-3 text-xl font-bold text-[hsl(var(--primary))]">
+                  <h4 className="mt-3 text-xl font-bold text-primary">
                     {item.title}
                   </h4>
 
-                  <p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
                     {item.description}
                   </p>
 
@@ -178,9 +178,9 @@ export function TimelineMilestonesSection() {
 
         {/* Mobile / Tablet Timeline */}
         <div className="relative mt-16 lg:hidden">
-          <div className="absolute left-[11px] top-0 bottom-0 w-[2px] bg-[hsl(var(--primary)/.15)]" />
+          <div className="absolute left-2.75 top-0 bottom-0 w-0.5 bg-[hsl(var(--primary)/.15)]" />
           <motion.div
-            className="absolute left-[11px] top-0 bottom-0 w-[2px] origin-top bg-[hsl(var(--accent))]"
+            className="absolute left-2.75 top-0 bottom-0 w-0.5 origin-top bg-accent"
             variants={lineVariantsY}
             initial="hidden"
             whileInView="visible"
@@ -198,15 +198,15 @@ export function TimelineMilestonesSection() {
                   viewport={{ once: true, margin: "-100px" }}
                   className={`absolute left-0 top-1 h-6 w-6 rounded-full border-2 ${
                     item.active
-                      ? "border-[hsl(var(--accent))] bg-[hsl(var(--accent))]"
-                      : "border-[hsl(var(--accent))] bg-white"
+                      ? "border-accent bg-accent"
+                      : "border-accent bg-white"
                   }`}
                 >
                   <div
                     className={`absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${
                       item.active
                         ? "bg-white"
-                        : "bg-[hsl(var(--accent))]"
+                        : "bg-accent"
                     }`}
                   />
                 </motion.div>
@@ -221,24 +221,24 @@ export function TimelineMilestonesSection() {
                   <h3
                     className={`text-2xl font-bold ${
                       item.active
-                        ? "text-[hsl(var(--accent))]"
-                        : "text-[hsl(var(--primary))]"
+                        ? "text-accent"
+                        : "text-primary"
                     }`}
                   >
                     {item.year}
                   </h3>
 
-                  <h4 className="mt-2 text-xl font-bold text-[hsl(var(--primary))]">
+                  <h4 className="mt-2 text-xl font-bold text-primary">
                     {item.title}
                   </h4>
 
-                  <p className="mt-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]">
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
                     {item.description}
                   </p>
 
                   <div className="mt-4 flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[hsl(var(--accent))]" />
-                    <span className="font-mono-brand text-[11px] tracking-[.18em] text-[hsl(var(--accent))]">
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                    <span className="font-mono-brand text-[11px] tracking-[.18em] text-accent">
                       {item.tag}
                     </span>
                   </div>

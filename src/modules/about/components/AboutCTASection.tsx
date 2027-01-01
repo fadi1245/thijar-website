@@ -5,10 +5,10 @@ import { SectionLabel } from "@/components/shared/SectionLabel";
 
 export function AboutCTASection() {
   return (
-    <section className="bg-[hsl(var(--primary))] py-12 md:py-12">
+    <section className="bg-primary py-12 md:py-12">
       <RevealUp>
       <div className="container-tajin">
-        <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-8 md:p-12 lg:p-16">
+        <div className="rounded-[28px] border border-white/10 bg-white/4 p-8 md:p-12 lg:p-16">
           <div className="grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:items-center">
             {/* Left */}
             <div>
@@ -16,7 +16,7 @@ export function AboutCTASection() {
                 INSTITUTIONAL PARTNERSHIP
               </SectionLabel>
 
-              <h2 className="font-display mt-6 max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-[-.05em] text-white md:text-5xl">
+              <h2 className="font-display mt-6 max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-tighter text-white md:text-5xl">
                 Ready to simplify your business and tech operations
               </h2>
 
@@ -29,7 +29,7 @@ export function AboutCTASection() {
             <div className="flex flex-col gap-4 lg:items-end">
               <Link
                 to="/contact-us"
-                className="focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-[hsl(var(--accent))] px-8 py-4 text-sm font-bold text-white shadow-[0_12px_30px_rgba(23,146,166,.25)] transition-all hover:-translate-y-0.5 hover:bg-[#36afc0]"
+                className="focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-bold text-white shadow-[0_12px_30px_rgba(23,146,166,.25)] transition-all hover:-translate-y-0.5 hover:bg-[#36afc0]"
               >
                 Start a conversation
                 <ArrowRight className="h-4 w-4" />
@@ -37,7 +37,7 @@ export function AboutCTASection() {
 
               <Link
                 to="/erp"
-                className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-8 py-4 text-sm font-bold text-white/80 transition-all hover:bg-white/[0.08] hover:text-white"
+                className="focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-8 py-4 text-sm font-bold text-white/80 transition-all hover:bg-white/8 hover:text-white"
               >
                 Explore THIJAR ERP
                 <MonitorSmartphone className="h-4 w-4" />

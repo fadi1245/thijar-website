@@ -31,7 +31,7 @@ export function PageHero({
   return (
     <section
       ref={heroRef}
-      className="hero-slice relative flex flex-col overflow-hidden bg-[hsl(var(--primary))] text-white"
+      className="hero-slice relative flex flex-col overflow-hidden bg-primary text-white"
       // At least one screen tall, but grows with the text instead of clipping it
       style={{ minHeight: "max(520px, calc(100svh - var(--header-h, 0px)))" }}
     >
@@ -45,7 +45,7 @@ export function PageHero({
       >
         {/* blur-3xl replaced with a radial gradient */}
         <div
-          className="absolute right-[-6%] top-1/2 h-[640px] w-[640px] -translate-y-1/2 rounded-full xl:h-[760px] xl:w-[760px]"
+          className="absolute right-[-6%] top-1/2 h-160 w-160 -translate-y-1/2 rounded-full xl:h-190 xl:w-190"
           style={{
             background:
               "radial-gradient(closest-side, hsl(var(--accent) / .25), transparent)",
@@ -53,11 +53,11 @@ export function PageHero({
         />
         {/* will-change-transform + uses the pausable animation */}
         <motion.div
-          className="absolute right-[2%] top-1/2 h-[560px] w-[560px] -translate-y-1/2 rounded-full border border-white/10 will-change-transform xl:h-[680px] xl:w-[680px]"
+          className="absolute right-[2%] top-1/2 h-140 w-140 -translate-y-1/2 rounded-full border border-white/10 will-change-transform xl:h-170 xl:w-170"
           animate={breathe}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         />
-        <div className="absolute right-[7%] top-1/2 h-[440px] w-[440px] -translate-y-1/2 rounded-full border border-white/10 xl:h-[540px] xl:w-[540px]" />
+        <div className="absolute right-[7%] top-1/2 h-110 w-110 -translate-y-1/2 rounded-full border border-white/10 xl:h-135 xl:w-135" />
         {/* left glow also a gradient */}
         <div
           className="absolute -left-32 bottom-0 h-80 w-80 rounded-full"
@@ -88,7 +88,7 @@ export function PageHero({
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         />
         <div className="absolute -bottom-10 -right-10 h-48 w-48 rounded-full border border-white/10 bg-[hsl(var(--accent)/.14)]" />
-        <Globe2 className="absolute bottom-12 right-12 h-7 w-7 text-[hsl(var(--accent))]" />
+        <Globe2 className="absolute bottom-12 right-12 h-7 w-7 text-accent" />
       </div>
 
       <div className="container-tajin relative flex flex-1 flex-col">
@@ -108,11 +108,11 @@ export function PageHero({
                   : "w-full max-w-4xl"
               }
             >
-              <h1 className="font-display mt-0 text-[clamp(2rem,4.5vw,4rem)] font-extrabold leading-[1.02] tracking-[-.02em] text-balance lg:text-[clamp(3rem,5vw,5.25rem)] lg:leading-[1]">
+              <h1 className="font-display mt-0 text-[clamp(2rem,4.5vw,4rem)] font-extrabold leading-[1.02] tracking-[-.02em] text-balance lg:text-[clamp(3rem,5vw,5.25rem)] lg:leading-none">
                 {title}
               </h1>
 
-              <div className="mt-5 h-1 w-14 rounded-full bg-[hsl(var(--accent))] lg:mt-7 lg:h-1.5 lg:w-24" />
+              <div className="mt-5 h-1 w-14 rounded-full bg-accent lg:mt-7 lg:h-1.5 lg:w-24" />
 
               <p className="mt-5 max-w-xl text-[15px] leading-6 text-white/66 md:text-[17px] lg:mt-7 lg:max-w-lg lg:text-lg lg:leading-8 lg:text-white/75">
                 {text}
@@ -127,7 +127,7 @@ export function PageHero({
               <motion.div
                 className="
                   relative hidden flex-1 will-change-transform lg:block
-                  lg:-mr-10 lg:h-[62svh] lg:max-h-[720px]
+                  lg:-mr-10 lg:h-[62svh] lg:max-h-180
                   xl:-mr-24
                   2xl:-mr-32
                   [&_svg]:h-full [&_svg]:w-full [&_svg]:max-w-none

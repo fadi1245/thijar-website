@@ -22,16 +22,26 @@ const LeadsTab = lazy(() =>
   })),
 );
 
+const PushNotificationsTab = lazy(() =>
+  import("@/modules/push-notification/components/admin/PushNotificationsPanel").then(
+    (m) => ({
+      default: m.PushNotificationsPanel,
+    }),
+  ),
+);
+
 const tabs: Record<AdminTab, React.ComponentType> = {
   content: ContentTab,
   careers: CareersTab,
   leads: LeadsTab,
+  "push-notifications": PushNotificationsTab
 };
 
 const tabTitles: Record<AdminTab, string> = {
   content: "Website content",
   careers: "Jobs & careers",
   leads: "Leads",
+  "push-notifications": "Push notifications",
 };
 
 export function AdminShell({
@@ -59,11 +69,11 @@ export function AdminShell({
           type="button"
           aria-label="Open menu"
           onClick={() => setMenuOpen(true)}
-          className="focus-ring rounded-lg p-1.5 text-[hsl(var(--primary))]"
+          className="focus-ring rounded-lg p-1.5 text-primary"
         >
           <Menu className="h-6 w-6" />
         </button>
-        <span className="font-display text-base font-extrabold text-[hsl(var(--primary))]">
+        <span className="font-display text-base font-extrabold text-primary">
           {tabTitles[tab]}
         </span>
       </header>

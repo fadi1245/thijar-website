@@ -6,10 +6,8 @@ import {
   Pencil,
   Plus,
   Trash2,
-  Users,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { mockApplications } from "@/modules/admin/mocks/adminMockData";
 import {
   EMPLOYMENT_TYPE_LABELS,
   type Job,
@@ -35,8 +33,8 @@ function MetaItem({
   children: ReactNode;
 }) {
   return (
-    <li className="inline-flex items-center gap-2 rounded-lg bg-[#eaf5f6] px-3 py-1.5 text-[13px] font-medium text-[hsl(var(--primary))]">
-      <span className="text-[hsl(var(--accent))]">{icon}</span>
+    <li className="inline-flex items-center gap-2 rounded-lg bg-[#eaf5f6] px-3 py-1.5 text-[13px] font-medium text-primary">
+      <span className="text-accent">{icon}</span>
       {children}
     </li>
   );
@@ -61,8 +59,6 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
     </Button>
   );
 
-  const applicationCount = (jobId: string) =>
-    mockApplications.filter((a) => a.jobId === jobId).length;
 
   function handleSave(data: Omit<Job, "id">) {
     createJob.reset();
@@ -110,7 +106,6 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
       ) : (
         <ul className="grid gap-4">
           {jobs.map((job) => {
-            const count = applicationCount(job.id);
             return (
               <li
                 key={job.id}
@@ -118,12 +113,12 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-1 bg-[hsl(var(--accent))]"
+                  className="absolute inset-y-0 left-0 w-1 bg-accent"
                 />
                 <div className="flex flex-col gap-4 p-5 pl-6 md:flex-row md:items-start md:justify-between md:gap-6">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="break-words text-lg font-bold leading-snug text-[hsl(var(--primary))]">
+                      <h3 className="wrap-break-word text-lg font-bold leading-snug text-primary">
                         {job.title}
                       </h3>
                       <StatusPill
@@ -143,12 +138,12 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
                       <MetaItem icon={<Clock className="h-4 w-4" />}>
                         {job.experience} Years Experience
                       </MetaItem>
-                      <MetaItem icon={<Users className="h-4 w-4" />}>
+                      {/* <MetaItem icon={<Users className="h-4 w-4" />}>
                         {count} {count === 1 ? "application" : "applications"}
-                      </MetaItem>
+                      </MetaItem> */}
                     </ul>
 
-                    <p className="mt-4 line-clamp-2 max-w-2xl whitespace-pre-line break-words text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+                    <p className="mt-4 line-clamp-2 max-w-2xl whitespace-pre-line wrap-break-word text-sm leading-6 text-muted-foreground">
                       {job.description}
                     </p>
                   </div>

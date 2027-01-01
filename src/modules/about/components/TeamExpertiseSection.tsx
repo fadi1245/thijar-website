@@ -97,7 +97,7 @@ const expertiseIconVariants: Variants = {
 
 export function TeamExpertiseSection() {
   return (
-    <section className="bg-[hsl(var(--primary))] py-24 md:py-32">
+    <section className="bg-primary py-24 md:py-32">
       <div className="container-tajin">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_.7fr] lg:items-start">
           <RevealLeft>
@@ -105,7 +105,7 @@ export function TeamExpertiseSection() {
             <div>
               <SectionLabel light>TALENT & EXPERTISE</SectionLabel>
 
-              <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-white md:text-5xl">
+              <h2 className="font-display mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-tighter text-white md:text-5xl">
                 Specialists who understand both the regulatory ledger and
                 digital code.
               </h2>
@@ -135,7 +135,7 @@ export function TeamExpertiseSection() {
               <motion.div
                 key={item.title}
                 variants={expertiseRowVariants}
-                className={`group grid gap-6 border-b border-white/10 py-3 transition-colors duration-300 hover:bg-white/[0.03] md:grid-cols-[auto_1fr] md:items-center md:gap-6 ${
+                className={`group grid gap-6 border-b border-white/10 py-3 transition-colors duration-300 hover:bg-white/3 md:grid-cols-[auto_1fr] md:items-center md:gap-6 ${
                   index === 0 || index === 3
                     ? "md:border-t md:border-white/10"
                     : ""
@@ -143,9 +143,9 @@ export function TeamExpertiseSection() {
               >
                 <motion.div
                   variants={expertiseIconVariants}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/3"
                 >
-                  <Icon className="h-4 w-4 text-[hsl(var(--accent))]" />
+                  <Icon className="h-4 w-4 text-accent" />
                 </motion.div>
 
                 <div>

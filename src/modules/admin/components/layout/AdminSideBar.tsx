@@ -1,5 +1,5 @@
 import type { AdminTab } from "@/modules/admin/types/admin.types";
-import { Briefcase, ExternalLink, Globe, Inbox, LogOut, X } from "lucide-react";
+import {BellRing, Briefcase, ExternalLink, Globe, Inbox, LogOut, X } from "lucide-react";
 import type { ComponentType } from "react";
 import { Link } from "react-router";
 
@@ -12,6 +12,11 @@ const navItems: {
   { id: "content", label: "Website content", icon: Globe },
   { id: "careers", label: "Jobs & careers", icon: Briefcase },
   { id: "leads", label: "Leads", icon: Inbox },
+  {
+    id: "push-notifications",
+    label: "Push notifications",
+    icon: BellRing,
+  },
 ];
 
 const footerLinkClass =
@@ -41,7 +46,7 @@ export function AdminSidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-[hsl(var(--primary))] text-white transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-primary text-white transition-transform duration-200 lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -84,7 +89,7 @@ export function AdminSidebar({
                     }`}
                   >
                     <Icon
-                      className={`h-5 w-5 ${active ? "text-[hsl(var(--accent))]" : ""}`}
+                      className={`h-5 w-5 ${active ? "text-accent" : ""}`}
                       strokeWidth={1.7}
                     />
                     {label}
