@@ -61,15 +61,15 @@ const downloadUrl =
         <RevealLeft>
           <div>
             <SectionLabel>USE IT YOUR WAY</SectionLabel>
-            <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+            <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
               Available as a desktop app and on the web.
             </h2>
-            <p className="mt-6 max-w-md text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+            <p className="mt-6 max-w-md text-[15px] leading-7 text-muted-foreground">
               THIJAR ERP works the same in both. Install the Windows app for the
               counter, or sign in from any browser. Same account, same data,
               always in sync.
             </p>
-            <p className="mt-4 max-w-md text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+            <p className="mt-4 max-w-md text-[15px] leading-7 text-muted-foreground">
               Use one or both. Your team can run the desktop app at the till
               while you check reports on the web.
             </p>
@@ -85,7 +85,7 @@ const downloadUrl =
                   key={title}
                   className={`flex flex-col ${
                     i === 1
-                      ? "sm:border-l sm:border-[hsl(var(--border))] sm:pl-10"
+                      ? "sm:border-l sm:border-border))] sm:pl-10"
                       : "sm:pr-10"
                   }`}
                 >

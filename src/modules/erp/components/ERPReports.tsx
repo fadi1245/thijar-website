@@ -28,12 +28,12 @@ export function ERPReports(){
           <RevealLeft>
         <div>
           <SectionLabel>REPORTS THAT ANSWER QUESTIONS</SectionLabel>
-          <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">From daily detail to the full financial picture.</h2>
-          <p className="mt-6 max-w-md text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">Give owners, accountants, and managers the reports they need to understand performance, position, stock, tax, and cash movement.</p>
+          <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">From daily detail to the full financial picture.</h2>
+          <p className="mt-6 max-w-md text-[15px] leading-7 text-muted-foreground">Give owners, accountants, and managers the reports they need to understand performance, position, stock, tax, and cash movement.</p>
         </div>
         </RevealLeft>
         <motion.div
-          className="grid gap-x-8 gap-y-0 border-t border-[hsl(var(--border))] sm:grid-cols-2"
+          className="grid gap-x-8 gap-y-0 border-t border-border sm:grid-cols-2"
           variants={reportContainerVariants}
           initial="hidden"
           whileInView="visible"
@@ -43,9 +43,9 @@ export function ERPReports(){
             <motion.div
               key={report}
               variants={reportItemVariants}
-              className="flex items-center gap-3 border-b border-[hsl(var(--border))] py-4 text-sm font-semibold text-[hsl(var(--primary))]"
+              className="flex items-center gap-3 border-b border-border py-4 text-sm font-semibold text-primary"
             >
-              <span className="font-mono-brand text-[11px] text-[hsl(var(--accent))]">{String(index + 1).padStart(2, '0')}</span>
+              <span className="font-mono-brand text-[11px] text-accent">{String(index + 1).padStart(2, '0')}</span>
               {report}
             </motion.div>
           ))}

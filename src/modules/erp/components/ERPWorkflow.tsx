@@ -87,10 +87,10 @@ export function ERPWorkflow() {
         <RevealLeft>
           <div>
             <SectionLabel>FROM SETUP TO SUMMARY</SectionLabel>
-            <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+            <h2 className="font-display mt-5 max-w-md text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
               A connected workflow for every stage of the day.
             </h2>
-            <p className="mt-6 max-w-md text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+            <p className="mt-6 max-w-md text-[15px] leading-7 text-muted-foreground">
               THIJAR ERP keeps the small actions connected to the larger
               picture, so your team can work faster without losing control of
               the detail.
@@ -105,16 +105,16 @@ export function ERPWorkflow() {
             <motion.article
               key={title}
               {...cardMotion}
-              className="group rounded-2xl border border-[hsl(var(--border))] bg-white p-6 transition-[border-color,box-shadow] hover:-translate-y-1 hover:border-[hsl(var(--accent)/.55)] hover:shadow-[var(--shadow-md)]"
+              className="group rounded-2xl border border-border bg-white p-6 transition-[border-color,box-shadow] hover:-translate-y-1 hover:border-[hsl(var(--accent)/.55)] hover:shadow-(--shadow-md)"
             >
               <div className="flex items-center justify-end">
                 {/* <span className="font-mono-brand text-[11px] tracking-[.16em] text-[hsl(var(--accent))]">{number}</span> */}
-                <ArrowUpRight className="h-4 w-4 text-[hsl(var(--muted-foreground))] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
-              <h3 className="mt-10 font-display text-xl font-bold text-[hsl(var(--primary))]">
+              <h3 className="mt-10 font-display text-xl font-bold text-primary">
                 {title}
               </h3>
-              <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 {text}
               </p>
 

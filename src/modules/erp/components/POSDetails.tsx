@@ -106,19 +106,19 @@ export function PosSection() {
           <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
             <div>
               <SectionLabel>POINT OF SALE / SEPARATE PRODUCT</SectionLabel>
-              <h2 className="font-display mt-6 max-w-xl text-4xl font-extrabold leading-[1.02] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+              <h2 className="font-display mt-6 max-w-xl text-4xl font-extrabold leading-[1.02] tracking-tighter text-primary md:text-5xl">
                 A checkout counter that keeps up with the queue.
               </h2>
             </div>
             <div className="max-w-sm">
-              <p className="text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+              <p className="text-[15px] leading-7 text-muted-foreground">
                 Our POS is a standalone product you can run on its own at the
                 counter, or connect to the ERP so every sale updates stock,
                 accounts, and reports.
               </p>
               <a
                 href="/contact"
-                className="focus-ring mt-5 inline-flex items-center gap-2 text-sm font-bold text-[hsl(var(--primary))] hover:opacity-70"
+                className="focus-ring mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:opacity-70"
               >
                 Request a POS demo <ArrowRight className="h-4 w-4" />
               </a>
@@ -148,13 +148,13 @@ export function PosSection() {
               index={i}
               className="rounded-2xl border border-[hsl(var(--primary)/0.1)] bg-white p-6"
             >
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-[hsl(var(--primary))] text-[hsl(var(--accent))]">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-accent">
                 <Icon className="h-5 w-5" strokeWidth={1.6} />
               </span>
-              <h3 className="font-display mt-5 text-base font-extrabold leading-tight tracking-[-.02em] text-[hsl(var(--primary))]">
+              <h3 className="font-display mt-5 text-base font-extrabold leading-tight tracking-[-.02em] text-primary">
                 {title}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 {text}
               </p>
             </RevealCard>

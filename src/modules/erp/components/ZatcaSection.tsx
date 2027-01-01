@@ -50,7 +50,7 @@ const cardItemVariants: Variants = {
 
 export function ZatcaSection() {
   return (
-    <section className="overflow-hidden bg-[hsl(var(--primary))] py-24 text-white md:py-32">
+    <section className="overflow-hidden bg-primary py-24 text-white md:py-32">
       <div className="container-tajin">
         <div className="grid gap-12 md:grid-cols-[.85fr_1.15fr] md:items-start md:gap-20">
           <RevealLeft>
@@ -69,7 +69,7 @@ export function ZatcaSection() {
               </p>
               <Link
                 to="/contact-us"
-                className="focus-ring mt-8 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--accent))] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
+                className="focus-ring mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
                 data-testid="link-erp-zatca-consultation"
               >
                 Talk to our team <ArrowRight className="h-4 w-4" />
@@ -87,9 +87,9 @@ export function ZatcaSection() {
               <motion.article
                 key={title}
                 variants={cardItemVariants}
-                className="rounded-2xl border border-white/15 bg-white/[.06] p-6 transition-colors hover:border-[hsl(var(--accent)/.65)] hover:bg-white/[.1]"
+                className="rounded-2xl border border-white/15 bg-white/6 p-6 transition-colors hover:border-[hsl(var(--accent)/.65)] hover:bg-white/10"
               >
-                <Icon className="h-7 w-7 text-[hsl(var(--accent))]" strokeWidth={1.6} />
+                <Icon className="h-7 w-7 text-accent" strokeWidth={1.6} />
                 <h3 className="mt-8 font-display text-xl font-bold leading-tight">{title}</h3>
                 <p className="mt-3 text-sm leading-6 text-white/55">{text}</p>
               </motion.article>

@@ -4,7 +4,7 @@ import { SectionLabel } from "@/components/shared/SectionLabel";
 
 export function ERPBenefits(){
     return(
-        <section className="bg-[hsl(var(--primary))] py-24 text-white md:py-28">
+        <section className="bg-primary py-24 text-white md:py-28">
         <div className="container-tajin">
           <SectionLabel light>MORE THAN SOFTWARE</SectionLabel>
           <div className="mt-10 grid gap-5 md:grid-cols-4">
@@ -15,8 +15,8 @@ export function ERPBenefits(){
               ['Accountant support', 'When you need a second view, THIJAR specialists are close to the system and the numbers.'],
             ].map(([title, text]) => (
               <RevealUp key={title}>
-              <div className="rounded-2xl border border-white/15 bg-white/[.05] p-6">
-                <ShieldCheck className="h-6 w-6 text-[hsl(var(--accent))]" strokeWidth={1.5} />
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-6">
+                <ShieldCheck className="h-6 w-6 text-accent" strokeWidth={1.5} />
                 <h3 className="mt-10 font-display text-xl font-bold">{title}</h3>
                 <p className="mt-3 text-sm leading-6 text-white/55">{text}</p>
               </div>
