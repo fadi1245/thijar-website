@@ -33,10 +33,10 @@ export function MetricSection() {
           variants={item}
           className="grid gap-5 md:grid-cols-[1fr_auto] md:items-end md:gap-16"
         >
-          <h2 className="font-display max-w-xl text-3xl font-extrabold leading-[1.04] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+          <h2 className="font-display max-w-xl text-3xl font-extrabold leading-[1.04] tracking-tighte text-primary md:text-5xl">
           Real impact, proven by our numbers.
           </h2>
-          <p className="max-w-sm text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
+          <p className="max-w-sm text-[15px] leading-7 text-muted-foreground">
           A growing network of trusted clients and an expert team keeping operations running smoothly everywhere.
           </p>
         </motion.div>

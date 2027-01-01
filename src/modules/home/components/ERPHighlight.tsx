@@ -133,14 +133,14 @@ export function ERPHighlight() {
   const revealB = isFull ? "reveal reveal-delay-1" : "";
 
   return (
-    <section className="relative overflow-hidden bg-[hsl(var(--primary))] py-20 text-white md:py-28">
+    <section className="relative overflow-hidden bg-primary py-20 text-white md:py-28">
       {/* respects the visitor's "reduce motion" setting */}
       <MotionConfig reducedMotion="user">
         {/* background decoration */}
         {/* dotted + masked layer: desktop only (mask-image on a huge layer is costly on phones) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden opacity-40 lg:block [background-image:radial-gradient(hsl(var(--accent)/.35)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]"
+          className="pointer-events-none absolute inset-0 hidden opacity-40 lg:block bg-[radial-gradient(hsl(var(--accent)/.35)_1px,transparent_1px)] bg-size-[26px_26px] mask-[radial-gradient(ellipse_at_70%_20%,black,transparent_70%)]"
         />
 
         {isFull ? (
@@ -198,7 +198,7 @@ export function ERPHighlight() {
                       {...child(slideIn)}
                       className="flex items-start gap-3 text-[15px] leading-6 text-white/75"
                     >
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--accent))]" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                       {point}
                     </motion.li>
                   ))}
@@ -213,7 +213,7 @@ export function ERPHighlight() {
                     <motion.span
                       key={item}
                       {...child(popIn)}
-                      className="rounded-full border border-white/15 bg-white/[.06] px-3 py-2"
+                      className="rounded-full border border-white/15 bg-white/6 px-3 py-2"
                     >
                       {item}
                     </motion.span>
@@ -239,7 +239,7 @@ export function ERPHighlight() {
                   <div className="mt-4 flex flex-wrap gap-3">
                     <a
                       href={downloadUrl}
-                      className="focus-ring inline-flex items-center gap-2 rounded-full bg-[hsl(var(--accent))] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
+                      className="focus-ring inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
                     >
                       <Download className="h-4 w-4" />
                       Download .exe
@@ -250,7 +250,7 @@ export function ERPHighlight() {
                         href={webAppUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:bg-white/[.06] hover:text-white"
+                        className="focus-ring inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white/80 transition hover:border-white/40 hover:bg-white/6 hover:text-white"
                       >
                         <Globe className="h-4 w-4" />
                         Open web app
@@ -358,7 +358,7 @@ export function ERPHighlight() {
               </motion.div>
               <motion.h3
                 {...child(fadeUp)}
-                className="font-display mt-6 text-3xl font-extrabold leading-[1.05] tracking-[-.05em] md:text-5xl"
+                className="font-display mt-6 text-3xl font-extrabold leading-[1.05] tracking-tighter md:text-5xl"
               >
                 Every part of your operations, connected.
               </motion.h3>
@@ -381,9 +381,9 @@ export function ERPHighlight() {
                 <motion.article
                   key={title}
                   {...child(popIn)}
-                  className="group rounded-2xl border border-white/10 bg-white/[.05] p-6 transition duration-200 hover:-translate-y-1 hover:border-[hsl(var(--accent)/.5)] hover:bg-white/[.08]"
+                  className="group rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-200 hover:-translate-y-1 hover:border-[hsl(var(--accent)/.5)] hover:bg-white/8"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--accent)/.15)] text-[hsl(var(--accent))] transition group-hover:bg-[hsl(var(--accent))] group-hover:text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--accent)/.15)] text-accent transition group-hover:bg-accent group-hover:text-white">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h4 className="font-display mt-5 text-lg font-bold tracking-[-.02em]">
@@ -406,9 +406,9 @@ export function ERPHighlight() {
                   <motion.div
                     key={title}
                     {...child(fadeUp)}
-                    className="flex items-start gap-4 bg-[hsl(var(--primary))] p-6"
+                    className="flex items-start gap-4 bg-primary p-6"
                   >
-                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-[hsl(var(--accent))]" />
+                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-accent" />
                     <div>
                       <h4 className="text-[15px] font-bold">{title}</h4>
                       <p className="mt-1 text-[13px] leading-6 text-white/55">
@@ -422,7 +422,7 @@ export function ERPHighlight() {
 
             {/* -------------------------------- CTA ------------------------------ */}
             <motion.div
-              className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-gradient-to-r from-white/[.08] to-white/[.03] p-7 md:flex-row md:items-center md:p-10"
+              className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-linear-to-r from-white/8 to-white/3 p-7 md:flex-row md:items-center md:p-10"
               {...(mode === null
                 ? {}
                 : {
@@ -450,7 +450,7 @@ export function ERPHighlight() {
               </div>
               <Link
                 to="/erp"
-                className="focus-ring inline-flex shrink-0 items-center gap-2 rounded-full bg-[hsl(var(--accent))] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
+                className="focus-ring inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#36afc0]"
               >
                 Explore THIJAR ERP <ArrowRight className="h-4 w-4" />
               </Link>

@@ -33,10 +33,10 @@ export function ClientSection() {
     >
       <RevealUp>
         <div className="container-tajin text-center">
-          <span className="inline-flex items-center rounded-full bg-[hsl(var(--accent)/.12)] px-3 py-1 font-mono-brand text-[11px] font-semibold tracking-[.16em] text-[hsl(var(--accent))]">
+          <span className="inline-flex items-center rounded-full bg-[hsl(var(--accent)/.12)] px-3 py-1 font-mono-brand text-[11px] font-semibold tracking-[.16em] text-accent">
             CLIENT PARTNERS
           </span>
-          <h2 className="font-display mx-auto mt-5 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
+          <h2 className="font-display mx-auto mt-5 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-tighter text-primary md:text-5xl">
             Growing with businesses that move forward.
           </h2>
         </div>
@@ -47,7 +47,7 @@ export function ClientSection() {
         data-offscreen={!inView}
         // Desktop: soft edge fade via mask-image.
         // Mobile: masks on animated content are costly, so use cheap white edge overlays instead (below).
-        className="cs-marquee relative mt-12 md:mt-16 lg:[-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] lg:[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+        className="cs-marquee relative mt-12 md:mt-16 lg:[-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] lg:mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
         role="presentation"
       >
         {/* glow: blurred on desktop, plain static gradient on mobile (no blur filter) */}
@@ -86,11 +86,11 @@ export function ClientSection() {
         {/* mobile/tablet edge fades (replace the mask-image) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-[12%] bg-gradient-to-r from-white to-transparent lg:hidden"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[12%] bg-linear-to-r from-white to-transparent lg:hidden"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-[12%] bg-gradient-to-l from-white to-transparent lg:hidden"
+          className="pointer-events-none absolute inset-y-0 right-0 w-[12%] bg-linear-to-l from-white to-transparent lg:hidden"
         />
       </div>
     </section>

@@ -5,7 +5,7 @@ import { SectionLabel } from "@/components/shared/SectionLabel";
 
 export function TeamSection() {
   return (
-    <section className="overflow-hidden bg-[hsl(var(--primary))] py-24 text-white md:py-32">
+    <section className="overflow-hidden bg-primary py-24 text-white md:py-32">
       {/* Scoped CSS animations, all disabled for reduced-motion users */}
       <style>{`
         @keyframes tj-spin { to { transform: rotate(360deg); } }
@@ -31,7 +31,7 @@ export function TeamSection() {
         <RevealLeft>
           <div>
             <SectionLabel light>ONE TEAM / MANY DISCIPLINES</SectionLabel>
-            <h2 className="font-display mt-6 max-w-md text-4xl font-extrabold leading-[1.02] tracking-[-.05em] md:text-5xl">
+            <h2 className="font-display mt-6 max-w-md text-4xl font-extrabold leading-[1.02] tracking-tighter md:text-5xl">
               The confidence of people who see the whole board.
             </h2>
             <p className="mt-7 max-w-sm text-sm leading-7 text-white/55">
@@ -41,7 +41,7 @@ export function TeamSection() {
             </p>
             <Link
               to="/careers"
-              className="focus-ring mt-8 inline-flex items-center gap-2 text-sm font-bold text-[hsl(var(--accent))] hover:text-white"
+              className="focus-ring mt-8 inline-flex items-center gap-2 text-sm font-bold text-accent hover:text-white"
               data-testid="link-home-team"
             >
               Join the THIJAR team <ArrowRight className="h-4 w-4" />
@@ -51,7 +51,7 @@ export function TeamSection() {
 
         <RevealRight>
           {/* Network: one hub (the people) connected to the two things they run on */}
-          <div className="relative min-h-[380px] md:min-h-[420px]" aria-hidden="true">
+          <div className="relative min-h-95 md:min-h-105" aria-hidden="true">
             {/* Connecting lines with flowing dashes */}
             <svg
               className="absolute inset-0 h-full w-full"
@@ -60,7 +60,7 @@ export function TeamSection() {
             >
               <line
                 x1="32" y1="50" x2="76" y2="20"
-                className="tj-flow stroke-[hsl(var(--accent))]"
+                className="tj-flow stroke-accent"
                 strokeWidth="1.5"
                 strokeDasharray="4 8"
                 strokeLinecap="round"
@@ -69,7 +69,7 @@ export function TeamSection() {
               />
               <line
                 x1="32" y1="50" x2="76" y2="80"
-                className="tj-flow stroke-[hsl(var(--accent))]"
+                className="tj-flow stroke-accent"
                 strokeWidth="1.5"
                 strokeDasharray="4 8"
                 strokeLinecap="round"
@@ -88,11 +88,11 @@ export function TeamSection() {
                 />
                 {/* Orbit ring with travelling dot */}
                 <div className="tj-spin absolute -inset-5 rounded-full border border-dashed border-white/20">
-                  <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-[hsl(var(--accent))] shadow-[0_0_0_8px_hsl(var(--accent)/.14)]" />
+                  <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_0_8px_hsl(var(--accent)/.14)]" />
                 </div>
-                <div className="relative flex h-full w-full flex-col items-center justify-center rounded-full border border-white/15 bg-[hsl(var(--primary))] text-center">
+                <div className="relative flex h-full w-full flex-col items-center justify-center rounded-full border border-white/15 bg-primary text-center">
                   <span className="absolute inset-0 rounded-full bg-[hsl(var(--accent)/.22)]" />
-                  <span className="font-mono-brand relative text-5xl text-[hsl(var(--accent))]">
+                  <span className="font-mono-brand relative text-5xl text-accent">
                     50<span className="text-3xl">+</span>
                   </span>
                   <span className="relative mt-2 text-xs leading-5 text-white/70">
@@ -106,10 +106,10 @@ export function TeamSection() {
 
             {/* Node: operating view */}
             <div className="absolute left-[76%] top-[20%] -translate-x-1/2 -translate-y-1/2">
-              <div className="tj-float relative flex h-32 w-32 flex-col justify-between rounded-[28px] border border-white/15 bg-[hsl(var(--primary))] p-4 md:h-40 md:w-40 md:p-5">
-                <span className="absolute inset-0 rounded-[28px] bg-white/[.06]" />
+              <div className="tj-float relative flex h-32 w-32 flex-col justify-between rounded-[28px] border border-white/15 bg-primary p-4 md:h-40 md:w-40 md:p-5">
+                <span className="absolute inset-0 rounded-[28px] bg-white/6" />
                 <Code2
-                  className="relative h-6 w-6 text-[hsl(var(--accent))]"
+                  className="relative h-6 w-6 text-accent"
                   strokeWidth={1.5}
                 />
                 <span className="relative text-xs leading-5 text-white/70">
@@ -121,12 +121,12 @@ export function TeamSection() {
             {/* Node: technology */}
             <div className="absolute left-[76%] top-[80%] -translate-x-1/2 -translate-y-1/2">
               <div
-                className="tj-float relative flex h-32 w-32 flex-col justify-between rounded-[28px] border border-white/15 bg-[hsl(var(--primary))] p-4 md:h-40 md:w-40 md:p-5"
+                className="tj-float relative flex h-32 w-32 flex-col justify-between rounded-[28px] border border-white/15 bg-primary p-4 md:h-40 md:w-40 md:p-5"
                 style={{ animationDelay: "-3s" }}
               >
-                <span className="absolute inset-0 rounded-[28px] bg-white/[.06]" />
+                <span className="absolute inset-0 rounded-[28px] bg-white/6" />
                 <Network
-                  className="relative h-6 w-6 text-[hsl(var(--accent))]"
+                  className="relative h-6 w-6 text-accent"
                   strokeWidth={1.5}
                 />
                 <span className="relative text-xs leading-5 text-white/70">

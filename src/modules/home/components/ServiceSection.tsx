@@ -64,59 +64,59 @@ export function ServiceSection() {
 
   // Desktop: parent-driven stagger with clip-path + blur + Framer `layout`.
   const containerMotion =
-  mode === null
-    ? {}
-    : isFull
-      ? {
-          variants: tabContainerVariants,
-          initial: "hidden",
-          whileInView: "visible",
-          viewport: { once: true, margin: "-100px" },
-        }
-      : {};
+    mode === null
+      ? {}
+      : isFull
+        ? {
+            variants: tabContainerVariants,
+            initial: "hidden",
+            whileInView: "visible",
+            viewport: { once: true, margin: "-100px" },
+          }
+        : {};
 
-const itemMotion =
-  mode === null
-    ? {}
-    : isFull
-      ? {
-          layout: true as const,
-          variants: tabItemVariants,
-          transition: {
-            layout: {
-              duration: 0.5,
-              ease: [0.22, 1, 0.36, 1] as const,
+  const itemMotion =
+    mode === null
+      ? {}
+      : isFull
+        ? {
+            layout: true as const,
+            variants: tabItemVariants,
+            transition: {
+              layout: {
+                duration: 0.5,
+                ease: [0.22, 1, 0.36, 1] as const,
+              },
             },
-          },
-        }
-      : {
-          initial: { opacity: 0, y: mode === "lite" ? 16 : 0 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.1 },
-          transition: { duration: 0.4, ease: "easeOut" as const },
-        };
+          }
+        : {
+            initial: { opacity: 0, y: mode === "lite" ? 16 : 0 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: 0.1 },
+            transition: { duration: 0.4, ease: "easeOut" as const },
+          };
 
   return (
     <section className="bg-[#eaf5f6] py-14 md:py-12">
       <div className="container-tajin">
         <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <RevealLeft>
-          <div>
-            {/* <SectionLabel>WHAT WE DO</SectionLabel> */}
-            <h2 className="font-display mt-5 max-w-xl text-4xl font-extrabold leading-[1.03] tracking-[-.05em] text-[hsl(var(--primary))] md:text-5xl">
-            Financial precision meets technical momentum.
-            </h2>
-          </div>
+            <div>
+              {/* <SectionLabel>WHAT WE DO</SectionLabel> */}
+              <h2 className="font-display mt-5 max-w-xl text-4xl font-extrabold leading-[1.03] tracking-tighter text-primary md:text-5xl">
+                Financial precision meets technical momentum.
+              </h2>
+            </div>
           </RevealLeft>
           <RevealUp>
-          <p className="max-w-xs text-sm leading-6 text-[hsl(var(--muted-foreground))]">
-          Connected services spanning core financial foundations, enterprise systems, and product deployment.
-          </p>
+            <p className="max-w-xs text-sm leading-6 text-muted-foreground">
+              Connected services spanning core financial foundations, enterprise systems, and product deployment.
+            </p>
           </RevealUp>
         </div>
         <motion.div
-        key={mode ?? "static"}
-          className="mt-14 flex flex-col border-t border-[hsl(var(--primary)/.14)] md:h-[280px] md:flex-row"
+          key={mode ?? "static"}
+          className="mt-14 flex flex-col border-t border-[hsl(var(--primary)/.14)] md:h-70 md:flex-row"
           {...containerMotion}
         >
           {services.map(
@@ -127,7 +127,7 @@ const itemMotion =
                 <motion.div
                   key={id}
                   {...itemMotion}
-                  className={`overflow-hidden border-b border-[hsl(var(--primary)/.14)] md:min-w-0 md:border-b-0 md:border-r md:last:border-r-0 ${isActive ? "md:flex-[2]" : "md:flex-[1]"} ${
+                  className={`overflow-hidden border-b border-[hsl(var(--primary)/.14)] md:min-w-0 md:border-b-0 md:border-r md:last:border-r-0 ${isActive ? "md:flex-2" : "md:flex-1"} ${
                     // tablets (no Framer layout): let CSS ease the flex change
                     isFull ? "" : "md:transition-[flex-grow] md:duration-500"
                   }`}
@@ -149,18 +149,18 @@ const itemMotion =
                         {number}
                       </span> */}
                       <Icon
-                        className={`h-6 w-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 ${isActive ? "text-[hsl(var(--accent))]" : "text-[hsl(var(--primary)/.55)]"}`}
+                        className={`h-6 w-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 ${isActive ? "text-accent" : "text-[hsl(var(--primary)/.55)]"}`}
                         strokeWidth={1.6}
                       />
                     </div>
-                    <h3 className="mt-9 font-display text-xl font-bold leading-tight text-[hsl(var(--primary))]">
+                    <h3 className="mt-9 font-display text-xl font-bold leading-tight text-primary">
                       {title}
                     </h3>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-[hsl(var(--muted-foreground))]">
+                    <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">
                       {description}
                     </p>
                     <ArrowUpRight
-                      className={`mt-6 h-4 w-4 text-[hsl(var(--accent))] transition-opacity ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+                      className={`mt-6 h-4 w-4 text-accent transition-opacity ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
                     />
                   </Link>
                 </motion.div>
@@ -172,7 +172,7 @@ const itemMotion =
         <div className="mt-12 flex justify-center md:justify-start">
           <Link
             to="/"
-            className="focus-ring group inline-flex items-center gap-2 rounded-full border border-[hsl(var(--primary)/.25)] px-6 py-3 text-sm font-semibold text-[hsl(var(--primary))] transition-colors duration-300 hover:bg-[hsl(var(--primary))] hover:text-white"
+            className="focus-ring group inline-flex items-center gap-2 rounded-full border border-[hsl(var(--primary)/.25)] px-6 py-3 text-sm font-semibold text-primary transition-colors duration-300 hover:bg-primary hover:text-white"
             data-testid="link-explore-services"
           >
             Explore Services

@@ -51,11 +51,11 @@ export function AboutSection() {
           transition={introTransition}
         >
           <div className={rv()}>
-            <span className="inline-flex items-center rounded-full bg-[hsl(var(--accent)/.12)] px-3 py-1 font-mono-brand text-[11px] font-semibold tracking-[.16em] text-[hsl(var(--accent))]">
+            <span className="inline-flex items-center rounded-full bg-[hsl(var(--accent)/.12)] px-3 py-1 font-mono-brand text-[11px] font-semibold tracking-[.16em] text-accent">
               THE THIJAR APPROACH
             </span>
-            <h2 className="font-display mt-6 max-w-md text-4xl font-extrabold leading-[1.02] tracking-[-.055em] text-[hsl(var(--primary))] md:text-5xl">
-            Clear direction for your biggest business decisions.
+            <h2 className="font-display mt-6 max-w-md text-4xl font-extrabold leading-[1.02] tracking-[-.055em] text-primary md:text-5xl">
+              Clear direction for your biggest business decisions.
             </h2>
           </div>
         </motion.div>
@@ -67,15 +67,15 @@ export function AboutSection() {
           transition={introTransition}
         >
           <div className={rv("reveal-delay-1")}>
-            <p className="max-w-[620px] text-xl leading-8 text-[hsl(var(--foreground)/.78)]">
-            THIJAR brings experts together—financial pros who know the numbers and tech teams who build real solutions.
+            <p className="max-w-155 text-xl leading-8 text-[hsl(var(--foreground)/.78)]">
+              THIJAR brings experts together—financial pros who know the numbers and tech teams who build real solutions.
             </p>
-            <p className="mt-6 max-w-[570px] text-[15px] leading-7 text-[hsl(var(--muted-foreground))]">
-            Whether you are setting up early-stage books or launching a global ERP system, we make complex challenges simple and actionable. Straightforward guidance, reliable results, and a partner you can trust.
+            <p className="mt-6 max-w-142.5 text-[15px] leading-7 text-muted-foreground">
+              Whether you are setting up early-stage books or launching a global ERP system, we make complex challenges simple and actionable. Straightforward guidance, reliable results, and a partner you can trust.
             </p>
             <Link
               to="/about-us"
-              className="focus-ring mt-8 inline-flex items-center gap-2 text-sm font-bold text-[hsl(var(--primary))] underline decoration-[hsl(var(--accent)/.45)] decoration-2 underline-offset-8 hover:text-[hsl(var(--accent))]"
+              className="focus-ring mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary underline decoration-[hsl(var(--accent)/.45)] decoration-2 underline-offset-8 hover:text-accent"
               data-testid="link-home-about"
             >
               See how we work <ArrowUpRight className="h-4 w-4" />
@@ -96,13 +96,13 @@ export function AboutSection() {
             viewport={{ once: true, amount }}
             className="group rounded-2xl border border-[hsl(var(--primary)/.12)] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[hsl(var(--accent)/.5)] hover:shadow-md"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--accent)/.12)] text-[hsl(var(--accent))] transition group-hover:bg-[hsl(var(--accent))] group-hover:text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--accent)/.12)] text-accent transition group-hover:bg-accent group-hover:text-white">
               <Icon className="h-5 w-5" />
             </span>
-            <h3 className="font-display mt-5 text-lg font-bold tracking-[-.02em] text-[hsl(var(--primary))]">
+            <h3 className="font-display mt-5 text-lg font-bold tracking-[-.02em] text-primary">
               {title}
             </h3>
-            <p className="mt-2 text-[14px] leading-6 text-[hsl(var(--muted-foreground))]">
+            <p className="mt-2 text-[14px] leading-6 text-muted-foreground">
               {text}
             </p>
           </motion.article>
@@ -120,14 +120,14 @@ export function AboutSection() {
         viewport={{ once: true, amount: isFull ? 0.3 : 0.1 }}
         className="mt-10 flex flex-col gap-5 rounded-2xl border border-[hsl(var(--primary)/.12)] bg-white px-6 py-6 md:flex-row md:items-center md:gap-8 md:px-8"
       >
-        <span className="shrink-0 font-mono-brand text-[11px] font-semibold tracking-[.16em] text-[hsl(var(--accent))]">
+        <span className="shrink-0 font-mono-brand text-[11px] font-semibold tracking-[.16em] text-accent">
           ONE TEAM, MANY DISCIPLINES
         </span>
         <div className="flex flex-wrap gap-2">
           {mainPageAboutUsData.services.map((service) => (
             <span
               key={service}
-              className="rounded-full bg-[hsl(var(--primary)/.06)] px-3.5 py-1.5 text-[13px] font-semibold text-[hsl(var(--primary))]"
+              className="rounded-full bg-[hsl(var(--primary)/.06)] px-3.5 py-1.5 text-[13px] font-semibold text-primary"
             >
               {service}
             </span>

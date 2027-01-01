@@ -26,11 +26,11 @@ export function MetricCounter({ value, suffix, label }: { value: number; suffix:
   
     return (
       <div ref={ref} className="border-t border-[hsl(var(--primary)/.16)] pt-5">
-        <p className="font-display text-5xl font-extrabold tracking-[-.06em] text-[hsl(var(--accent))] md:text-6xl" aria-label={`${value}${suffix} ${label}`}>
+        <p className="font-display text-5xl font-extrabold tracking-[-.06em] text-accent md:text-6xl" aria-label={`${value}${suffix} ${label}`}>
           {count}
           <span className="text-3xl md:text-4xl">{suffix}</span>
         </p>
-        <p className="mt-3 text-sm font-semibold text-[hsl(var(--primary))]">{label}</p>
+        <p className="mt-3 text-sm font-semibold text-primary">{label}</p>
       </div>
     );
   }

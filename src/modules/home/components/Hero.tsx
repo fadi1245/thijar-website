@@ -602,7 +602,7 @@ export function Hero() {
 
   return (
     <section
-      className="hero-slice relative flex flex-col overflow-hidden bg-[hsl(var(--primary))] text-white"
+      className="hero-slice relative flex flex-col overflow-hidden bg-primary text-white"
       // At least one screen tall, but grows with the copy on short or narrow
       // screens instead of clipping it. If the header does NOT overlay the
       // hero, set --header-h (e.g. 80px) so hero + header = one screen.
@@ -626,7 +626,7 @@ export function Hero() {
           aria-labelledby={`hero-tab-${active}`}
           // announce slide changes only when they are not automatic
           aria-live={paused || reduced ? "polite" : "off"}
-          className="flex max-w-[700px] flex-1 items-center pb-8 pt-28 lg:pb-16 lg:pt-28"
+          className="flex max-w-175 flex-1 items-center pb-8 pt-28 lg:pb-16 lg:pt-28"
         >
           <div className="grid w-full">
             {/* Invisible copies of every slide reserve the tallest one's
@@ -667,7 +667,7 @@ export function Hero() {
                   {words.map((w, i) => (
                     <span
                       key={i}
-                      className="-mb-[.1em] mr-[.26em] inline-block overflow-hidden pb-[.1em] align-top"
+                      className="mb-[-0.1em] mr-[.26em] inline-block overflow-hidden pb-[.1em] align-top"
                     >
                       <motion.span variants={word} className="inline-block">
                         {w}
@@ -678,7 +678,7 @@ export function Hero() {
 
                 <motion.div
                   variants={fadeUp}
-                  className="mt-6 h-1 w-14 rounded-full bg-[hsl(var(--accent))] lg:w-20"
+                  className="mt-6 h-1 w-14 rounded-full bg-accent lg:w-20"
                 />
 
                 <motion.p variants={fadeUp} className={SUBHEADING}>
@@ -706,7 +706,7 @@ export function Hero() {
         <div className="pb-8 lg:pb-10">
           {/* desktop: slide cards with progress */}
           <div className="hidden items-end justify-between gap-10 lg:flex">
-            <div className="flex w-full max-w-[880px] gap-5" role="tablist" aria-label="Hero slides">
+            <div className="flex w-full max-w-220 gap-5" role="tablist" aria-label="Hero slides">
               {slides.map((item, i) => (
                 <button
                   type="button"
@@ -730,11 +730,11 @@ export function Hero() {
                     ref={(node) => {
                       bars.current[i] = node;
                     }}
-                    className="absolute inset-x-0 top-[-0.5px] h-[2px] origin-left bg-[hsl(var(--accent))]"
+                    className="absolute inset-x-0 top-[-0.5px] h-0.5 origin-left bg-accent"
                     style={{ transform: "scaleX(0)" }}
                   />
                   <span
-                    className={`font-mono-brand text-[11px] tracking-[.18em] transition-colors ${active === i ? "text-[hsl(var(--accent))]" : "text-white/60"}`}
+                    className={`font-mono-brand text-[11px] tracking-[.18em] transition-colors ${active === i ? "text-accent" : "text-white/60"}`}
                   >
                     {pad(i + 1)}
                   </span>
@@ -799,7 +799,7 @@ export function Hero() {
                 {slides.map((item, i) => (
                   <span
                     key={item.index}
-                    className={`h-1 rounded-full transition-all ${active === i ? "w-10 bg-[hsl(var(--accent))]" : "w-4 bg-white/25"}`}
+                    className={`h-1 rounded-full transition-all ${active === i ? "w-10 bg-accent" : "w-4 bg-white/25"}`}
                   />
                 ))}
               </div>
